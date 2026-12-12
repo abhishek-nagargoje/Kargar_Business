@@ -1,0 +1,11 @@
+from,to,type,status,evidence
+/contact,/contact-us,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/about,/company-profile,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/about-us,/company-profile,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/category/services,/services,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/amp,/,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/home,/,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/services/hard-services/electrical-maintenance,/electrical-maintenance-services-pune,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/services/hard-services/hvac-maintenance,/hvac-maintenance-services-pune,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/services/soft-services/housekeeping,/housekeeping-services-pune,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS
+/services/soft-services/security-services,/security-services-pune,308 permanent,existing — unchanged in this release,vercel.json; generated from scripts/seo/seo.config.ts REDIRECTS

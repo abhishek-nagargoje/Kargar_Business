@@ -1,0 +1,48 @@
+path,inbound_internal_links_after,internal_links_out_unique,orphan,new_links_added_to_this_page,broken_links
+/,(static route; linked from nav/footer — not counted by scanner),32,no,,0
+/services,(static route; linked from nav/footer — not counted by scanner),30,no,,0
+/sectors,(static route; linked from nav/footer — not counted by scanner),25,no,,0
+/company-profile,(static route; linked from nav/footer — not counted by scanner),5,no,,0
+/support,(static route; linked from nav/footer — not counted by scanner),12,no,,0
+/contact-us,(static route; linked from nav/footer — not counted by scanner),3,no,,0
+/privacy-policy,(static route; linked from nav/footer — not counted by scanner),1,no,,0
+/resources,(static route; linked from nav/footer — not counted by scanner),40,no,,0
+/housekeeping-services-pune,27,18,no,,0
+/commercial-housekeeping-services-pune,4,12,no,,0
+/corporate-housekeeping-services-pune,9,14,no,,0
+/office-housekeeping-services-pune,11,14,no,,0
+/society-housekeeping-services-pune,13,15,no,,0
+/housekeeping-staff-pune,10,13,no,,0
+/industrial-housekeeping-services-pune,10,15,no,/industrial-facility-management-pune,0
+/school-housekeeping-services-pune,5,14,no,,0
+/healthcare-housekeeping-services-pune,3,12,no,,0
+/facility-management-company-pune,29,17,no,"/industrial-facility-management-pune, /resources/facility-management-cost-pune",0
+/facility-management-for-societies-pune,15,14,no,/resources/housing-society-facility-management-checklist,0
+/office-facility-management-pune,9,12,no,,0
+/commercial-facility-management-pune,7,13,no,,0
+/facility-staffing-services-pune,10,12,no,/technical-manpower-services-pune,0
+/facility-maintenance-services-pune,27,12,no,/technical-manpower-services-pune,0
+/electrical-maintenance-services-pune,13,11,no,,0
+/hvac-maintenance-services-pune,5,10,no,,0
+/plumbing-maintenance-services-pune,5,9,no,,0
+/building-maintenance-services-pune,22,11,no,,0
+/stp-operation-maintenance-pune,14,12,no,,0
+/landscaping-services-pune,8,12,no,,0
+/security-services-pune,23,11,no,,0
+/corporate-security-services-pune,5,10,no,,0
+/industrial-security-services-pune,9,10,no,/industrial-facility-management-pune,0
+/society-security-services-pune,12,8,no,,0
+/housekeeping-services-baner,4,11,no,,0
+/security-services-baner,4,8,no,,0
+/facility-maintenance-services-baner,2,11,no,,0
+/industrial-facility-management-pune,5,15,no,,0
+/technical-manpower-services-pune,3,11,no,,0
+/resources/how-to-choose-a-housekeeping-company-pune,4,8,no,,0
+/resources/office-housekeeping-checklist,6,9,no,,0
+/resources/housekeeping-cost-pune,11,8,no,,0
+/resources/how-many-housekeeping-staff,12,9,no,,0
+/resources/how-to-choose-a-security-agency-pune,8,9,no,,0
+/resources/facility-management-cost-pune,2,10,no,,0
+/resources/housing-society-facility-management-checklist,2,10,no,,0
+/services/hard-services,5,9,no,,0
+/services/soft-services,2,13,no,,0

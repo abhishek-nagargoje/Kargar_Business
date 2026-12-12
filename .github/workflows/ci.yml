@@ -28,9 +28,11 @@ jobs:
         run: npm ci
 
       # `npm run build` prerenders every route with Playwright Chromium (Vercel uses
-      # @sparticuz/chromium instead). The runner has no Playwright browser by default.
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      # @sparticuz/chromium instead). The runner has no Playwright browser by default. Use the
+      # playwright-core CLI: `playwright` (1.62) pins a different browser build than the
+      # `playwright-core` (1.63) that scripts/seo/prerender.ts imports.
+      - name: Install Playwright Chromium (matching the playwright-core that prerender imports)
+        run: npx playwright-core install --with-deps chromium
 
       - name: Type Check
         run: npm run type-check

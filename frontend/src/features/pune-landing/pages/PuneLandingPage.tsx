@@ -88,6 +88,7 @@ export function PuneLandingPage() {
               fallbackSrc={content.heroImage.src}
               fallbackAlt={content.heroImage.alt}
               className="w-full h-full object-contain opacity-20"
+              sizes="100vw"
               priority
               decorative
             />

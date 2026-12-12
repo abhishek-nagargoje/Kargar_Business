@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { useInView } from 'react-intersection-observer';
+import { staticSrcSet } from '@/config/responsiveImages';
 import CountUpModule from 'react-countup';
 import {
   ArrowRight,
@@ -247,7 +248,7 @@ function HomeHero() {
   const { navigateToContact, contactHref } = useContactNavigation();
   return (
     <section className="kb-home-hero" id="home">
-      <img className="kb-home-hero__image" src="/images/page/hero-building.webp" alt="" aria-hidden="true" />
+      <img className="kb-home-hero__image" src="/images/page/hero-building.webp" srcSet={staticSrcSet('/images/page/hero-building.webp')} sizes="100vw" width={1672} height={941} fetchPriority="high" alt="" aria-hidden="true" />
       <div className="kb-home-hero__wash" />
       <div className="kb-container kb-home-hero__inner">
         <div className="kb-home-hero__copy">
@@ -378,7 +379,7 @@ function ClientStrip() {
 function ServicesHero() {
   return (
     <section className="kb-services-hero">
-      <img src="/images/page/services-hero.webp" alt="" aria-hidden="true" />
+      <img src="/images/page/services-hero.webp" srcSet={staticSrcSet('/images/page/services-hero.webp')} sizes="100vw" width={1672} height={941} alt="" aria-hidden="true" />
       <div className="kb-services-hero__shade" />
       <div className="kb-container kb-services-hero__inner">
         <div className="kb-services-hero__copy">

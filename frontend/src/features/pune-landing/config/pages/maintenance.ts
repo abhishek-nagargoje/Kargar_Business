@@ -93,7 +93,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'What does facility maintenance include?', answer: 'Maintenance of a building’s technical systems — electrical, HVAC, DG, UPS, plumbing, STP/WTP, fire systems and BMS — through preventive schedules and breakdown coordination.' },
       { question: 'Do you work with existing OEM AMCs?', answer: 'Yes. We follow OEM schedules for PPM and coordinate breakdown maintenance with OEMs or specialist vendors where their involvement is required.' },
       { question: 'How is a maintenance contract structured?', answer: 'Typically as an annual maintenance contract with a PPM calendar for each system, with resident technicians deployed where the site needs them and breakdowns coordinated through an agreed escalation process.' },
-      { question: 'Do you provide technicians to stay on site?', answer: 'Yes. Electricians, plumbers, STP operators, fire technicians and other technicians can be deployed on site.' },
+      { question: 'Do you provide technicians to stay on site?', answer: 'Yes. Electricians, plumbers, STP operators, fire technicians and other technicians can be deployed on site. If you only need the people, working to your own maintenance plan, see [technical manpower](/technical-manpower-services-pune).' },
     ],
     serviceDetailLink: { label: 'hard services overview', href: '/services/hard-services' },
     relatedLinks: [

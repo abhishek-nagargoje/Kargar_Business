@@ -3,7 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildRouteInventory, type RoutePage } from './route-inventory';
 import { SITE_URL } from './seo.config';
-import { clusters, punePagesByPath } from '../../src/features/pune-landing/config/punePages';
+import { clusters } from '../../src/features/pune-landing/config/punePages';
+import { housekeepingPages } from '../../src/features/pune-landing/config/pages/housekeeping';
+import { facilityManagementPages } from '../../src/features/pune-landing/config/pages/facilityManagement';
+import { maintenancePages } from '../../src/features/pune-landing/config/pages/maintenance';
+import { securityPages } from '../../src/features/pune-landing/config/pages/security';
+import { banerPages } from '../../src/features/pune-landing/config/pages/baner';
+import { specialistPages } from '../../src/features/pune-landing/config/pages/specialist';
 import { guidePagesByPath } from '../../src/features/resources/config/guides';
 
 // Pillar landing pages are the primary commercial targets; homepage is set to 1.0 separately.
@@ -26,12 +32,24 @@ function lastCommitDate(relPath: string): string | undefined {
   return lastCommitCache.get(relPath);
 }
 
-const LANDING_SOURCE_BY_CLUSTER: Record<string, string> = {
-  housekeeping: 'src/features/pune-landing/config/pages/housekeeping.ts',
-  'facility-management': 'src/features/pune-landing/config/pages/facilityManagement.ts',
-  maintenance: 'src/features/pune-landing/config/pages/maintenance.ts',
-  security: 'src/features/pune-landing/config/pages/security.ts',
-};
+const PAGES_DIR = 'src/features/pune-landing/config/pages';
+
+/**
+ * Each landing page's lastmod tracks the file its content is defined in (not its cluster), so a
+ * page moved to or added in its own file does not re-stamp unrelated pages in the same cluster.
+ */
+const LANDING_SOURCE_BY_PATH: Record<string, string> = Object.fromEntries(
+  (
+    [
+      [housekeepingPages, 'housekeeping.ts'],
+      [facilityManagementPages, 'facilityManagement.ts'],
+      [maintenancePages, 'maintenance.ts'],
+      [securityPages, 'security.ts'],
+      [banerPages, 'baner.ts'],
+      [specialistPages, 'specialist.ts'],
+    ] as const
+  ).flatMap(([pages, file]) => pages.map((page) => [page.path, `${PAGES_DIR}/${file}`])),
+);
 
 /**
  * `lastmod` must reflect real content changes — stamping every URL with the build date on every
@@ -42,11 +60,8 @@ const LANDING_SOURCE_BY_CLUSTER: Record<string, string> = {
 function lastModified(page: RoutePage): string | undefined {
   if (page.type === 'guide') return guidePagesByPath[page.path]?.dateModified;
   if (page.type === 'landing') {
-    const landing = punePagesByPath[page.path];
-    // Locality pages (Baner) live in their own file, so their lastmod tracks that file.
-    if (landing?.locality) return lastCommitDate('src/features/pune-landing/config/pages/baner.ts');
-    const cluster = landing?.cluster;
-    return cluster ? lastCommitDate(LANDING_SOURCE_BY_CLUSTER[cluster] ?? '') : undefined;
+    const source = LANDING_SOURCE_BY_PATH[page.path];
+    return source ? lastCommitDate(source) : undefined;
   }
   if (page.type === 'category' || page.type === 'service') return lastCommitDate('src/features/services/config');
   if (page.path === '/privacy-policy') return lastCommitDate('src/pages/PrivacyPolicyPage.tsx');

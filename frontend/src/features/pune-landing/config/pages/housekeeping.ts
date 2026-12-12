@@ -627,7 +627,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Combining Housekeeping with Plant Upkeep',
         paragraphs: [
-          'Plants often need more than cleaning: [industrial security](/industrial-security-services-pune) at the gates, electrical and DG upkeep, and support staff. These can be combined with housekeeping under one [facility management contract](/facility-management-company-pune), or the technical side can be covered by our [facility maintenance services](/facility-maintenance-services-pune).',
+          'Plants often need more than cleaning: [industrial security](/industrial-security-services-pune) at the gates, electrical and DG upkeep, and support staff. These can be combined with housekeeping under one [industrial facility management](/industrial-facility-management-pune) contract, or the technical side can be covered by our [facility maintenance services](/facility-maintenance-services-pune).',
         ],
       },
     ],

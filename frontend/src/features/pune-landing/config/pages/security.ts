@@ -368,6 +368,7 @@ export const securityPages: PuneLandingPageContent[] = [
     relatedLinks: [
       { label: 'Security Services in Pune', href: '/security-services-pune' },
       { label: 'Industrial Housekeeping in Pune', href: '/industrial-housekeeping-services-pune' },
+      { label: 'Industrial Facility Management', href: '/industrial-facility-management-pune' },
       { label: 'Facility Staffing & Manpower', href: '/facility-staffing-services-pune' },
       { label: 'How to Choose a Security Agency', href: '/resources/how-to-choose-a-security-agency-pune' },
     ],

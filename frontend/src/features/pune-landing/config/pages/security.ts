@@ -27,7 +27,9 @@ export const securityPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Security Services Pune',
     summary: 'Police-verified security guards, supervisors and CCTV operators for offices, plants, institutes and housing societies in Pune.',
     seo: {
-      title: 'Security Guard Services in Pune',
+      // Restored 2026-12-12: the pre-24-Nov title. 'Security Services in Pune' is the query this page
+      // was recorded ranking for (P1/4, 23 Nov); the H1 and description keep 'security guard services'.
+      title: 'Security Services in Pune',
       description:
         'Security guard services in Pune for offices, plants, institutes and societies: police-verified guards, supervised posts and incident records. Get a proposal.',
       keywords: ['Security Guard Services in Pune', 'Security Services in Pune', 'Security Agency in Pune', 'Security Guards in Pune'],

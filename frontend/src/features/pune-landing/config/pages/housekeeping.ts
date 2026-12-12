@@ -495,7 +495,8 @@ export const housekeepingPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Housekeeping Staff & Manpower',
     summary: 'Verified housekeeping manpower on KARGAR’s payroll — housekeeping executives, janitors, office boys and supervisors.',
     seo: {
-      title: 'Housekeeping Manpower in Pune',
+      // Restored 2026-12-12: the pre-24-Nov title, under which the page was recorded at P1/1 (23 Nov).
+      title: 'Housekeeping Staff in Pune',
       description:
         'Housekeeping staff in Pune from a manpower supplier: verified staff employed and trained by KARGAR, directed by your own team, with attendance records.',
       keywords: ['Housekeeping Staff Pune', 'Housekeeping Manpower Pune', 'Housekeeping Manpower Supplier Pune', 'Housekeeping Manpower Agency Pune'],

@@ -5,7 +5,8 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import type { ServiceBlockProps } from '../registry/BlockRenderer';
 import { useServices } from '../hooks/useServices';
-import * as LucideIcons from 'lucide-react';
+import { ArrowRight, Layers, Wrench } from 'lucide-react';
+import { resolveBlockIcon } from '../config/blockIcons';
 import type { Service } from '../domain/service.types';
 import { serviceHref } from '../config/landingPaths';
 
@@ -55,17 +56,11 @@ export const CollectionSection = memo(function CollectionSection({ entity, block
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
               {equipment.map((eq, i: number) => {
                 const iconKey = eq.iconKey || 'wrench';
-                const findIcon = (key: string) => {
-                  const iconName = Object.keys(LucideIcons).find(
-                    (name) => name.toLowerCase() === key.toLowerCase().replace(/-/g, '')
-                  );
-                  return iconName ? LucideIcons[iconName as keyof typeof LucideIcons] as React.ElementType : LucideIcons.Wrench;
-                };
-                const IconComponent = findIcon(iconKey);
+                const IconComponent = resolveBlockIcon(iconKey, Wrench);
                 return (
                   <div key={i} className="flex flex-col items-center justify-center p-6 bg-white border border-slate-100 rounded-xl hover:shadow-lg transition-all text-center group cursor-default">
                     <div className="w-12 h-12 bg-orange-50 text-orange-600 rounded-lg flex items-center justify-center mb-4 group-hover:bg-orange-500 group-hover:text-white transition-colors duration-300">
-                      <IconComponent size={24} />
+                      <IconComponent size={24} aria-hidden="true" />
                     </div>
                     <h3 className="font-semibold text-slate-800 text-sm">{eq.name}</h3>
                   </div>
@@ -102,12 +97,12 @@ export const CollectionSection = memo(function CollectionSection({ entity, block
                  <Link key={service.id} to={serviceHref(`${service.categoryId}-services`, service.slug)} className="group block bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
                    <div className="p-8">
                      <div className="w-14 h-14 bg-navy-50 rounded-xl flex items-center justify-center text-navy-900 mb-6 group-hover:bg-navy-900 group-hover:text-white transition-colors">
-                       <LucideIcons.Layers size={28} />
+                       <Layers size={28} aria-hidden="true" />
                      </div>
                      <h3 className="text-xl font-bold text-navy-900 mb-3">{service.title}</h3>
                      <p className="text-slate-600 line-clamp-3 leading-relaxed mb-6">{service.shortDescription}</p>
                      <div className="flex items-center text-orange-600 font-bold group-hover:gap-2 transition-all">
-                       Learn More <LucideIcons.ArrowRight size={18} className="ml-1 group-hover:translate-x-1 transition-transform" />
+                       Learn More <ArrowRight size={18} aria-hidden="true" className="ml-1 group-hover:translate-x-1 transition-transform" />
                      </div>
                    </div>
                  </Link>

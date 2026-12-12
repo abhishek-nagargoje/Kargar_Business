@@ -41,6 +41,8 @@ const PRIORITY = [
   '/housekeeping-services-baner',
   '/security-services-baner',
   '/facility-maintenance-services-baner',
+  '/industrial-facility-management-pune',
+  '/technical-manpower-services-pune',
   '/',
   '/contact-us',
 ];

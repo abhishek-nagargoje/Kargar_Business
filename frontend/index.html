@@ -24,10 +24,19 @@
     <!-- Preload critical font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-render-blocking: preload + swap on load. scripts/seo/prerender.ts resets rel back to
+         "preload" before saving each page, so the static HTML never ships a blocking stylesheet.
+         Until Inter arrives, text uses "Inter Fallback" (metric-matched local Arial, index.css). -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      data-async-style
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+    </noscript>
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="/images/brand/kargar-logo.png" />

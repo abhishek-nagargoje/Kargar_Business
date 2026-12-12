@@ -200,6 +200,11 @@ async function prerenderRoute(
     );
   }
   await waitForHydration(page);
+  // The font stylesheet swaps itself from rel=preload to rel=stylesheet on load (index.html).
+  // Undo that in the saved HTML so visitors get the non-blocking form, not a baked blocking one.
+  await page.evaluate(() => {
+    document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('rel', 'preload'));
+  });
   const html = await page.content();
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, `<!DOCTYPE html>\n${html}`, 'utf8');

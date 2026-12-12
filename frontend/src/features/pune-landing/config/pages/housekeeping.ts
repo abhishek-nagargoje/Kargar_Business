@@ -495,7 +495,8 @@ export const housekeepingPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Housekeeping Staff & Manpower',
     summary: 'Verified housekeeping manpower on KARGAR’s payroll — housekeeping executives, janitors, office boys and supervisors.',
     seo: {
-      title: 'Housekeeping Manpower in Pune',
+      // Restored 2026-12-12: the pre-24-Nov title, under which the page was recorded at P1/1 (23 Nov).
+      title: 'Housekeeping Staff in Pune',
       description:
         'Housekeeping staff in Pune from a manpower supplier: verified staff employed and trained by KARGAR, directed by your own team, with attendance records.',
       keywords: ['Housekeeping Staff Pune', 'Housekeeping Manpower Pune', 'Housekeeping Manpower Supplier Pune', 'Housekeeping Manpower Agency Pune'],
@@ -627,7 +628,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Combining Housekeeping with Plant Upkeep',
         paragraphs: [
-          'Plants often need more than cleaning: [industrial security](/industrial-security-services-pune) at the gates, electrical and DG upkeep, and support staff. These can be combined with housekeeping under one [facility management contract](/facility-management-company-pune), or the technical side can be covered by our [facility maintenance services](/facility-maintenance-services-pune).',
+          'Plants often need more than cleaning: [industrial security](/industrial-security-services-pune) at the gates, electrical and DG upkeep, and support staff. These can be combined with housekeeping under one [industrial facility management](/industrial-facility-management-pune) contract, or the technical side can be covered by our [facility maintenance services](/facility-maintenance-services-pune).',
         ],
       },
     ],

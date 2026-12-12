@@ -62,7 +62,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
           { title: 'Housing societies', description: 'A complete site organisation plus co-operative society administration. See [facility management for housing societies](/facility-management-for-societies-pune).' },
           { title: 'Offices', description: 'Housekeeping, front desk, mailroom, helpdesk and upkeep for a single occupier. See [office facility management](/office-facility-management-pune).' },
           { title: 'Commercial buildings', description: 'Common areas, building services and vendor consolidation for owners and associations. See [commercial facility management](/commercial-facility-management-pune).' },
-          { title: 'Institutes, healthcare and plants', description: 'Sector-specific housekeeping, security and maintenance — for example [school housekeeping](/school-housekeeping-services-pune), [industrial housekeeping](/industrial-housekeeping-services-pune) and [industrial security](/industrial-security-services-pune).' },
+          { title: 'Institutes, healthcare and plants', description: 'Sector-specific housekeeping, security and maintenance — for example [school housekeeping](/school-housekeeping-services-pune) and, for manufacturing units and warehouses, [industrial facility management](/industrial-facility-management-pune).' },
         ],
       },
       {
@@ -125,7 +125,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
       { question: 'What does a facility management company do?', answer: 'It runs the services that keep a property working — cleaning, security, technical maintenance and support — through its own staff and processes, so the owner or occupier manages one partner instead of many vendors.' },
       { question: 'What is integrated facility management?', answer: 'Integrated facility management means one provider runs several site services, such as housekeeping, security, technical maintenance and support, under one contract, one site manager and one reporting line, instead of separate vendors for each.' },
       { question: 'Can I use KARGAR for just one service?', answer: 'Yes. Housekeeping, security, maintenance and staffing can be engaged individually or combined into integrated facility management.' },
-      { question: 'What does facility management cost in Pune?', answer: 'There is no standard rate. Cost depends mainly on the roles and headcount, shifts, the services included, whether materials and consumables are part of the scope, and maintenance coverage (AMC, on-call or resident technicians). We quote after a site survey.' },
+      { question: 'What does facility management cost in Pune?', answer: 'There is no standard rate. Cost depends mainly on the roles and headcount, shifts, the services included, whether materials and consumables are part of the scope, and maintenance coverage (AMC, on-call or resident technicians). We quote after a site survey. Our [facility management cost guide](/resources/facility-management-cost-pune) explains each factor.' },
       { question: 'Who is my point of contact under an integrated contract?', answer: 'A KARGAR facility or site manager, who coordinates every service in the contract. Escalations the site team cannot resolve go to KARGAR’s regional management.' },
       { question: 'Where is KARGAR based?', answer: 'Our office is in Unity Commercial, near Amar Business Zone, Baner, Pune. We deploy teams to sites across Pune and Pimpri-Chinchwad.' },
     ],
@@ -198,7 +198,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         heading: 'Why Committees Choose One Partner',
         paragraphs: [
           'When housekeeping, security and maintenance are separate contracts, every problem that sits between them becomes the committee’s problem. With one partner, the site manager owns those gaps. Committees still decide the budget and scope; KARGAR runs the day-to-day and reports back.',
-          'Each part of this model also stands on its own: [society housekeeping](/society-housekeeping-services-pune), [society security](/society-security-services-pune), [STP operation and maintenance](/stp-operation-maintenance-pune), [building maintenance](/building-maintenance-services-pune) and [landscaping maintenance](/landscaping-services-pune).',
+          'Each part of this model also stands on its own: [society housekeeping](/society-housekeeping-services-pune), [society security](/society-security-services-pune), [STP operation and maintenance](/stp-operation-maintenance-pune), [building maintenance](/building-maintenance-services-pune) and [landscaping maintenance](/landscaping-services-pune). If the committee is comparing providers or changing vendor, our [society facility management checklist](/resources/housing-society-facility-management-checklist) covers scope, compliance, reporting and handover.',
         ],
       },
       {
@@ -406,9 +406,10 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         rows: [
           ['Housekeeping', 'Housekeeping executives, janitors, office boys, pantry staff, specialised cleaning — see [housekeeping staff](/housekeeping-staff-pune)'],
           ['Security', 'Security guards, watchmen and gatekeepers, security supervisors, surveillance operators, bouncers, valets'],
-          ['Technical', 'Electricians, plumbers, STP operators, fire technicians, lift operators, access control and CCTV operators, MLCP operators'],
+          ['Technical', 'Electricians, plumbers, STP operators, multi-skilled technicians, fire technicians, lift operators, access control and CCTV operators, MLCP operators — see [technical manpower](/technical-manpower-services-pune)'],
           ['Amenities and grounds', 'Gardeners, garden supervisors, gym instructors, lifeguards'],
           ['Office and administration', 'Front desk, admin supervisors, site supervisors, mailroom and helpdesk staff'],
+          ['Site management', 'Facility or site managers and administration managers who run the site organisation'],
         ],
       },
       {

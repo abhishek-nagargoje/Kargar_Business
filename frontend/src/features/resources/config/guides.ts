@@ -445,6 +445,190 @@ export const guidePageList: GuidePageContent[] = [
       { label: 'Industrial Security Services', href: '/industrial-security-services-pune' },
     ],
   },
+
+  // ───────────────────────────── FACILITY MANAGEMENT COST ─────────────────────────────
+  // Same rule as the housekeeping cost guide: no rates, no ranges. Cost drivers only, each tied to
+  // a scope decision the buyer controls. Spares and out-of-hours terms are not claimed (pending facts).
+  {
+    path: '/resources/facility-management-cost-pune',
+    breadcrumbLabel: 'Facility Management Cost',
+    summary: 'What drives the price of a facility management contract, and how single-service and integrated quotes compare.',
+    seo: {
+      title: 'Facility Management Cost, Pune',
+      description:
+        'What drives facility management cost in Pune: manpower, shifts, statutory costs, supervision, maintenance coverage, materials, and comparing integrated quotes.',
+      keywords: ['Facility Management Cost Pune', 'Facility Management Contract Cost', 'Integrated Facility Management Pricing'],
+    },
+    h1: 'What Determines Facility Management Cost in Pune',
+    standfirst: 'A guide for committees, admin and plant teams reading a facility management quote for the first time.',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    intro: [
+      'A facility management quote is several quotes in one: manpower for housekeeping and security, technical coverage for the building’s systems, support services, and a management fee on top. Two quotes for the same property can differ widely because they assume different staffing, coverage and inclusions. This guide explains each part so you can compare quotes on the same basis. We do not publish rates, because a figure without your scope would mislead more than it helps.',
+    ],
+    sections: [
+      {
+        kind: 'table',
+        heading: 'The Parts of a Facility Management Quote',
+        caption: 'Facility management cost components and what changes them',
+        columns: ['Component', 'What changes the cost'],
+        rows: [
+          ['Soft services manpower', 'Housekeeping staff, guards, gardeners and other deployed roles, by shift. Usually the largest part of the quote. See the [housekeeping staffing guide](/resources/how-many-housekeeping-staff).'],
+          ['Wages and statutory costs', 'Statutory minimum wages notified by the Government of Maharashtra, employer PF and ESIC contributions, bonus and leave entitlements for every deployed person'],
+          ['Relief cover', 'Posts that run seven days or round the clock need extra people for weekly offs and leave'],
+          ['Supervision and site management', 'A resident facility or site manager and supervisors cost more than visiting supervision, and matter more as the team grows'],
+          ['Technical coverage model', 'Resident technicians, an AMC, or on-call support for electrical, plumbing, HVAC, DG, fire and STP/WTP systems. Each model prices differently'],
+          ['Planned maintenance scope', 'Which assets are on a preventive maintenance schedule as per OEM recommendations, and which stay under existing OEM or vendor AMCs'],
+          ['Materials, consumables and machines', 'Cleaning chemicals, washroom consumables and cleaning machines may be included or billed separately; for maintenance, agree how spares and parts are handled'],
+          ['Support services', 'Helpdesk and ticketing, reporting, statutory documentation and registers, mailroom or front desk where included'],
+          ['Management fee', 'The provider’s margin for recruitment, training, replacement, compliance and management'],
+        ],
+      },
+      {
+        kind: 'compare',
+        heading: 'Single-Service Contracts vs. Integrated Facility Management',
+        intro: 'Integrated facility management is not automatically cheaper. What it changes is how costs and responsibility are organised.',
+        left: {
+          title: 'Several single-service contracts',
+          items: [
+            'Each vendor prices its own supervision and management fee',
+            'Easy to compare one service at a time',
+            'Gaps between vendors are managed by your team or committee',
+          ],
+        },
+        right: {
+          title: 'One integrated contract',
+          items: [
+            'Supervision and site management can be shared across services',
+            'One management fee and one set of reports',
+            'The site manager owns problems that sit between services',
+          ],
+        },
+      },
+      {
+        kind: 'checklist',
+        heading: 'How to Compare Facility Management Quotes',
+        intro: 'Put every quote on the same plan before comparing the totals.',
+        groups: [
+          { title: 'Same deployment', items: ['Same roles and number of people per shift', 'Same relief cover for weekly offs and leave', 'Same supervision and site management'] },
+          { title: 'Same coverage', items: ['Which systems are covered and by which model: resident, AMC or on-call', 'Which assets stay under existing OEM or vendor AMCs', 'How breakdowns outside the plan are charged'] },
+          { title: 'Same inclusions', items: ['Materials, consumables and machines', 'Spares and parts for maintenance', 'Uniforms, safety gear and reporting'] },
+          { title: 'Same compliance', items: ['Wages at or above statutory minimums', 'PF and ESIC on actual wages', 'How payments to deployed staff can be verified'] },
+        ],
+      },
+      {
+        kind: 'callout',
+        heading: 'A low quote has to save money somewhere',
+        text: 'If one quote is far below the others for the same deployment, check which line is missing: fewer people than the plan needs, no relief cover, no supervision, materials excluded, or wages and statutory contributions not being paid properly. As the principal employer, you can be exposed when a contractor fails on wages or contributions, so ask how compliance will be evidenced.',
+      },
+      {
+        kind: 'prose',
+        heading: 'Getting a Quote You Can Rely On',
+        paragraphs: [
+          'An accurate quote needs a site survey: the property type and size, the services you want, shift timings, the equipment on site and the contracts already in place. KARGAR quotes after a survey and, under our 100% financial transparency commitment, clients can ask what the deployed staff are paid.',
+          'For the services themselves, see [facility management in Pune](/facility-management-company-pune), [facility management for housing societies](/facility-management-for-societies-pune) and [industrial facility management](/industrial-facility-management-pune). For housekeeping-only contracts, the [housekeeping cost guide](/resources/housekeeping-cost-pune) goes into more detail.',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How is facility management usually priced?', answer: 'Manpower is usually priced per person per month by role, technical coverage as a monthly AMC or per-visit charge, and a management fee on top. The exact structure differs by provider, which is why quotes should be compared line by line.' },
+      { question: 'Is integrated facility management cheaper than separate vendors?', answer: 'Not always. It can reduce duplicated supervision and management fees, but its main benefit is one accountable provider. Compare it on the same deployment and coverage as your current contracts.' },
+      { question: 'Can I get a facility management price without a site visit?', answer: 'You can get an indicative figure, but an accurate quote depends on deployment, shifts, equipment and existing contracts, which normally needs a site survey.' },
+      { question: 'Does KARGAR publish facility management rates?', answer: 'No. Every quote is built from the site’s scope after a survey, so a published rate would not reflect what you would pay.' },
+    ],
+    relatedLinks: [
+      { label: 'Facility Management Company in Pune', href: '/facility-management-company-pune' },
+      { label: 'Housekeeping Cost in Pune', href: '/resources/housekeeping-cost-pune' },
+      { label: 'Society Facility Management Checklist', href: '/resources/housing-society-facility-management-checklist' },
+    ],
+  },
+
+  // ───────────────────────────── SOCIETY FM CHECKLIST ─────────────────────────────
+  // Covers both selection and vendor handover (the proposed separate handover checklist is merged
+  // here). Society administration items mirror the co-op services on the society FM page.
+  {
+    path: '/resources/housing-society-facility-management-checklist',
+    breadcrumbLabel: 'Society FM Checklist',
+    summary: 'A managing committee’s checklist for scoping, choosing and handing over to a facility management provider.',
+    seo: {
+      title: 'Housing Society FM Checklist',
+      description:
+        'A housing society facility management checklist for committees: scope, staffing, compliance, reporting and a clean handover from the outgoing vendor.',
+      keywords: ['Housing Society Facility Management Checklist', 'Society Facility Management Checklist', 'Society Vendor Handover Checklist'],
+    },
+    h1: 'Housing Society Facility Management Checklist for Committees',
+    standfirst: 'For managing committees in Pune moving to a new facility management provider, or reviewing the one they have.',
+    datePublished: '2026-12-12',
+    dateModified: '2026-12-12',
+    intro: [
+      'Committee members change every few years, but the society’s services have to run every day. A written checklist keeps the scope, the vendor’s obligations and the handover clear, whoever is on the committee. This one is in four parts: defining the scope, checking a provider, setting up reporting, and handing over from the outgoing vendor.',
+    ],
+    sections: [
+      {
+        kind: 'checklist',
+        heading: '1. Define What the Society Needs',
+        intro: 'List every service and asset before asking for proposals, so every provider prices the same scope.',
+        groups: [
+          { title: 'Services', items: ['Housekeeping of common areas, lobbies, lifts, staircases, basements and amenities', 'Security at gates and patrols, with visitor and vehicle management', 'Waste management with wet/dry segregation, and OWC operation if the society has one', 'Gardening and landscaping'] },
+          { title: 'Technical assets', items: ['STP and WTP, with their capacity in KLD', 'Lifts, DG set, pumps and electrical panels', 'Fire alarm and fire-fighting systems, solar, CCTV and access control', 'Which assets already have an AMC, and with whom'] },
+          { title: 'Amenities', items: ['Clubhouse, gym and swimming pool', 'Multi-level car parking, if any', 'Staff needed for each: gym instructor, lifeguard, MLCP operator'] },
+        ],
+      },
+      {
+        kind: 'checklist',
+        heading: '2. Check the Provider',
+        groups: [
+          { title: 'People', items: ['Police verification and background checks before deployment', 'Who employs the staff, and how replacements are handled', 'Training: what is covered and who delivers it'] },
+          { title: 'Compliance', items: ['Wages at or above statutory minimums', 'PF and ESIC on actual wages, with evidence', 'For security, the agency’s licence under the PSARA Act; see [choosing a security agency](/resources/how-to-choose-a-security-agency-pune)'] },
+          { title: 'Structure', items: ['Who the committee’s day-to-day contact will be', 'Who supervises each service on each shift', 'How escalation works above the site team'] },
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '3. Agree Reporting and Escalation',
+        intro: 'Decide what the committee receives and how often, and write it into the contract.',
+        caption: 'Suggested reporting for a housing society facility management contract',
+        columns: ['Report or record', 'Frequency', 'What it shows'],
+        rows: [
+          ['Staff attendance', 'Daily, reviewed monthly', 'Whether every post and shift was covered'],
+          ['Visitor and vehicle registers', 'Kept daily', 'Who entered the society and when'],
+          ['STP/WTP log', 'Daily', 'Plant operation and readings recorded by the operator'],
+          ['Complaints and requests', 'Weekly', 'Requests raised by residents and when each was closed'],
+          ['Maintenance record', 'Monthly', 'Planned maintenance done, breakdowns and pending items'],
+          ['Performance review', 'Monthly or quarterly', 'Issues, improvements and scope changes, reviewed with the committee'],
+        ],
+        note: 'These are suggestions to adapt, not a statutory list. Your society’s bye-laws and the registrar’s requirements govern its own records.',
+      },
+      {
+        kind: 'checklist',
+        heading: '4. Hand Over From the Outgoing Vendor',
+        intro: 'Most problems in a vendor change come from things nobody listed. Collect these before the outgoing vendor leaves.',
+        groups: [
+          { title: 'Assets and keys', items: ['An asset list with the condition of each item', 'Keys, access cards and passwords for panels, CCTV and access control', 'Tools, machines and stock that belong to the society'] },
+          { title: 'Records', items: ['Registers: visitors, vehicles, attendance, complaints', 'STP/WTP logs and maintenance records', 'AMC contracts, warranties and service-provider contacts'] },
+          { title: 'Continuity', items: ['A changeover date, or a phased plan if contracts end at different times', 'Whether well-performing staff will be retained by the new provider', 'A short overlap or walk-through so the new team learns the site'] },
+        ],
+      },
+      {
+        kind: 'prose',
+        heading: 'Where KARGAR Fits',
+        paragraphs: [
+          'Society management is where KARGAR built its practice. We set up a complete site organisation under one facility or site manager and also support co-operative society administration such as registration and handover, account audit and statutory documentation, conveyance and deemed conveyance, and AGM and registrar filings. See [facility management for housing societies](/facility-management-for-societies-pune), or the individual services: [society housekeeping](/society-housekeeping-services-pune), [society security](/society-security-services-pune) and [STP operation and maintenance](/stp-operation-maintenance-pune).',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Should a society hire one facility management company or separate vendors?', answer: 'Either can work. One provider gives the committee one point of accountability for gaps between services; separate vendors are easier to compare individually. Use the same scope list for both options.' },
+      { question: 'What should a society ask the outgoing vendor to hand over?', answer: 'The asset list, keys and access credentials, registers and logs, AMC contracts and warranties, and any tools or stock that belong to the society.' },
+      { question: 'How often should the committee review the facility management provider?', answer: 'A monthly or quarterly review against attendance, complaints, maintenance records and agreed scope works for most societies.' },
+      { question: 'Can staff from the old vendor continue under the new one?', answer: 'Often, yes. Retaining staff who already know the society is worth discussing with the new provider, subject to their verification and employment process.' },
+    ],
+    relatedLinks: [
+      { label: 'Facility Management for Societies', href: '/facility-management-for-societies-pune' },
+      { label: 'Facility Management Cost in Pune', href: '/resources/facility-management-cost-pune' },
+      { label: 'Choosing a Security Agency', href: '/resources/how-to-choose-a-security-agency-pune' },
+    ],
+  },
 ];
 
 export const guidePagesByPath: Record<string, GuidePageContent> = Object.fromEntries(

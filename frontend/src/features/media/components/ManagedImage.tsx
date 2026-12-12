@@ -1,5 +1,6 @@
 import { OptimizedImage } from '@/components/ui/OptimizedImage';
 import { useManagedImage } from '../hooks/useManagedImage';
+import { staticSrcSet } from '@/config/responsiveImages';
 import type { MediaPlacement } from '@/types';
 
 interface ManagedImageProps {
@@ -50,6 +51,7 @@ export function ManagedImage({
   return (
     <OptimizedImage
       src={managed?.publicUrl ?? fallbackSrc}
+      srcSet={managed ? undefined : staticSrcSet(fallbackSrc)}
       alt={managed?.altText ?? fallbackAlt}
       width={managed?.width ?? undefined}
       height={managed?.height ?? undefined}

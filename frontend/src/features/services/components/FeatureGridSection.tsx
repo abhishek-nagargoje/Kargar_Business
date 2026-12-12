@@ -4,7 +4,8 @@ import { Link } from 'react-router';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import type { ServiceBlockProps } from '../registry/BlockRenderer';
-import * as LucideIcons from 'lucide-react';
+import { Check, CheckCircle } from 'lucide-react';
+import { resolveBlockIcon } from '../config/blockIcons';
 
 interface FeatureItem {
   title: string;
@@ -96,7 +97,7 @@ export const FeatureGridSection = memo(function FeatureGridSection({ entity, blo
             {items.map((item, i) => (
               <div key={i} className="flex items-start gap-4">
                 <div className="mt-1 flex-shrink-0 w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center">
-                   <LucideIcons.Check size={14} strokeWidth={3} aria-hidden="true" />
+                   <Check size={14} strokeWidth={3} aria-hidden="true" />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-navy-900 mb-1">
@@ -144,15 +145,7 @@ export const FeatureGridSection = memo(function FeatureGridSection({ entity, blo
             {items.map((item, i) => {
               const iconKey = item.iconKey || 'check-circle';
               
-              // Helper function to find icon (case-insensitive)
-              const findIcon = (key: string) => {
-                const iconName = Object.keys(LucideIcons).find(
-                  (name) => name.toLowerCase() === key.toLowerCase().replace(/-/g, '')
-                );
-                return iconName ? LucideIcons[iconName as keyof typeof LucideIcons] as React.ElementType : LucideIcons.CheckCircle;
-              };
-              
-              const IconComponent = findIcon(iconKey);
+              const IconComponent = resolveBlockIcon(iconKey, CheckCircle);
               
               return (
                 <div key={i} className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition-all duration-300 group">

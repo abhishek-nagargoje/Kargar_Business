@@ -1,6 +1,10 @@
-import { copyFileSync, existsSync, readFileSync, readdirSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildRouteInventory } from './route-inventory';
+import { routeToStaticFile } from './seo.config';
+import { generateSitemap, setLastmodManifest } from './generate-sitemap';
+import { buildDate, readLastmodManifest, refreshLastmods, writeLastmodManifest } from './content-lastmod';
 
 function resolve(relative: string): string {
   return fileURLToPath(new URL(relative, import.meta.url));
@@ -73,6 +77,28 @@ function postbuild() {
     process.exit(1);
   }
   console.log('[postbuild] No raw markdown links in prerendered HTML.');
+
+  // Content-based sitemap lastmod: fingerprint each prerendered page and date only real changes.
+  const manifest = readLastmodManifest();
+  const pages = buildRouteInventory()
+    .filter((page) => !page.noindex && page.type !== 'guide')
+    .map((page) => ({ path: page.path, file: join(distDir, routeToStaticFile(page.path)) }))
+    .filter(({ file }) => existsSync(file))
+    .map(({ path, file }) => ({ path, html: readFileSync(file, 'utf8') }));
+  const changed = refreshLastmods(manifest, pages, buildDate());
+  writeLastmodManifest(manifest);
+  setLastmodManifest(manifest);
+  const sitemap = generateSitemap();
+  writeFileSync(join(distDir, 'sitemap.xml'), sitemap, 'utf8');
+  writeFileSync(resolve('../../public/sitemap.xml'), sitemap, 'utf8');
+  if (changed.length === 0) {
+    console.log('[postbuild] lastmod: no page content changed against lastmod-manifest.json.');
+  } else {
+    console.log(`[postbuild] lastmod: ${changed.length} page(s) changed content and were dated ${buildDate()}: ${changed.join(', ')}`);
+    if (process.env.VERCEL || process.env.CI) {
+      console.warn('[postbuild] WARNING: lastmod-manifest.json is out of date in this commit. Run `npm run build` locally and commit scripts/seo/lastmod-manifest.json so these dates stay fixed on later deploys.');
+    }
+  }
   console.log('[postbuild] Postbuild verification successfully completed.');
 }
 

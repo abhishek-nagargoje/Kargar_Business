@@ -18,6 +18,8 @@ interface OptimizedImageProps extends Partial<ImageConfig> {
   objectFit?: 'cover' | 'contain' | 'fill' | 'none';
   /** Whether the image is decorative (sets alt="" and aria-hidden) */
   decorative?: boolean;
+  /** Responsive candidates, e.g. from staticSrcSet(); pair with `sizes`. */
+  srcSet?: string;
 }
 
 /**
@@ -57,8 +59,12 @@ function OptimizedImageBase({
   // into `objectFit="cover"` explicitly rather than the other way around.
   objectFit = 'contain',
   decorative = false,
+  srcSet,
 }: OptimizedImageProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  // Priority (above-the-fold) images start visible: the app re-renders over the prerendered HTML
+  // with createRoot, so starting at opacity-0 hid the hero (the LCP element) until the JS bundle
+  // had run and the image fired onLoad again. Lazy images keep the blur-up fade.
+  const [isLoaded, setIsLoaded] = useState(priority);
   const [hasError, setHasError] = useState(false);
 
   const handleLoad = useCallback(() => {
@@ -90,6 +96,7 @@ function OptimizedImageBase({
       {/* Main image */}
       <img
         src={imgSrc}
+        srcSet={hasError ? undefined : srcSet}
         alt={decorative ? '' : alt}
         width={width}
         height={height}

@@ -27,6 +27,11 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
+      # `npm run build` prerenders every route with Playwright Chromium (Vercel uses
+      # @sparticuz/chromium instead). The runner has no Playwright browser by default.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Type Check
         run: npm run type-check
 

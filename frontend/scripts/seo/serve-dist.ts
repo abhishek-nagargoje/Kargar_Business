@@ -5,6 +5,7 @@
  * filesystem → rewrites → 404.html with status 404. It is a test harness, not a production server.
  */
 import { createServer, type Server } from 'node:http';
+import { gzipSync } from 'node:zlib';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,8 +66,15 @@ export function startDistServer(port = 4180): Promise<{ server: Server; baseUrl:
       for (const rule of headerRules) {
         if (rule.re.test(path)) for (const h of rule.headers) headers[h.key] = h.value;
       }
+      // Gzip text assets like Vercel does, so local Lighthouse runs measure realistic transfer sizes.
+      let body: Buffer = readFileSync(file);
+      if (/gzip/.test(req.headers['accept-encoding'] ?? '') && /\.(html|js|css|json|xml|svg|txt|webmanifest)$/.test(file)) {
+        body = gzipSync(body);
+        headers['Content-Encoding'] = 'gzip';
+        headers.Vary = 'Accept-Encoding';
+      }
       res.writeHead(status, headers);
-      res.end(req.method === 'HEAD' ? undefined : readFileSync(file));
+      res.end(req.method === 'HEAD' ? undefined : body);
     };
 
     if (path.length > 1 && path.endsWith('/')) {

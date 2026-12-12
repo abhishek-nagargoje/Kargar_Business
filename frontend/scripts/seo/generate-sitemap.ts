@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { buildRouteInventory, type RoutePage } from './route-inventory';
 import { SITE_URL } from './seo.config';
+import { readLastmodManifest, type LastmodManifest } from './content-lastmod';
 import { clusters } from '../../src/features/pune-landing/config/punePages';
 import { housekeepingPages } from '../../src/features/pune-landing/config/pages/housekeeping';
 import { facilityManagementPages } from '../../src/features/pune-landing/config/pages/facilityManagement';
@@ -32,6 +33,13 @@ function lastCommitDate(relPath: string): string | undefined {
   return lastCommitCache.get(relPath);
 }
 
+let lastmodManifest: LastmodManifest = readLastmodManifest();
+
+/** Lets postbuild regenerate the sitemap after refreshing the manifest from the prerendered HTML. */
+export function setLastmodManifest(manifest: LastmodManifest): void {
+  lastmodManifest = manifest;
+}
+
 const PAGES_DIR = 'src/features/pune-landing/config/pages';
 
 /**
@@ -54,11 +62,16 @@ const LANDING_SOURCE_BY_PATH: Record<string, string> = Object.fromEntries(
 /**
  * `lastmod` must reflect real content changes — stamping every URL with the build date on every
  * deploy teaches Google to ignore the field. Guides carry an explicit dateModified; other pages use
- * the last commit to the file that defines their content, and omit lastmod when that is unknown.
+ * the content-based date in lastmod-manifest.json, falling back to the last commit to the file that
+ * defines their content, and omit lastmod when neither is known.
  * Uncommitted local edits are not reflected until committed.
  */
 function lastModified(page: RoutePage): string | undefined {
   if (page.type === 'guide') return guidePagesByPath[page.path]?.dateModified;
+  // Preferred: content-based date from the committed manifest (see content-lastmod.ts).
+  const fromManifest = lastmodManifest[page.path]?.lastmod;
+  if (fromManifest) return fromManifest;
+  // Fallback for pages not yet in the manifest: last commit to the source file.
   if (page.type === 'landing') {
     const source = LANDING_SOURCE_BY_PATH[page.path];
     return source ? lastCommitDate(source) : undefined;

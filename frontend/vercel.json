@@ -187,6 +187,14 @@
       "destination": "/resources/housing-society-facility-management-checklist.html"
     },
     {
+      "source": "/resources/security-guard-post-planning-pune",
+      "destination": "/resources/security-guard-post-planning-pune.html"
+    },
+    {
+      "source": "/resources/housekeeping-quotation-comparison-pune",
+      "destination": "/resources/housekeeping-quotation-comparison-pune.html"
+    },
+    {
       "source": "/services/hard-services",
       "destination": "/services/hard-services.html"
     },
@@ -231,6 +239,11 @@
     },
     {
       "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
       "destination": "/",
       "permanent": true
     },

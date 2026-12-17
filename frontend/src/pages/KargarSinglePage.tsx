@@ -478,9 +478,11 @@ function ContactPage() {
           <div className="kb-info-card">
             <div className="kb-info-card__copy">
               <h2>Get in Touch</h2>
-              <p>Reach out to us using any of the following channels.</p>
+              <p>Reach out to us using any of the following channels. Already a KARGAR client? See <Link to="/support" className="font-semibold underline underline-offset-2 focus-ring rounded-sm">facility support</Link> for site requests and escalations.</p>
               <OptimizedImage
                 src="/images/page/contact-building.webp"
+                srcSet={staticSrcSet('/images/page/contact-building.webp')}
+                sizes="(min-width: 1024px) 400px, 100vw"
                 alt="Modern commercial office building"
                 showBlur={false}
               />
@@ -598,7 +600,7 @@ export function Footer() {
         <FooterDirectory />
         {/* Main Footer Row: Brand Area (40-45%) & Social Media Area (55-60%) */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 pb-6">
-          {/* Left Area: Logo & Fazier Badge */}
+          {/* Left Area: Logo. The Fazier launch badge was removed on 2026-12-17: its listing URL returned 404. */}
           <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 shrink-0">
             <div
               onDoubleClick={() => navigate('/admin/login')}
@@ -607,23 +609,6 @@ export function Footer() {
             >
               <BrandLogo className="w-full h-auto" />
             </div>
-            <div className="hidden sm:block h-8 w-[1px] bg-navy-800" aria-hidden="true" />
-            <a
-              href="https://fazier.com/launches/www.kargarbusinessservices.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="KARGAR Facility Management on Fazier"
-              className="inline-block transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-orange-500 rounded shrink-0"
-            >
-              <img
-                src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light"
-                width="200"
-                alt="KARGAR Facility Management on Fazier"
-                loading="lazy"
-                decoding="async"
-                className="max-w-[180px] sm:max-w-[200px] w-full h-auto flex-shrink-0"
-              />
-            </a>
           </div>
 
           {/* Right Area: Follow Us & Circular Social Media Icons */}

@@ -285,6 +285,8 @@ async function main() {
       await fill(page, '12345678');
       await page.locator('#contact-form button[type="submit"]').click();
       await page.waitForTimeout(800);
+      const phoneField = await page.evaluate(() => `${document.activeElement?.getAttribute('name')} aria-invalid=${document.activeElement?.getAttribute('aria-invalid')}`);
+      record('validation: invalid phone field marked and focused', '/contact-us', 'phone aria-invalid=true', phoneField, phoneField === 'phone aria-invalid=true');
       const text = await statusOf(page);
       record('validation: invalid phone', '/contact-us', 'error naming the mobile number, no request', `"${text.slice(0, 80)}", ${cap.leads.length + cap.emails.length} requests`, text.includes('mobile number') && cap.leads.length + cap.emails.length === 0);
       await ctx.close();

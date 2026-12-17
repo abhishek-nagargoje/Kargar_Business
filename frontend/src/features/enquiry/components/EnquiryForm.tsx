@@ -103,7 +103,7 @@ export function EnquiryForm() {
   const idPrefix = useId();
   const [searchParams] = useSearchParams();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const [status, setStatus] = useState<{ tone: 'success' | 'error'; text: string; field?: string } | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   /** One id per enquiry, kept across retries so the server never emails the same lead twice. */
@@ -181,6 +181,7 @@ export function EnquiryForm() {
     // What the visitor entered; a retry with the same contents must not insert a second DB row.
     const fingerprint = JSON.stringify({ ...submission, submissionId: '', startedAt: 0 });
 
+    let invalidField: string | undefined;
     setIsSubmitting(true);
     setStatus(null);
     try {
@@ -215,14 +216,25 @@ export function EnquiryForm() {
       submissionIdRef.current = crypto.randomUUID();
       startedAtRef.current = Date.now();
     } catch (error) {
-      // Thrown only for invalid input; the message says which field to fix.
+      // Thrown only for invalid input; the message and `cause` say which field to fix.
       const message = error instanceof Error ? error.message : ERROR_MESSAGE;
-      setStatus({ tone: 'error', text: message });
+      invalidField = error instanceof Error && typeof error.cause === 'string' ? error.cause : undefined;
+      setStatus({ tone: 'error', text: message, field: invalidField });
       toast.error(message, SILENT_TOAST);
     } finally {
       setIsSubmitting(false);
-      statusRef.current?.focus();
+      const input = invalidField ? form.elements.namedItem(invalidField) : null;
+      (input instanceof HTMLElement ? input : statusRef.current)?.focus();
     }
+  };
+
+  /** Ties a service-level validation error to the field it names. */
+  const fieldError = (field: string, hintId?: string) => {
+    const invalid = status?.field === field;
+    return {
+      'aria-invalid': invalid || undefined,
+      'aria-describedby': [hintId, invalid && `${idPrefix}-status`].filter(Boolean).join(' ') || undefined,
+    };
   };
 
   return (
@@ -245,16 +257,16 @@ export function EnquiryForm() {
       <div className="kb-form-grid">
         <label htmlFor={`${idPrefix}-name`}>
           <span>Full name <b aria-hidden="true">*</b></span>
-          <input id={`${idPrefix}-name`} name="name" autoComplete="name" required minLength={2} maxLength={100} />
+          <input id={`${idPrefix}-name`} name="name" autoComplete="name" required minLength={2} maxLength={100} {...fieldError('name')} />
         </label>
         <label htmlFor={`${idPrefix}-phone`}>
           <span>Phone number <b aria-hidden="true">*</b></span>
-          <input id={`${idPrefix}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" required minLength={8} maxLength={20} aria-describedby={`${idPrefix}-phone-hint`} />
+          <input id={`${idPrefix}-phone`} name="phone" type="tel" autoComplete="tel" inputMode="tel" required minLength={8} maxLength={20} {...fieldError('phone', `${idPrefix}-phone-hint`)} />
           <small id={`${idPrefix}-phone-hint`} className="kb-field-hint">10-digit mobile, or with +91</small>
         </label>
         <label htmlFor={`${idPrefix}-email`}>
           <span>Email address <b aria-hidden="true">*</b></span>
-          <input id={`${idPrefix}-email`} name="email" type="email" autoComplete="email" required maxLength={160} />
+          <input id={`${idPrefix}-email`} name="email" type="email" autoComplete="email" required maxLength={160} {...fieldError('email')} />
         </label>
         <label htmlFor={`${idPrefix}-company`}>
           Company or society name
@@ -312,8 +324,8 @@ export function EnquiryForm() {
         )}
       </button>
 
-      <div ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className={status ? `kb-enquiry-status kb-enquiry-status--${status.tone}` : 'sr-only'}>
-        {status?.text}
+      <div ref={statusRef} id={`${idPrefix}-status`} tabIndex={-1} role="status" aria-live="polite" className={status ? `kb-enquiry-status kb-enquiry-status--${status.tone}` : 'sr-only'}>
+        {status?.text ?? (isSubmitting ? 'Submitting your enquiry' : '')}
       </div>
 
       <small><Lock size={15} aria-hidden="true" /> We use these details only to respond to your enquiry. See our <a href="/privacy-policy">privacy policy</a>.</small>

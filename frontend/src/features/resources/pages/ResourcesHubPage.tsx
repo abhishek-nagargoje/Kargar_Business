@@ -26,13 +26,13 @@ const topics: { id: string; heading: string; intro: string; paths: string[] }[] 
     id: 'choosing',
     heading: 'Choosing and Budgeting for a Provider',
     intro: 'For committees and admin teams comparing housekeeping or facility management providers, or reviewing a quote: what to check before signing, and what actually drives the monthly cost.',
-    paths: ['/resources/how-to-choose-a-housekeeping-company-pune', '/resources/housekeeping-cost-pune', '/resources/facility-management-cost-pune'],
+    paths: ['/resources/how-to-choose-a-housekeeping-company-pune', '/resources/housekeeping-cost-pune', '/resources/housekeeping-quotation-comparison-pune', '/resources/facility-management-cost-pune'],
   },
   {
     id: 'planning',
     heading: 'Planning Scope and Staffing',
     intro: 'For facility heads defining the work itself: which tasks happen daily, weekly and monthly, and how to estimate the team needed to cover them.',
-    paths: ['/resources/office-housekeeping-checklist', '/resources/how-many-housekeeping-staff', '/resources/housing-society-facility-management-checklist'],
+    paths: ['/resources/office-housekeeping-checklist', '/resources/how-many-housekeeping-staff', '/resources/security-guard-post-planning-pune', '/resources/housing-society-facility-management-checklist'],
   },
 ];
 

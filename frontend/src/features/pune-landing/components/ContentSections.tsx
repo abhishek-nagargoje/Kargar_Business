@@ -1,9 +1,9 @@
-import { Fragment } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { CheckCircle } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import type { ContentSection, InlineText } from '../domain/types';
+import type { ContentSection, InlineText, WorksheetTool } from '../domain/types';
 import { parseInline } from '../utils/inlineText';
 
 const LINK_CLASS = 'text-orange-600 font-semibold underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm';
@@ -50,7 +50,7 @@ function SectionIntro({ text }: { text?: InlineText }) {
   );
 }
 
-function SectionBody({ section }: { section: ContentSection }) {
+function SectionBody({ section, renderTool }: { section: ContentSection; renderTool?: (tool: WorksheetTool) => ReactNode }) {
   switch (section.kind) {
     case 'prose':
       return (
@@ -227,18 +227,31 @@ function SectionBody({ section }: { section: ContentSection }) {
           </div>
         </Container>
       );
+
+    case 'tool':
+      return (
+        <Container size="lg">
+          <SectionHeading title={section.heading} align="center" className="mb-10" />
+          <SectionIntro text={section.intro} />
+          {renderTool?.(section.tool)}
+        </Container>
+      );
   }
 }
 
 /** Renders a page's body sections in order, alternating backgrounds (`startAlt` = first section tinted). */
-export function ContentSections({ sections, startAlt = false }: { sections: ContentSection[]; startAlt?: boolean }) {
+/**
+ * `renderTool` supplies the worksheet components for `tool` sections, so only the pages that use a
+ * worksheet (guides) load its code.
+ */
+export function ContentSections({ sections, startAlt = false, renderTool }: { sections: ContentSection[]; startAlt?: boolean; renderTool?: (tool: WorksheetTool) => ReactNode }) {
   return (
     <>
       {sections.map((section, i) => {
         const alt = (i % 2 === 0) === startAlt;
         return (
           <section key={section.heading} className={`py-14 lg:py-20 ${alt ? 'bg-slate-50' : 'bg-white'}`}>
-            <SectionBody section={section} />
+            <SectionBody section={section} renderTool={renderTool} />
           </section>
         );
       })}

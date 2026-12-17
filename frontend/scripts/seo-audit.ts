@@ -62,7 +62,13 @@ const PROBES: Probe[] = [
   { path: '/about-us', status: 308, location: '/company-profile' },
   // GSC "Not found (404)" (Nov 2026): legacy homepage URL.
   { path: '/home', status: 308, location: '/' },
-  { path: '/home/', status: 308, location: '/', maxHops: 2, note: 'slash strip, then alias' },
+  { path: '/home/', status: 308, location: '/', maxHops: 2, note: 'one hop if Vercel applies the /home/ redirect before slash stripping' },
+  // GSC "Crawled - currently not indexed" example (Dec 2026): must reach the 200 support page in one hop.
+  { path: '/support/', status: 308, location: '/support' },
+  { path: '/support', status: 200, canonical: '/support' },
+  // Failed GSC sitemap submission (Dec 2026) — the path does not exist and must stay a 404.
+  { path: '/sitemap_index.xm', status: 404, note: 'obsolete GSC submission; real sitemap is /sitemap.xml' },
+  { path: '/?ref=producthunt', status: 200, canonical: '/' },
   { path: '/contact-us?source=homepage&cta_position=hero', status: 200, canonical: '/contact-us' },
   { path: '/contact-us?service=/housekeeping-services-pune&source=pune_landing_hero', status: 200, canonical: '/contact-us' },
   { path: '/contact-us?category=hard&source=category_card_hard', status: 200, canonical: '/contact-us' },
@@ -196,6 +202,8 @@ async function main() {
         imageCount: page.imageCount,
         imagesMissingAlt: page.imagesMissingAlt,
       });
+      const doctypes = (res.body.match(/<!doctype/gi) ?? []).length;
+      if (doctypes !== 1) record.issues.push(`HIGH: ${doctypes} doctype declarations (expected 1)`);
 
       // Only follow links from pages that are themselves part of the site (not probes/404s).
       for (const link of page.internalLinks) {

@@ -135,13 +135,13 @@ export function isValidEmail(raw: string): boolean {
 export async function submitContactMessage(input: ContactSubmission, options: { alreadyStored?: boolean } = {}): Promise<ContactResult> {
   // ---- Validate ----
   if (input.name.trim().length < 2 || !input.email.trim()) {
-    throw new Error('Name and email are required fields.');
+    throw new Error('Name and email are required fields.', { cause: input.name.trim().length < 2 ? 'name' : 'email' });
   }
   if (!isValidEmail(input.email)) {
-    throw new Error('Please enter a valid email address.');
+    throw new Error('Please enter a valid email address.', { cause: 'email' });
   }
   if (!input.phone || !isValidPhone(input.phone)) {
-    throw new Error('Please enter a valid mobile number: 10 digits, or with +91.');
+    throw new Error('Please enter a valid mobile number: 10 digits, or with +91.', { cause: 'phone' });
   }
 
   const context = resolveEnquiryContext(input);

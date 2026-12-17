@@ -45,8 +45,8 @@ export function useContactNavigation() {
           const form = document.getElementById('contact-form');
           if (form) {
             form.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            // Focus the first input field
-            const firstInput = form.querySelector<HTMLInputElement>('input:not([type="hidden"])');
+            // Focus the first visible input (the honeypot comes first and has tabindex -1)
+            const firstInput = form.querySelector<HTMLInputElement>('input:not([type="hidden"]):not([tabindex="-1"])');
             if (firstInput) {
               firstInput.focus();
             }

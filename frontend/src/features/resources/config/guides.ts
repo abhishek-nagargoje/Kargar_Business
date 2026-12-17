@@ -236,6 +236,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'How to Compare Quotes Fairly',
+        intro: 'For a printable side-by-side sheet and a worked example, see [how to compare housekeeping quotations in Pune](/resources/housekeeping-quotation-comparison-pune).',
         groups: [
           { title: 'Normalise the scope', items: ['Same number of staff and shifts', 'Same task list and frequencies', 'Same supervision level'] },
           { title: 'Check inclusions', items: ['Materials and consumables', 'Machines and equipment', 'Uniforms and safety gear'] },
@@ -429,7 +430,7 @@ export const guidePageList: GuidePageContent[] = [
         kind: 'prose',
         heading: 'Working Out How Many Guards You Need',
         paragraphs: [
-          'Count posts and hours, not floor area. One post manned round the clock needs three guards on duty each day plus relief for weekly offs, so about four people for that post. Add day-only posts, patrols and a supervisor where there are several posts. Then compare agencies on that same plan.',
+          'Count posts and hours, not floor area. One post manned round the clock needs three guards on duty each day plus relief for weekly offs, so about four people for that post. Add day-only posts, patrols and a supervisor where there are several posts. Then compare agencies on that same plan. Our [security guard post planning sheet](/resources/security-guard-post-planning-pune) lays out each post and adds up the hours for you.',
           'KARGAR provides [security services in Pune](/security-services-pune) using this method, with separate set-ups for [corporate offices and commercial buildings](/corporate-security-services-pune), [factories and warehouses](/industrial-security-services-pune) and [housing societies](/society-security-services-pune).',
         ],
       },
@@ -443,6 +444,7 @@ export const guidePageList: GuidePageContent[] = [
       { label: 'Security Services in Pune', href: '/security-services-pune' },
       { label: 'Corporate Security Services', href: '/corporate-security-services-pune' },
       { label: 'Industrial Security Services', href: '/industrial-security-services-pune' },
+      { label: 'Security Guard Post Planning Sheet', href: '/resources/security-guard-post-planning-pune' },
     ],
   },
 
@@ -628,6 +630,168 @@ export const guidePageList: GuidePageContent[] = [
       { label: 'Facility Management Cost in Pune', href: '/resources/facility-management-cost-pune' },
       { label: 'Choosing a Security Agency', href: '/resources/how-to-choose-a-security-agency-pune' },
     ],
+  },
+  // ───────────────────────────── SECURITY POST PLANNING (2026-12-17) ─────────────────────────────
+  // Worksheet only: coverage hours from the buyer's own inputs. No statutory advice, no headcount
+  // promise, no rates. The worked example numbers are checked in tests/worksheet-math.test.ts.
+  {
+    path: '/resources/security-guard-post-planning-pune',
+    breadcrumbLabel: 'Security Post Planning Sheet',
+    summary: 'A printable sheet to list each guard post with its hours, duties, backup and escalation, and add up the coverage hours before you ask for quotes.',
+    seo: {
+      title: 'Security Guard Post Planning',
+      description:
+        'Security guard post planning for Pune properties: a printable sheet to list each post with its hours, duties, backup and escalation, and add up coverage hours.',
+      keywords: ['Security Guard Post Planning', 'Security Post Plan Pune', 'Security Guard Coverage Hours'],
+    },
+    h1: 'Security Guard Post Planning Sheet for Pune Properties',
+    standfirst: 'For society committees, admin managers and plant teams who want to agree where guards are needed, and when, before comparing security agencies.',
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    intro: [
+      'A security quote is easier to judge when you already know what you are buying: which posts must be manned, for how many hours, on which days, and what each guard records. This sheet helps you write that down for your Pune property and adds up the coverage hours as you go. It does not decide how many guards you need; that comes from a roster review, explained below.',
+    ],
+    sections: [
+      {
+        kind: 'table',
+        heading: 'Worked Example: One Gate and a Delivery Bay',
+        intro: 'An illustrative site with a main gate that is always manned and a delivery bay that is open during the working day.',
+        caption: 'Worked example of weekly coverage hours for two security posts',
+        columns: ['Post', 'Hours manned', 'Days per week', 'Handover overlap', 'Weekly coverage'],
+        rows: [
+          ['Main gate', 'Round the clock (24 hours)', '7', '45 minutes a day (three handovers of 15 minutes)', '24.75 × 7 = 173.25 hours'],
+          ['Delivery bay', '8:00 am to 6:00 pm (10 hours)', '6', 'None', '10 × 6 = 60 hours'],
+          ['Total', '', '', '', '233.25 hours a week'],
+        ],
+        note: '233.25 hours is about 29 eight-hour shifts a week. That is a measure of coverage, not the number of guards: shift pattern, weekly offs, leave, relief cover and supervision still have to be planned.',
+      },
+      {
+        kind: 'tool',
+        heading: 'Plan Your Own Posts',
+        intro: 'The sheet opens with the worked example. Change the values, add posts, or start blank, then print it for your committee or admin team. Nothing you type is saved or sent.',
+        tool: 'security-post-plan',
+      },
+      {
+        kind: 'checklist',
+        heading: 'What to Write in Each Field',
+        groups: [
+          { title: 'Where and when', items: ['Post: one line per place a guard must stand or patrol, such as a gate, lobby, loading bay or round', 'Hours and days: when the post must be manned, not when the building is open', 'Handover overlap: the minutes per day one guard spends briefing the next'] },
+          { title: 'What the post does', items: ['Duties: what the guard checks and what they record, for example a visitor log or material gate passes', 'Backup: who covers the post during breaks or a short absence', 'Escalation: who the guard calls first when something goes wrong'] },
+        ],
+      },
+      {
+        kind: 'callout',
+        heading: 'From Coverage Hours to a Roster',
+        text: 'Coverage hours tell you how much guarding the site needs. Turning them into a headcount means deciding shift lengths, weekly offs, leave and relief cover, and whether the site needs a supervisor, all within the labour rules that apply to the agency’s staff. That roster review is the security agency’s job, and this sheet is not legal or statutory advice. Ask each agency to show its roster against your post list, as our [guide to choosing a security agency](/resources/how-to-choose-a-security-agency-pune) recommends.',
+      },
+      {
+        kind: 'prose',
+        heading: 'Using the Sheet With KARGAR',
+        paragraphs: [
+          'Bring the printed sheet to the site assessment, or attach the details to your enquiry. We check the posts on the ground, then propose the roster, supervision and relief cover in writing. See how we set up [security guard services in Pune](/security-services-pune), and how posts work for [housing society security](/society-security-services-pune).',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Does the sheet tell me how many guards I need?', answer: 'No. It adds up coverage hours. The guard count also depends on the shift pattern, weekly offs, leave, relief cover and supervision, which are worked out in a roster review for your site.' },
+      { question: 'Is anything I type saved or sent to KARGAR?', answer: 'No. The sheet works in your browser only. Nothing is stored or sent unless you choose to contact us separately.' },
+      { question: 'How do I record a post that runs overnight?', answer: 'Enter the start time and an earlier end time, for example 8:00 pm to 8:00 am. Enter the same start and end time for a post that is manned round the clock.' },
+    ],
+    relatedLinks: [
+      { label: 'Security Services in Pune', href: '/security-services-pune' },
+      { label: 'Society Security Services', href: '/society-security-services-pune' },
+      { label: 'Choosing a Security Agency', href: '/resources/how-to-choose-a-security-agency-pune' },
+    ],
+    cta: {
+      enquiryService: 'security',
+      heading: 'Request a Security Staffing Proposal',
+      text: 'Send us your posts and hours. We check them at a site assessment and propose the roster, supervision and relief cover in writing.',
+      label: 'Request a security staffing proposal',
+    },
+  },
+
+  // ───────────────────────────── HOUSEKEEPING QUOTATION COMPARISON (2026-12-17) ─────────────────────────────
+  // No market rates: amounts are typed by the buyer. Distinct from the cost guide (what drives
+  // price), the choosing guide (vendor checks) and the staffing guide (headcount).
+  {
+    path: '/resources/housekeeping-quotation-comparison-pune',
+    breadcrumbLabel: 'Comparing Housekeeping Quotations',
+    summary: 'A printable side-by-side sheet for housekeeping quotations: coverage, supervision, leave cover, consumables, equipment, exclusions, tax and the monthly total.',
+    seo: {
+      title: 'Compare Housekeeping Quotes',
+      description:
+        'Housekeeping quotation comparison for Pune buyers: a printable sheet to line up coverage, supervision, leave cover, consumables, equipment, tax and totals.',
+      keywords: ['Housekeeping Quotation Comparison', 'Compare Housekeeping Quotes Pune', 'Housekeeping Vendor Comparison'],
+    },
+    h1: 'How to Compare Housekeeping Quotations in Pune',
+    standfirst: 'For admin managers, procurement teams and society committees holding two or three housekeeping quotations that do not quite match.',
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    intro: [
+      'Two housekeeping quotations for the same building can differ because they cover different things: one includes consumables and a supervisor, another leaves them out. Comparing the monthly totals alone hides that. This guide gives you one sheet to line the quotations up item by item, and a way to make their totals comparable.',
+    ],
+    sections: [
+      {
+        kind: 'prose',
+        heading: 'How This Guide Differs From Our Other Guides',
+        paragraphs: [
+          'Our [housekeeping cost guide](/resources/housekeeping-cost-pune) explains what drives the price. The guide to [choosing a housekeeping company](/resources/how-to-choose-a-housekeeping-company-pune) covers the checks to make on a vendor, and the [staffing guide](/resources/how-many-housekeeping-staff) helps estimate headcount. This page is for the step after that: you have quotations in hand and need to compare them fairly.',
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Worked Example: Two Offers, One Difference',
+        intro: 'An illustrative case. Both offers cover the same hours, staff and supervision. Only one includes consumables.',
+        caption: 'Worked example comparing two housekeeping quotations that differ on consumables',
+        columns: ['Item', 'Quote A', 'Quote B'],
+        rows: [
+          ['Coverage hours and staff', 'Same scope', 'Same scope'],
+          ['Supervision', 'Same', 'Same'],
+          ['Consumables (tissue, soap, liners, chemicals)', 'Not included', 'Included'],
+          ['Monthly total, as quoted', 'Amount A', 'Amount B'],
+          ['Comparable monthly total', 'Amount A + your own consumables estimate', 'Amount B'],
+        ],
+        note: 'If Amount A looks lower, check whether the gap is larger than what you would spend on consumables yourself. Use your own purchase records for that estimate; this guide does not assume a price.',
+      },
+      {
+        kind: 'tool',
+        heading: 'Compare Your Quotations',
+        intro: 'Fill in one column per quotation, exactly as each one is written. Add your own estimate for anything a quotation excludes. Print the sheet for your committee or approval file. Nothing you type is saved or sent.',
+        tool: 'housekeeping-quote-compare',
+      },
+      {
+        kind: 'checklist',
+        heading: 'Before You Fill In the Sheet',
+        groups: [
+          { title: 'Make the scope match', items: ['Ask every company to quote the same areas, hours and shifts', 'Ask each to state supervision: on-site, visiting or none', 'Ask how leave and absences are covered, and whether that is in the price'] },
+          { title: 'Get it in writing', items: ['Which consumables, equipment and machines are included', 'What is excluded, such as deep cleaning or high-level glass', 'How tax is shown: as a separate line or included in the total'] },
+          { title: 'Read the totals carefully', items: ['Compare totals on the same tax basis as each quotation states it', 'Add your estimate for excluded items before comparing', 'Ask about any figure you cannot explain rather than assuming'] },
+        ],
+      },
+      {
+        kind: 'prose',
+        heading: 'Managed Contract and Manpower Quotations',
+        paragraphs: [
+          'A managed housekeeping contract and a manpower supply quotation are not the same product, so their totals are not directly comparable. In a managed contract the provider owns the scope, supervision and quality checks; with manpower supply your own team directs the staff. The [comparison of the two models](/housekeeping-services-pune) on our housekeeping page shows who provides what. If you want staff only, see [housekeeping staff in Pune](/housekeeping-staff-pune).',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Why do two housekeeping quotations for the same building differ so much?', answer: 'Usually because they include different things: supervision, leave cover, consumables, equipment or the tax treatment. Lining them up item by item shows where the difference comes from.' },
+      { question: 'Does this sheet include typical Pune rates?', answer: 'No. It compares the figures on your own quotations. A market rate would not reflect your site’s scope, hours or inclusions.' },
+      { question: 'Is anything I type saved or sent to KARGAR?', answer: 'No. The sheet works in your browser only. Nothing is stored or sent unless you choose to contact us separately.' },
+    ],
+    relatedLinks: [
+      { label: 'Housekeeping Cost in Pune', href: '/resources/housekeeping-cost-pune' },
+      { label: 'Choosing a Housekeeping Company', href: '/resources/how-to-choose-a-housekeeping-company-pune' },
+      { label: 'Office Housekeeping Services', href: '/office-housekeeping-services-pune' },
+    ],
+    cta: {
+      enquiryService: 'housekeeping',
+      heading: 'Request a Housekeeping Proposal',
+      text: 'We survey the site, write the scope and staffing, and send a proposal that states what is included, so you can add it to your comparison.',
+      label: 'Request a housekeeping proposal',
+    },
   },
 ];
 

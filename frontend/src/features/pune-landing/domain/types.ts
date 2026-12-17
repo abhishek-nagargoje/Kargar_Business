@@ -36,7 +36,11 @@ export type ContentSection =
   | { kind: 'table'; heading: string; intro?: InlineText; caption: string; columns: string[]; rows: string[][]; note?: InlineText }
   | { kind: 'checklist'; heading: string; intro?: InlineText; groups: { title: string; items: InlineText[] }[] }
   | { kind: 'compare'; heading: string; intro?: InlineText; left: { title: string; items: InlineText[] }; right: { title: string; items: InlineText[] } }
-  | { kind: 'callout'; heading: string; text: InlineText };
+  | { kind: 'callout'; heading: string; text: InlineText }
+  /** Interactive, printable worksheet (client-side only; nothing typed into it is sent anywhere). */
+  | { kind: 'tool'; heading: string; intro?: InlineText; tool: WorksheetTool };
+
+export type WorksheetTool = 'security-post-plan' | 'housekeeping-quote-compare';
 
 /**
  * Typed content model for a Pune local-commercial landing page.
@@ -126,4 +130,6 @@ export interface GuidePageContent {
   sections: ContentSection[];
   faqs?: PuneFAQ[];
   relatedLinks: PuneRelatedLink[];
+  /** Service the closing CTA preselects on the contact form, with its own wording. */
+  cta?: { enquiryService: EnquiryServiceId; heading: string; text: string; label: string };
 }

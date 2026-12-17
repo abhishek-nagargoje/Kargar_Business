@@ -204,10 +204,21 @@ async function prerenderRoute(
   // Undo that in the saved HTML so visitors get the non-blocking form, not a baked blocking one.
   await page.evaluate(() => {
     document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('rel', 'preload'));
+    // GSAP scroll reveals set their hidden start state inline (opacity: 0) before the snapshot.
+    // Saved as-is, that content stays invisible until JS runs; the app re-applies it when it renders.
+    document.querySelectorAll<HTMLElement>('[data-gsap-reveal], [data-gsap-stagger-item]').forEach((el) => {
+      el.style.removeProperty('opacity');
+      el.style.removeProperty('transform');
+      el.style.removeProperty('translate');
+      el.style.removeProperty('rotate');
+      el.style.removeProperty('scale');
+      if (!el.getAttribute('style')?.trim()) el.removeAttribute('style');
+    });
   });
   const html = await page.content();
   mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, `<!DOCTYPE html>\n${html}`, 'utf8');
+  // page.content() already serializes the document's doctype; prepending one gave every page two.
+  writeFileSync(outFile, /^\s*<!doctype/i.test(html) ? html : `<!DOCTYPE html>\n${html}`, 'utf8');
   console.log(`[prerender] ${routePath} -> ${outFile.replace(`${ROOT_DIR}\\`, '').replace(`${ROOT_DIR}/`, '')}`);
 }
 

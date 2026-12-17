@@ -88,7 +88,8 @@ export function PuneLandingPage() {
               fallbackSrc={content.heroImage.src}
               fallbackAlt={content.heroImage.alt}
               className="w-full h-full object-contain opacity-20"
-              sizes="100vw"
+              // Shown at 20% opacity under a gradient, so phones take the 640px file (it is the LCP image).
+              sizes="(max-width: 767px) 50vw, 100vw"
               priority
               decorative
             />

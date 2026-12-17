@@ -40,8 +40,8 @@ export const securityPages: PuneLandingPageContent[] = [
       'Police-verified, trained security guards for offices, commercial buildings, plants, institutes and housing societies, deployed to a written post plan under a security supervisor.',
     heroImage: heroImages.security,
     intro: [
-      'KARGAR provides security guard services in Pune and Pimpri-Chinchwad for corporate offices, commercial buildings, factories and warehouses, institutes and housing societies. We assess your site, propose the posts and shifts it needs, deploy police-verified guards under a security supervisor, and keep visitor, attendance and incident records you can audit. To start, [request a security staffing proposal](/contact-us#contact-form) with your property type, locality and hours of coverage. We confirm everything else during the site assessment.',
-      'Security services in Pune means more than a guard at the gate. A working arrangement has the right posts on the right shifts, written instructions for each post, a supervisor who checks them, and cover when a guard is absent. Guards are KARGAR employees with PF and ESIC compliance, so you do not carry the employer risk of a directly hired guard, and they receive year-round skill, safety and behavioural training from our Field Trainers and Quality Managers.',
+      'Which entrances need a guard, and at what hours? Share your Pune site’s gates, visitor traffic and shift timings. We can use those details to prepare a guarding proposal for your office, housing society or industrial site. [Request a security staffing proposal](/contact-us#contact-form) with what you know today; we confirm the rest during the site assessment.',
+      'KARGAR provides security services in Pune and Pimpri-Chinchwad for offices, commercial buildings, factories and warehouses, institutes and housing societies. We propose the posts and shifts your site needs, deploy police-verified guards under a security supervisor, cover absences, and keep visitor, attendance and incident records you can audit. Guards are KARGAR employees with PF and ESIC compliance, so you do not carry the employer risk of a directly hired guard.',
     ],
     sections: [
       {
@@ -82,6 +82,19 @@ export const securityPages: PuneLandingPageContent[] = [
           { title: 'Deployment and briefing', description: 'Verified, trained guards are deployed and briefed on your site’s instructions. The supervisor checks that each post follows them.' },
           { title: 'Records and review', description: 'Visitor logs, attendance and incident reports give you an auditable record. Performance is reviewed with you and the post plan is updated when the site changes.' },
         ],
+      },
+      {
+        kind: 'table',
+        heading: 'Example Post Schedule',
+        intro: 'A post schedule lists where a guard is needed, when, and what each post records. This illustrative example is for a site with a visitor gate and a delivery bay; your own schedule is drawn up after the site assessment.',
+        caption: 'Illustrative post schedule (example only, not a fixed plan)',
+        columns: ['Post', 'When coverage is needed', 'What to record'],
+        rows: [
+          ['Main gate', 'During visitor access hours', 'Visitor and vehicle log'],
+          ['Loading bay', 'During delivery windows', 'Vehicle and material movement'],
+          ['Rounds', 'At agreed intervals', 'Exceptions found and shift handover notes'],
+        ],
+        note: 'A post is not the same as a headcount. One post covered round the clock, seven days a week, needs several guards once shifts and weekly offs are counted, as the next table shows. To list your own posts and add up the hours, use the [security guard post planning sheet](/resources/security-guard-post-planning-pune).',
       },
       {
         kind: 'table',
@@ -419,6 +432,7 @@ export const securityPages: PuneLandingPageContent[] = [
           ['Security reception supervisor', 'Front-desk and visitor management at the main lobby'],
           ['Valets and bouncers', 'Parking assistance and crowd management for events, where needed'],
         ],
+        note: 'Before a committee meeting, list each gate and tower entrance with the hours it must be manned on our [security guard post planning sheet](/resources/security-guard-post-planning-pune). It adds up the coverage hours so the discussion starts from the same numbers.',
       },
       {
         kind: 'checklist',
@@ -448,6 +462,7 @@ export const securityPages: PuneLandingPageContent[] = [
       { label: 'Security Services in Pune', href: '/security-services-pune' },
       { label: 'Society Housekeeping in Pune', href: '/society-housekeeping-services-pune' },
       { label: 'Facility Management for Societies', href: '/facility-management-for-societies-pune' },
+      { label: 'Security Guard Post Planning Sheet', href: '/resources/security-guard-post-planning-pune' },
     ],
     ctaHeading: 'Request a Society Security Plan',
     ctaText: 'Tell us the number of gates, towers and current guards, and we will propose posts and shifts.',

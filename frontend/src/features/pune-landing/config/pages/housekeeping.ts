@@ -30,7 +30,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       'KARGAR deploys trained, police-verified housekeeping teams — with on-site supervision, attendance tracking and documented checklists — for offices, commercial buildings, housing societies, educational institutes, healthcare facilities and manufacturing sites across Pune and PCMC.',
     heroImage: heroImages.lobbyScrubbing,
     intro: [
-      'KARGAR provides housekeeping services in Pune and Pimpri-Chinchwad for offices, commercial buildings, housing societies, schools, clinics and plants. We survey your site, write a scope of daily, weekly and monthly tasks, deploy trained and police-verified staff with a supervisor, and manage attendance, materials and reporting. To get a quote, share the property type, approximate area and operating hours; the site survey settles the rest.',
+      'Tell us your floor area, washrooms, operating hours and busiest spaces. We’ll use those details to plan cleaning tasks by area and shift, and clarify who supplies equipment and consumables. KARGAR provides housekeeping services in Pune and Pimpri-Chinchwad for offices, commercial buildings, housing societies, schools, clinics and plants: we survey the site, write the scope, deploy trained and police-verified staff with a supervisor, and manage attendance, materials and reporting.',
       'KARGAR Facility Management (Kargar Business Services Pvt. Ltd.) is a housekeeping and integrated facility management company based in Baner, Pune. As a housekeeping company and agency we work on contracts with organisations and housing societies, not one-off home cleaning visits. That is what lets us put a supervisor, checklists and relief cover behind every site, so the person responsible for the property deals with one accountable team instead of individual cleaners.',
     ],
     sections: [
@@ -63,6 +63,21 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Periodic / on request', 'Deep cleaning before events, audits, festivals or move-ins; post-renovation cleaning', 'Planned with the client in advance'],
         ],
         note: 'Want a ready-made version for your office? Use our [office housekeeping checklist](/resources/office-housekeeping-checklist).',
+      },
+      {
+        kind: 'table',
+        heading: 'Sample Scope by Area',
+        intro: 'The written scope lists each area of the site, the tasks done there, how often, and who signs them off. This sample shows the format; the frequencies on your scope are the ones agreed with you after the survey.',
+        caption: 'Sample housekeeping scope by area (format example, frequencies agreed per site)',
+        columns: ['Area', 'Task', 'Frequency agreed with client', 'Sign-off'],
+        rows: [
+          ['Entrance and lobby', 'Floor mopping, glass doors, reception counter dusting', 'For example, twice a shift', 'Housekeeping supervisor, daily checklist'],
+          ['Washrooms', 'Cleaning and restocking', 'For example, at set intervals during peak use', 'Supervisor, washroom check sheet'],
+          ['Work areas or common areas', 'Dusting, waste removal, vacuuming', 'For example, before opening and mid-day', 'Supervisor, daily checklist'],
+          ['Pantry or canteen', 'Surfaces, sinks, waste segregation', 'For example, after each meal break', 'Supervisor, daily checklist'],
+          ['Hard floors', 'Machine scrubbing', 'For example, monthly', 'Site or facility manager, monthly review'],
+        ],
+        note: 'Comparing proposals from more than one company? Our guide to [comparing housekeeping quotations](/resources/housekeeping-quotation-comparison-pune) shows how to line them up item by item.',
       },
       {
         kind: 'steps',
@@ -114,7 +129,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Reporting', 'Daily, weekly and monthly reports from KARGAR', 'Attendance records from KARGAR'],
           ['Site facilities such as a storage area, water and power points', 'Provided by the site', 'Provided by the site'],
         ],
-        note: 'Already have a facility team that will direct the staff? See [housekeeping staff and manpower supply](/housekeeping-staff-pune).',
+        note: 'Already have a facility team that will direct the staff? See [housekeeping staff and manpower supply](/housekeeping-staff-pune). Comparing a managed quote with a manpower quote? Our [quotation comparison sheet](/resources/housekeeping-quotation-comparison-pune) lines up what each one includes.',
       },
       {
         kind: 'prose',
@@ -369,7 +384,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Afternoon', 'Meeting-room resets, spot cleaning, consumables check'],
           ['Close of day', 'Final washroom round, pantry closed down, bins cleared, checklist completed'],
         ],
-        note: 'The full task list by day, week and month is in our free [office housekeeping checklist](/resources/office-housekeeping-checklist).',
+        note: 'The full task list by day, week and month is in our free [office housekeeping checklist](/resources/office-housekeeping-checklist). If you are comparing offers from more than one company, see [how to compare housekeeping quotations](/resources/housekeeping-quotation-comparison-pune).',
       },
       {
         kind: 'cards',

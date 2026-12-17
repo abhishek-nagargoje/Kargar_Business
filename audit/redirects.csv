@@ -1,0 +1,11 @@
+source,expected_destination,status,hops_before,hops_after_expected,verified_on,notes
+/home,/,301/308,1,1,production crawl 2026-12-17,unchanged
+/home/,/,308,2 (via /home),1,local rewrite added in seo.config.ts; must be confirmed on the preview,Vercel may strip the trailing slash first (cleanUrls/trailingSlash); if the preview still shows 2 hops the rule is harmless and the report says so
+/services/,/services,308,1,1,production crawl,platform trailing-slash redirect
+/sectors/,/sectors,308,1,1,production crawl,platform trailing-slash redirect
+/privacy-policy/,/privacy-policy,308,1,1,production crawl,platform trailing-slash redirect
+/support/,/support,308,1,1,production crawl,platform trailing-slash redirect; /support is 200 and self-canonical
+/services/soft-services/security-services,/security-services-pune,301,1,1,production crawl,preserved
+/services/hard-services/electrical-maintenance,/electrical-maintenance-services-pune,301,1,1,production crawl,preserved
+/category/services/,/,?,2,2,production crawl,not in GSC list; left unchanged: no evidence it needs work
+/sitemap_index.xm,404,404,n/a,n/a,production crawl,GSC typo submission: confirm exact spelling in GSC and remove only that obsolete entry; do not touch /sitemap.xml

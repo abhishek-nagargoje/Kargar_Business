@@ -17,11 +17,11 @@
     "seo": "tsx --tsconfig scripts/tsconfig.seo.json scripts/seo/index.ts",
     "lint": "eslint src/",
     "type-check": "tsc -b",
+    "test": "tsx --test tests/*.test.ts",
     "format": "prettier --write src/",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@gsap/react": "^2.1.1",
     "@hookform/resolvers": "^3.10.0",
     "@supabase/supabase-js": "^2.48.1",

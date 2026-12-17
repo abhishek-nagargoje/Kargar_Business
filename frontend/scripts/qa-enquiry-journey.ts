@@ -4,8 +4,9 @@
  *
  *   npx tsx --tsconfig scripts/tsconfig.seo.json scripts/qa-enquiry-journey.ts [outDir]
  *
- * Safety: every request to Supabase or EmailJS is intercepted. Inserts are answered with a mock
- * 201 and the payload is captured for assertions; nothing reaches the real lead table or inbox.
+ * Safety: every request to Supabase or to POST /api/enquiry (the email function) is intercepted.
+ * Both are answered with mocks and the payloads captured for assertions; nothing reaches the
+ * real lead table or inbox.
  * Any other write to an external host is aborted.
  *
  * Checks (one row each in the JSON report):
@@ -14,9 +15,11 @@
  *  - retired /services/* detail URLs: 308/301 to the Pune page
  *  - mobile journey: land on /security-services-pune → CTA → form preselects "security" →
  *    submit with optional details → lead payload carries service, team, landing page, details;
- *    email params carry the full lead summary; GA event carries ids only (no PII)
+ *    the /api/enquiry request carries the lead; GA event carries ids only (no PII)
  *  - same delivery assertion for each distinct routing configuration (one page per team)
- *  - validation: empty submit is blocked; DB failure shows an error and fires no success event
+ *  - validation: empty submit and invalid phone are blocked; a double click sends one request
+ *  - email failure keeps the input; a retry does not insert a second row
+ *  - DB failure with the email accepted still confirms (the lead reached the inbox)
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -77,7 +80,7 @@ const ROUTING: { page: string; service: string; team: string; detail: [string, s
 
 interface Captured { leads: Record<string, unknown>[]; emails: Record<string, unknown>[]; gaEvents: unknown[][] }
 
-async function instrument(page: Page, captured: Captured, opts: { failDb?: boolean } = {}) {
+async function instrument(page: Page, captured: Captured, opts: { failDb?: boolean; failEmail?: () => boolean; emailDelayMs?: number } = {}) {
   await page.addInitScript(() => {
     // Capture gtag calls without loading Google scripts.
     (window as unknown as { __ga: unknown[] }).__ga = [];
@@ -85,6 +88,13 @@ async function instrument(page: Page, captured: Captured, opts: { failDb?: boole
   await page.route('**/*', async (route) => {
     const req: Request = route.request();
     const url = new URL(req.url());
+    if ((url.hostname === '127.0.0.1' || url.hostname === 'localhost') && url.pathname === '/api/enquiry') {
+      captured.emails.push(req.postDataJSON() as Record<string, unknown>);
+      if (opts.emailDelayMs) await new Promise((r) => setTimeout(r, opts.emailDelayMs));
+      return opts.failEmail?.()
+        ? route.fulfill({ status: 502, contentType: 'application/json', body: '{"ok":false,"error":"unavailable"}' })
+        : route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
+    }
     if (url.hostname === '127.0.0.1' || url.hostname === 'localhost') return route.continue();
     if (url.hostname.endsWith('supabase.co')) {
       if (req.method() === 'POST' && url.pathname.includes('/contact_messages')) {
@@ -96,11 +106,6 @@ async function instrument(page: Page, captured: Captured, opts: { failDb?: boole
       }
       if (req.method() === 'GET') return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
       return route.abort();
-    }
-    if (url.hostname.includes('emailjs')) {
-      const body = req.postDataJSON() as { template_params?: Record<string, unknown> };
-      captured.emails.push(body.template_params ?? {});
-      return route.fulfill({ status: 200, contentType: 'text/plain', body: 'OK' });
     }
     if (req.method() !== 'GET') return route.abort();
     // Third-party GETs (fonts, badges, gtag) are not needed for these checks.
@@ -155,7 +160,7 @@ async function journey(page: Page, base: string, r: (typeof ROUTING)[number], wi
   record(`${label}: service preselected`, r.page, r.service, preselected || '(none)', preselected === r.service);
 
   await page.fill('#contact-form input[name="name"]', 'QA Test (do not contact)');
-  await page.fill('#contact-form input[name="phone"]', '+910000000000');
+  await page.fill('#contact-form input[name="phone"]', '+91 90000 00000');
   await page.fill('#contact-form input[name="email"]', 'qa-test@example.com');
   if (r.locality) {
     const prefilled = await page.inputValue('#contact-form input[name="locality"]');
@@ -180,14 +185,16 @@ async function journey(page: Page, base: string, r: (typeof ROUTING)[number], wi
     `enquiry_service=${String(meta.enquiry_service)}, team=${String(meta.team)}, service=${String(meta.service)}, landing=${String(meta.landing_page)}, details=${JSON.stringify(details)}, subject="${String(lead.subject)}"`, leadOk);
 
   const email = captured.emails[0] ?? {};
-  const msg = String(email.message ?? '');
-  const emailOk = msg.includes('Service requested:') && msg.includes('qa-test@example.com') && msg.includes('+910000000000') && msg.includes(value) && String(email.subject ?? '').startsWith(`[${r.team}]`);
-  record(`${label}: notification email`, r.page, 'message contains service, team, email, phone, details; subject prefixed with team',
-    `subject "${String(email.subject)}"; message has service ${msg.includes('Service requested:')}, email ${msg.includes('qa-test@example.com')}, phone ${msg.includes('+910000000000')}, detail ${msg.includes(value)}`, emailOk);
+  const emailText = JSON.stringify(email);
+  const emailOk = captured.emails.length === 1 && email.team === r.team && email.email === 'qa-test@example.com' && email.phone === '+91 90000 00000'
+    && email.location === 'Baner' && emailText.includes(value) && email.ctaPage === r.page && String(email.pageUrl ?? '').includes('/contact-us')
+    && email.formName === 'contact-us-enquiry' && typeof email.submissionId === 'string' && !('to_email' in email);
+  record(`${label}: notification request`, r.page, 'one POST /api/enquiry with team, email, phone, location, details, page URL; no recipient',
+    `${captured.emails.length} request(s); service "${String(email.service)}", team ${String(email.team)}, location ${String(email.location)}, detail ${emailText.includes(value)}`, emailOk);
 
-  record(`${label}: success message`, '/contact-us', 'visible confirmation naming the team', statusText.trim().slice(0, 140), statusText.toLowerCase().includes(r.team.toLowerCase()));
+  record(`${label}: success message`, '/contact-us', 'the Kargar confirmation text', statusText.trim().slice(0, 140), statusText.includes('Your enquiry has been submitted successfully'));
   const gaText = JSON.stringify(ga);
-  record(`${label}: analytics has no PII`, '/contact-us', 'no name, email or phone in dataLayer', gaText.includes('qa-test@example.com') || gaText.includes('0000000000') ? 'PII found' : 'none found (tracking disabled outside production)', !(gaText.includes('qa-test@example.com') || gaText.includes('0000000000')));
+  record(`${label}: analytics has no PII`, '/contact-us', 'no name, email or phone in dataLayer', gaText.includes('qa-test@example.com') || gaText.includes('90000 00000') ? 'PII found' : 'none found (tracking disabled outside production)', !(gaText.includes('qa-test@example.com') || gaText.includes('90000 00000')));
   return captured;
 }
 
@@ -261,23 +268,82 @@ async function main() {
       record('validation: empty submit', '/contact-us', 'blocked, no request', `${cap.leads.length} requests`, cap.leads.length === 0);
       await vctx.close();
     }
-    // DB failure path
-    {
-      const fctx = await browser.newContext();
-      const page = await fctx.newPage();
-      const cap: Captured = { leads: [], emails: [], gaEvents: [] };
-      await instrument(page, cap, { failDb: true });
+    const fill = async (page: Page, phone = '+91 90000 00000') => {
       await page.goto(`${baseUrl}/contact-us`, { waitUntil: 'domcontentloaded' });
       await page.fill('#contact-form input[name="name"]', 'QA Test');
-      await page.fill('#contact-form input[name="phone"]', '+910000000000');
+      await page.fill('#contact-form input[name="phone"]', phone);
       await page.fill('#contact-form input[name="email"]', 'qa-test@example.com');
       await page.selectOption('#contact-form select[name="enquiry_service"]', 'other');
+    };
+    const statusOf = async (page: Page) => ((await page.locator('#contact-form [role="status"]').textContent()) ?? '').trim();
+    // Invalid phone: blocked before any request
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      const cap: Captured = { leads: [], emails: [], gaEvents: [] };
+      await instrument(page, cap);
+      await fill(page, '12345678');
       await page.locator('#contact-form button[type="submit"]').click();
-      await page.waitForTimeout(1500);
-      const text = (await page.locator('#contact-form [role="status"]').textContent()) ?? '';
+      await page.waitForTimeout(800);
+      const text = await statusOf(page);
+      record('validation: invalid phone', '/contact-us', 'error naming the mobile number, no request', `"${text.slice(0, 80)}", ${cap.leads.length + cap.emails.length} requests`, text.includes('mobile number') && cap.leads.length + cap.emails.length === 0);
+      await ctx.close();
+    }
+    // Rapid clicks: one lead, one email, "Submitting..." while busy, reset after success
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      const cap: Captured = { leads: [], emails: [], gaEvents: [] };
+      await instrument(page, cap, { emailDelayMs: 1200 });
+      await fill(page);
+      const button = page.locator('#contact-form button[type="submit"]');
+      await button.click();
+      await button.click({ force: true });
+      await button.click({ force: true });
+      const busy = (await button.textContent()) ?? '';
+      await page.waitForSelector('#contact-form .kb-enquiry-status--success', { timeout: 8000 }).catch(() => undefined);
+      const nameAfter = await page.inputValue('#contact-form input[name="name"]');
+      record('rapid submit clicks', '/contact-us', 'one lead, one email, "Submitting..." while busy, form reset after success',
+        `${cap.leads.length} lead(s), ${cap.emails.length} email(s), button "${busy.trim()}", name after "${nameAfter}"`,
+        cap.leads.length === 1 && cap.emails.length === 1 && busy.includes('Submitting...') && nameAfter === '');
+      await ctx.close();
+    }
+    // Email failure: error shown, input kept; the retry re-sends the email without a second DB row
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      const cap: Captured = { leads: [], emails: [], gaEvents: [] };
+      let failEmail = true;
+      await instrument(page, cap, { failEmail: () => failEmail });
+      await fill(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await page.waitForSelector('#contact-form .kb-enquiry-status--error', { timeout: 8000 }).catch(() => undefined);
+      const text = await statusOf(page);
       const nameKept = await page.inputValue('#contact-form input[name="name"]');
-      record('DB failure path', '/contact-us', 'error shown, input kept, no email sent', `"${text.trim().slice(0, 80)}", name kept ${nameKept === 'QA Test'}, emails ${cap.emails.length}`, text.includes('Unable') && nameKept === 'QA Test' && cap.emails.length === 0);
-      await fctx.close();
+      record('email failure', '/contact-us', 'error with BD@kargar.co.in, input kept, no success', `"${text.slice(0, 90)}", name kept ${nameKept === 'QA Test'}`,
+        text.startsWith('Unable to submit your enquiry') && text.includes('BD@kargar.co.in') && nameKept === 'QA Test');
+      failEmail = false;
+      await page.locator('#contact-form button[type="submit"]').click();
+      await page.waitForSelector('#contact-form .kb-enquiry-status--success', { timeout: 8000 }).catch(() => undefined);
+      const ids = new Set(cap.emails.map((e) => e.submissionId));
+      const after = await statusOf(page);
+      record('email retry', '/contact-us', 'success; 1 lead row, 2 email attempts with one submission id', `${cap.leads.length} lead(s), ${cap.emails.length} email attempt(s), ${ids.size} id(s); "${after.slice(0, 40)}"`,
+        cap.leads.length === 1 && cap.emails.length === 2 && ids.size === 1 && after.startsWith('Thank you for contacting'));
+      await ctx.close();
+    }
+    // DB failure, email accepted: the lead reached the inbox, so the visitor sees success
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      const cap: Captured = { leads: [], emails: [], gaEvents: [] };
+      await instrument(page, cap, { failDb: true });
+      await fill(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await page.waitForSelector('#contact-form .kb-enquiry-status--success', { timeout: 8000 }).catch(() => undefined);
+      const after = await statusOf(page);
+      record('DB failure, email ok', '/contact-us', 'success shown, email sent', `"${after.slice(0, 40)}", ${cap.emails.length} email(s)`,
+        after.startsWith('Thank you for contacting') && cap.emails.length === 1);
+      await ctx.close();
     }
   } finally {
     await browser.close();

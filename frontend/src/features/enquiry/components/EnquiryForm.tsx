@@ -1,7 +1,7 @@
 import { type SyntheticEvent, useEffect, useId, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import toast from 'react-hot-toast';
-import { Lock, Send } from 'lucide-react';
+import { Loader2, Lock, Send } from 'lucide-react';
 import { submitContactMessage } from '@/services/contact.service';
 import { trackFormSubmission } from '@/lib/analytics';
 import { getLandingAttribution } from '@/lib/landingAttribution';
@@ -15,6 +15,10 @@ import {
   type EnquiryField,
   type EnquiryServiceId,
 } from '../enquiryServices';
+
+export const SUCCESS_MESSAGE =
+  'Thank you for contacting Kargar Business Services Pvt Ltd. Your enquiry has been submitted successfully. Our Business Development Team will connect with you shortly.';
+export const ERROR_MESSAGE = `Unable to submit your enquiry at the moment. Please try again or contact us directly at ${contactDetails.email}.`;
 
 /** react-hot-toast has its own live region; the inline status already announces the result. */
 const SILENT_TOAST = { ariaProps: { role: 'status' as const, 'aria-live': 'off' as const } };
@@ -102,6 +106,16 @@ export function EnquiryForm() {
   const [status, setStatus] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  /** One id per enquiry, kept across retries so the server never emails the same lead twice. */
+  const submissionIdRef = useRef('');
+  const startedAtRef = useRef(0);
+  /** Form contents whose lead is already in Supabase after an email failure; a retry skips the insert. */
+  const storedFingerprintRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    submissionIdRef.current = crypto.randomUUID();
+    startedAtRef.current = Date.now();
+  }, []);
 
   const serviceParam = searchParams.get('service') ?? '';
   const sourceParam = searchParams.get('source') ?? '';
@@ -138,32 +152,52 @@ export function EnquiryForm() {
     const enquiryService = formString(formData, 'enquiry_service');
     const chosen = isEnquiryServiceId(enquiryService) ? enquiryServicesById[enquiryService] : enquiryServicesById.other;
     const landing = getLandingAttribution();
+    const utm = new URLSearchParams(window.location.search);
+    const submission = {
+      name: formString(formData, 'name'),
+      email: formString(formData, 'email'),
+      phone: formString(formData, 'phone'),
+      company: formString(formData, 'company'),
+      service: formString(formData, 'service'),
+      enquiryService: chosen.id,
+      landingPage: landing?.landingPage,
+      referrerHost: landing?.referrerHost,
+      source: formString(formData, 'source'),
+      campaign: formString(formData, 'campaign'),
+      category: formString(formData, 'category'),
+      ctaPosition: formString(formData, 'cta_position'),
+      details: collectDetails(formData, chosen.fields),
+      message: formString(formData, 'message'),
+      submissionId: submissionIdRef.current,
+      startedAt: startedAtRef.current,
+      website: formString(formData, 'website'),
+      pageUrl: window.location.href,
+      pageTitle: document.title,
+      formName: 'contact-us-enquiry',
+      utmSource: utm.get('utm_source') ?? '',
+      utmMedium: utm.get('utm_medium') ?? '',
+      utmCampaign: utm.get('utm_campaign') ?? '',
+    };
+    // What the visitor entered; a retry with the same contents must not insert a second DB row.
+    const fingerprint = JSON.stringify({ ...submission, submissionId: '', startedAt: 0 });
 
     setIsSubmitting(true);
     setStatus(null);
     try {
-      const result = await submitContactMessage({
-        name: formString(formData, 'name'),
-        email: formString(formData, 'email'),
-        phone: formString(formData, 'phone'),
-        company: formString(formData, 'company'),
-        service: formString(formData, 'service'),
-        enquiryService: chosen.id,
-        landingPage: landing?.landingPage,
-        referrerHost: landing?.referrerHost,
-        source: formString(formData, 'source'),
-        campaign: formString(formData, 'campaign'),
-        category: formString(formData, 'category'),
-        ctaPosition: formString(formData, 'cta_position'),
-        details: collectDetails(formData, chosen.fields),
-        message: formString(formData, 'message'),
-      });
+      const result = await submitContactMessage(submission, { alreadyStored: storedFingerprintRef.current === fingerprint });
 
-      const text = `Thank you. Your enquiry for ${inSentence(chosen.label)} has been sent to our ${inSentence(chosen.team)} team. We will contact you to discuss the next step, usually a site visit.`;
-      setStatus({ tone: 'success', text });
-      toast.success(result.emailSent ? 'Enquiry sent. Our team will contact you shortly.' : 'Enquiry received. Our team has your request.', SILENT_TOAST);
+      if (!result.emailSent) {
+        // Keep everything the visitor typed; a retry re-sends the email without a second DB row.
+        storedFingerprintRef.current = result.stored ? fingerprint : null;
+        setStatus({ tone: 'error', text: ERROR_MESSAGE });
+        toast.error('Unable to submit your enquiry. Please try again.', SILENT_TOAST);
+        return;
+      }
 
-      // Only reached after the lead is saved. No personal data: ids and site paths only.
+      setStatus({ tone: 'success', text: SUCCESS_MESSAGE });
+      toast.success('Enquiry submitted. Our team will contact you shortly.', SILENT_TOAST);
+
+      // Only reached after the email is accepted. No personal data: ids and site paths only.
       trackFormSubmission({
         service: formString(formData, 'service'),
         enquiry_service: chosen.id,
@@ -177,9 +211,13 @@ export function EnquiryForm() {
 
       form.reset();
       setSelected(initialService);
+      storedFingerprintRef.current = null;
+      submissionIdRef.current = crypto.randomUUID();
+      startedAtRef.current = Date.now();
     } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unable to submit request. Please try again.';
-      setStatus({ tone: 'error', text: `${message} You can also call us or email ${contactDetails.email}.` });
+      // Thrown only for invalid input; the message says which field to fix.
+      const message = error instanceof Error ? error.message : ERROR_MESSAGE;
+      setStatus({ tone: 'error', text: message });
       toast.error(message, SILENT_TOAST);
     } finally {
       setIsSubmitting(false);
@@ -194,6 +232,10 @@ export function EnquiryForm() {
       <input type="hidden" name="source" value={sourceParam} />
       <input type="hidden" name="campaign" value={campaignParam} />
       <input type="hidden" name="cta_position" value={ctaPosition} />
+      {/* Honeypot: hidden from people and assistive tech; bots that fill it are dropped server-side. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+      </div>
 
       <h2 ref={headingRef} tabIndex={-1}>Request a Proposal</h2>
       <p id={`${idPrefix}-intro`}>
@@ -263,7 +305,11 @@ export function EnquiryForm() {
       </label>
 
       <button className="kb-btn kb-btn--primary" type="submit" aria-disabled={isSubmitting}>
-        {isSubmitting ? 'Sending...' : 'Send Enquiry'} <Send size={18} aria-hidden="true" />
+        {isSubmitting ? (
+          <>Submitting... <Loader2 size={18} aria-hidden="true" className="animate-spin motion-reduce:animate-none" /></>
+        ) : (
+          <>Send Enquiry <Send size={18} aria-hidden="true" /></>
+        )}
       </button>
 
       <div ref={statusRef} tabIndex={-1} role="status" aria-live="polite" className={status ? `kb-enquiry-status kb-enquiry-status--${status.tone}` : 'sr-only'}>

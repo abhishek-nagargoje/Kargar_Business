@@ -10,7 +10,7 @@
  * Business rule: a stored lead is never deleted because the email failed, and a retry after an
  * email failure does not store the lead a second time.
  */
-import { supabase } from '@/supabase/client';
+import { getSupabase } from '@/supabase/lazy';
 import type { Json } from '@/supabase/types';
 import { sendEnquiryNotification, type EmailFailure } from '@/services/email.service';
 import { LOCALITY_FIELD, enquiryServicesById, isEnquiryServiceId, type EnquiryTeam } from '@/features/enquiry/enquiryServices';
@@ -153,7 +153,7 @@ export async function submitContactMessage(input: ContactSubmission, options: { 
   // ---- 1. Save to Supabase ----
   let stored = options.alreadyStored === true;
   if (!stored) {
-    const { error: dbError } = await supabase
+    const { error: dbError } = await (await getSupabase())
       .from('contact_messages')
       .insert({
         name: input.name.trim(),

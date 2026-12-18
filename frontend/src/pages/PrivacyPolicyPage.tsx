@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Header, Footer } from '@/pages/KargarSinglePage';
+import { Header, Footer } from '@/components/layout/SiteChrome';
 import { SEO } from '@/components/seo/SEO';
 import { buildCanonicalUrl } from '@/lib/seo/canonical';
 import { getSeoEntry } from '@/features/seo/registry';

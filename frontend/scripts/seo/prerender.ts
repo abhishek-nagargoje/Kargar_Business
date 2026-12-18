@@ -9,7 +9,7 @@
  */
 import { chromium, type Browser, type Page, type Request } from 'playwright-core';
 import { preview, type PreviewServer } from 'vite';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildRouteInventory } from './route-inventory';
@@ -162,6 +162,9 @@ async function waitForHydration(page: Page): Promise<void> {
   await page.waitForTimeout(250);
 }
 
+/** The untouched SPA shell (dist/index.html as Vite wrote it), read before the first route is saved. */
+let shellHtml = '';
+
 async function prerenderRoute(
   page: Page,
   baseUrl: string,
@@ -182,7 +185,22 @@ async function prerenderRoute(
   page.on('requestfinished', (request) => pending.delete(request));
   page.on('requestfailed', (request) => pending.delete(request));
 
+  // JS chunks this route actually needs (lazy page code, vendor chunks), written into the saved HTML as
+  // modulepreload hints so the browser fetches them with the entry script, not after it runs.
+  const loadedScripts = new Set<string>();
+  page.on('response', (response) => {
+    const path = new URL(response.url()).pathname;
+    if (path.startsWith('/assets/') && path.endsWith('.js')) loadedScripts.add(path);
+  });
+
+  // vite preview falls back to dist/index.html, which this script overwrites with the first prerendered
+  // route. Always answer the document request with the original shell so no route starts from another
+  // route's HTML (its markup and preload hints).
+  await page.route(url, (route) => route.request().resourceType() === 'document'
+    ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: shellHtml })
+    : route.continue());
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  await page.unroute(url);
   const reachedIdle = await page
     .waitForLoadState('networkidle', { timeout: 30000 })
     .then(() => true)
@@ -202,7 +220,7 @@ async function prerenderRoute(
   await waitForHydration(page);
   // The font stylesheet swaps itself from rel=preload to rel=stylesheet on load (index.html).
   // Undo that in the saved HTML so visitors get the non-blocking form, not a baked blocking one.
-  await page.evaluate(() => {
+  await page.evaluate((scripts) => {
     document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('rel', 'preload'));
     // GSAP scroll reveals set their hidden start state inline (opacity: 0) before the snapshot.
     // Saved as-is, that content stays invisible until JS runs; the app re-applies it when it renders.
@@ -214,7 +232,22 @@ async function prerenderRoute(
       el.style.removeProperty('scale');
       if (!el.getAttribute('style')?.trim()) el.removeAttribute('style');
     });
-  });
+    // Admin and recorder chunks are never needed to show a public page; Supabase loads after first paint.
+    // Vite also adds preload links to the live page when it lazy-loads a chunk (e.g. the managed-image lookup
+    // pulling in Supabase). Saved, they would make every visitor download those chunks up front.
+    document.querySelectorAll('link[rel="modulepreload"]').forEach((el) => {
+      if (/Admin|VideoRecorder|Recorder|Mentor|vendor-supabase|\/client-/.test(el.getAttribute('href') ?? '')) el.remove();
+    });
+    const known = new Set(Array.from(document.querySelectorAll('script[src], link[rel="modulepreload"]')).map((el) => new URL(el.getAttribute('src') ?? el.getAttribute('href') ?? '', location.href).pathname));
+    for (const src of scripts) {
+      if (known.has(src) || /Admin|VideoRecorder|Recorder|Mentor|vendor-supabase|\/client-/.test(src)) continue;
+      const link = document.createElement('link');
+      link.rel = 'modulepreload';
+      link.crossOrigin = '';
+      link.href = src;
+      document.head.appendChild(link);
+    }
+  }, Array.from(loadedScripts));
   const html = await page.content();
   mkdirSync(dirname(outFile), { recursive: true });
   // page.content() already serializes the document's doctype; prepending one gave every page two.
@@ -228,6 +261,7 @@ async function main() {
     process.exit(1);
   }
 
+  shellHtml = readFileSync(join(DIST_DIR, 'index.html'), 'utf8');
   const inventory = buildRouteInventory();
   if (inventory.length === 0) {
     console.error('[prerender] ERROR: route inventory is empty — nothing to prerender.');

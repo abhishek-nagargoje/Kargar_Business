@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { startDistServer } from './seo/serve-dist';
 
-const PAGES = [
+const ALL_PAGES = [
   '/',
   '/security-services-pune',
   '/housekeeping-services-pune',
@@ -23,6 +23,9 @@ const PAGES = [
   '/housekeeping-services-baner',
   '/contact-us',
 ];
+// PERF_PAGES=/,/contact-us and PERF_FORMS=mobile narrow a run (default: every page, both form factors).
+const PAGES = process.env.PERF_PAGES ? process.env.PERF_PAGES.split(',') : ALL_PAGES;
+const FORMS = (process.env.PERF_FORMS ?? 'mobile,desktop').split(',') as ('mobile' | 'desktop')[];
 const RUNS = 3;
 // Async on purpose: a sync child process would block this process's dist server.
 const run = promisify(execFile);
@@ -77,7 +80,7 @@ async function main() {
   const rows: string[] = ['label,page,form_factor,median_lcp_ms,median_cls,median_tbt_ms,median_fcp_ms,median_si_ms,median_score,lcp_element,transfer_kb,js_kb,image_kb,css_kb,font_kb,runs_lcp_ms,runs_cls'];
   try {
     for (const page of PAGES) {
-      for (const formFactor of ['mobile', 'desktop'] as const) {
+      for (const formFactor of FORMS) {
         const runs: Run[] = [];
         for (let i = 0; i < RUNS; i++) {
           const file = join(outDir, `${label}-${formFactor}-${page.replace(/\W+/g, '_') || 'home'}-${i}.json`);

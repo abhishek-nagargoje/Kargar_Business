@@ -1,6 +1,6 @@
 import { Link, Navigate, useLocation } from 'react-router';
 import { CheckCircle, ArrowRight } from 'lucide-react';
-import { Header, Footer } from '@/pages/KargarSinglePage';
+import { Header, Footer } from '@/components/layout/SiteChrome';
 import { SEO } from '@/components/seo/SEO';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';

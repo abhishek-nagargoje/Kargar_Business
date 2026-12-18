@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-import { Header, Footer } from '@/pages/KargarSinglePage';
+import { Header, Footer } from '@/components/layout/SiteChrome';
 import { SEO } from '@/components/seo/SEO';
 import { Container } from '@/components/ui/Container';
 import { Breadcrumb, type BreadcrumbItem } from '@/features/services/components/Breadcrumb';

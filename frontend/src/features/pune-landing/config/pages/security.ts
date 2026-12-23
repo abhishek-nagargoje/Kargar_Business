@@ -28,14 +28,14 @@ export const securityPages: PuneLandingPageContent[] = [
     summary: 'Police-verified security guards, supervisors and CCTV operators for offices, plants, institutes and housing societies in Pune.',
     seo: {
       // Restored 2026-12-12: the pre-24-Nov title. 'Security Services in Pune' is the query this page
-      // was recorded ranking for (P1/4, 23 Nov); the H1 and description keep 'security guard services'.
+      // was recorded ranking for (P1/4, 23 Nov); the description keeps 'security guard services'. H1 matches the URL (owner's rule, 2026-12-23).
       title: 'Security Services in Pune',
       description:
         'Security guard services in Pune for offices, plants, institutes and societies: police-verified guards, supervised posts and incident records. Get a proposal.',
       keywords: ['Security Guard Services in Pune', 'Security Services in Pune', 'Security Agency in Pune', 'Security Guards in Pune'],
     },
     eyebrow: 'Security in Pune',
-    h1: 'Security Guard Services in Pune',
+    h1: 'Security Services in Pune',
     heroSubtitle:
       'Police-verified, trained security guards for offices, commercial buildings, plants, institutes and housing societies, deployed to a written post plan under a security supervisor.',
     heroImage: heroImages.security,
@@ -312,7 +312,7 @@ export const securityPages: PuneLandingPageContent[] = [
       title: 'Industrial Security in Pune',
       description:
         'Industrial security services in Pune for factories and warehouses: gate control, material gate passes, contractor entry, patrols and police-verified guards.',
-      keywords: ['Industrial Security Services Pune', 'Factory Security Services Pune', 'Warehouse Security Services Pune', 'Industrial Security Guards Pune'],
+      keywords: ['Industrial Security Services Pune', 'Factory Security Services Pune', 'Industrial Security Guards Pune'],
     },
     eyebrow: 'Industrial Security',
     h1: 'Industrial Security Services in Pune',
@@ -377,7 +377,7 @@ export const securityPages: PuneLandingPageContent[] = [
     faqs: [
       { question: 'What is industrial security?', answer: 'Industrial security protects manufacturing units, warehouses and their material, people and assets. In practice it means gate control, material gate-pass checks, vehicle and contractor entry records, perimeter patrols and incident reporting across every shift.' },
       { question: 'Can your guards follow our plant’s gate-pass procedure?', answer: 'Yes. Your gate-pass formats, signing authorities and vehicle-checking rules are written into the post instructions, and guards are briefed on them before deployment.' },
-      { question: 'Do you provide security for warehouses as well as factories?', answer: 'Yes. Warehouses need the same core controls of gate, vehicle and material checks and patrols. The posts are planned around loading bays and dispatch timings.' },
+      { question: 'Do you provide security for warehouses as well as factories?', answer: 'Yes. Warehouses need the same core controls of gate, vehicle and material checks and patrols. The posts are planned around loading bays and dispatch timings. See [warehouse security services in Pune](/warehouse-security-services-in-pune).' },
       { question: 'Can security be planned around three production shifts?', answer: 'Yes. Posts, guard shifts and supervisor coverage are planned to match your production shifts, with a fixed handover routine at each changeover.' },
       { question: 'Do you also provide housekeeping for industrial sites?', answer: 'Yes. Shop floors, canteens and amenities can be covered by our [industrial housekeeping](/industrial-housekeeping-services-pune) team under the same provider.' },
     ],
@@ -411,7 +411,7 @@ export const securityPages: PuneLandingPageContent[] = [
       keywords: ['Society Security Services Pune', 'Security Guards for Housing Society Pune', 'Apartment Security Pune'],
     },
     eyebrow: 'Society Security',
-    h1: 'Security Services for Housing Societies in Pune',
+    h1: 'Society Security Services in Pune',
     heroSubtitle:
       'At a residential society, the gate is where security happens: visitors, domestic staff, deliveries, cabs and residents’ vehicles — all day, every day.',
     heroImage: heroImages.security,

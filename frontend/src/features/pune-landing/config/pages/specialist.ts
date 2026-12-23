@@ -43,7 +43,7 @@ export const specialistPages: PuneLandingPageContent[] = [
       keywords: ['Industrial Facility Management Pune', 'Factory Facility Management Pune', 'Manufacturing Facility Management Pune'],
     },
     eyebrow: 'Plants and Warehouses',
-    h1: 'Industrial Facility Management Services in Pune',
+    h1: 'Industrial Facility Management in Pune',
     heroSubtitle:
       'For plant heads, admin and EHS managers who run a manufacturing unit or warehouse: the non-production services that keep the site working, combined under one contract and one site manager.',
     heroImage: heroImages.technicians,
@@ -117,7 +117,7 @@ export const specialistPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Warehouses and Logistics Facilities',
         paragraphs: [
-          'The same model applies to warehouses, with a different emphasis: floor cleaning and dust control around racking and loading areas, [industrial security services](/industrial-security-services-pune) built around vehicle movement and material gate passes, and upkeep of power, lighting, water and fire systems. Warehouses often run longer hours than offices, so coverage is planned shift by shift in the same way as a plant.',
+          'The same model applies to warehouses, with a different emphasis: floor cleaning and dust control around racking and loading areas, [warehouse security](/warehouse-security-services-in-pune) built around vehicle movement and material gate passes, and upkeep of power, lighting, water and fire systems. Warehouses often run longer hours than offices, so coverage is planned shift by shift in the same way as a plant.',
         ],
       },
       {
@@ -170,7 +170,7 @@ export const specialistPages: PuneLandingPageContent[] = [
       keywords: ['Technical Manpower Services Pune', 'Multi Skilled Technician Pune', 'Technician Outsourcing Pune'],
     },
     eyebrow: 'Technical Staffing',
-    h1: 'Technical Manpower Supply and Staffing in Pune',
+    h1: 'Technical Manpower Services in Pune',
     heroSubtitle:
       'For facility, maintenance and admin managers who need resident technicians on site: the roles recruited, verified, employed and trained by KARGAR, working to your maintenance plan.',
     heroImage: heroImages.technicians,

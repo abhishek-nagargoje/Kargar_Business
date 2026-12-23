@@ -25,7 +25,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Housekeeping Services in Pune', 'Housekeeping Company Pune', 'Housekeeping Agency Pune', 'Professional Housekeeping Services Pune'],
     },
     eyebrow: 'Housekeeping in Pune',
-    h1: 'Professional Housekeeping Services in Pune',
+    h1: 'Housekeeping Services in Pune',
     heroSubtitle:
       'KARGAR deploys trained, police-verified housekeeping teams — with on-site supervision, attendance tracking and documented checklists — for offices, commercial buildings, housing societies, educational institutes, healthcare facilities and manufacturing sites across Pune and PCMC.',
     heroImage: heroImages.lobbyScrubbing,
@@ -450,7 +450,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Society Housekeeping Services Pune', 'Housing Society Cleaning Pune', 'Apartment Housekeeping Pune'],
     },
     eyebrow: 'Society Housekeeping',
-    h1: 'Housekeeping Services for Housing Societies in Pune',
+    h1: 'Society Housekeeping Services in Pune',
     heroSubtitle:
       'Residential societies are where KARGAR started. We run housekeeping for some of Pune’s premium residential societies — organised around the managing committee, the residents, and the realities of a society budget.',
     heroImage: heroImages.brightLobby,
@@ -528,7 +528,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Housekeeping Staff Pune', 'Housekeeping Manpower Pune', 'Housekeeping Manpower Supplier Pune', 'Housekeeping Manpower Agency Pune'],
     },
     eyebrow: 'Housekeeping Manpower',
-    h1: 'Housekeeping Staff & Manpower Supply in Pune',
+    h1: 'Housekeeping Staff in Pune',
     heroSubtitle:
       'Contract housekeeping manpower for businesses, institutions and societies — verified, trained and on KARGAR’s payroll, so you get the people without the employment administration.',
     heroImage: heroImages.officeCleaning,
@@ -673,7 +673,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         items: [
           { title: 'Routine and periodic cleaning', description: 'Busy areas such as aisles, docks and washrooms usually need more frequent attention than corners, rack bases and less-used zones. How often each area is cleaned is agreed with you, based on traffic, dust and shift pattern.' },
           { title: 'Warehouse housekeeping staff on our payroll', description: 'Staff are employed by KARGAR and police-verified before deployment, and we handle their PF and ESIC. If you only need people to work under your own supervisor, see [housekeeping staff in Pune](/housekeeping-staff-pune).' },
-          { title: 'What your warehouse manager gains', description: 'With housekeeping handled by a separate team, pickers and loaders can stay on their own work. Clear aisles and docks also make audits, stock counts and customer visits easier to prepare for.' },
+          { title: 'What your warehouse manager gains', description: 'With housekeeping handled by a separate team, pickers and loaders can stay on their own work. We also provide [warehouse manpower](/warehouse-manpower-services-in-pune) and [warehouse security](/warehouse-security-services-in-pune). Clear aisles and docks also make audits, stock counts and customer visits easier to prepare for. Use our [warehouse housekeeping checklist](/resources/warehouse-housekeeping-checklist) to list the tasks.' },
           { title: 'More than cleaning', description: 'Other support staff for the site can be arranged through [facility staffing and manpower](/facility-staffing-services-pune). Housekeeping, security and upkeep can also sit under one [facility management contract](/facility-management-company-pune).' },
         ],
       },
@@ -733,7 +733,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['School Housekeeping Services Pune', 'College Housekeeping Pune', 'Educational Institute Cleaning Pune'],
     },
     eyebrow: 'Educational Institutes',
-    h1: 'Housekeeping for Schools & Educational Institutes in Pune',
+    h1: 'School Housekeeping Services in Pune',
     heroSubtitle:
       'Clean classrooms and safe washrooms for students, with housekeeping work timed around the school day, exams and vacations.',
     heroImage: heroImages.officeCleaning,
@@ -805,7 +805,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Healthcare Housekeeping Pune', 'Hospital Housekeeping Services Pune', 'Clinic Cleaning Services Pune'],
     },
     eyebrow: 'Healthcare Facilities',
-    h1: 'Housekeeping for Clinics & Healthcare Facilities in Pune',
+    h1: 'Healthcare Housekeeping Services in Pune',
     heroSubtitle:
       'In a healthcare facility, housekeeping is part of patient safety. Our teams work to your infection-control protocols, under supervision, with every round recorded.',
     heroImage: heroImages.brightLobby,

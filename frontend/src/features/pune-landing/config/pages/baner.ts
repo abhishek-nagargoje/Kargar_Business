@@ -49,7 +49,7 @@ export const banerPages: PuneLandingPageContent[] = [
       ],
     },
     eyebrow: 'Housekeeping in Baner, Pune',
-    h1: 'Housekeeping Services in Baner, Pune',
+    h1: 'Housekeeping Services in Baner',
     heroSubtitle:
       'Contract housekeeping for housing societies, offices and commercial buildings in Baner, carried out by supervised, police-verified staff against a written scope. Request a site survey and we will walk the property with you before we quote.',
     heroImage: heroImages.brightLobby,
@@ -180,7 +180,7 @@ export const banerPages: PuneLandingPageContent[] = [
       ],
     },
     eyebrow: 'Security Guards in Baner, Pune',
-    h1: 'Security Guard Services in Baner, Pune',
+    h1: 'Security Services in Baner',
     heroSubtitle:
       'Trained, police-verified security guards posted at housing society gates, visitor desks and office entrances in Baner. They work to a written post-and-shift plan under a security supervisor. Request a staffing proposal and we will assess your entry points first.',
     heroImage: heroImages.security,
@@ -303,7 +303,7 @@ export const banerPages: PuneLandingPageContent[] = [
       ],
     },
     eyebrow: 'Facility Maintenance in Baner, Pune',
-    h1: 'Facility Maintenance Services in Baner, Pune',
+    h1: 'Facility Maintenance Services in Baner',
     heroSubtitle:
       'Technical maintenance for housing societies, offices and commercial buildings in Baner. We keep electrical systems, pumps, plumbing and HVAC on a preventive schedule, provide resident technicians where you need them, and coordinate breakdowns with OEMs. Tell us what your building has and we will discuss the right scope.',
     heroImage: heroImages.technicians,

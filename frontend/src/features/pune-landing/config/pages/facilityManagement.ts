@@ -170,7 +170,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
       keywords: ['Facility Management for Housing Societies Pune', 'Society Management Services Pune', 'Society Maintenance Company Pune'],
     },
     eyebrow: 'Housing Societies',
-    h1: 'Facility Management for Housing Societies in Pune',
+    h1: 'Facility Management for Societies in Pune',
     heroSubtitle:
       'The best-run residential societies in Pune are managed holistically, not in piecemeal. KARGAR sets up a complete organisation for your society — sized to its scale and complexity.',
     heroImage: heroImages.building,
@@ -400,7 +400,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
       keywords: ['Facility Staffing Services Pune', 'Manpower Services Pune', 'Facility Manpower Supply Pune'],
     },
     eyebrow: 'Facility Staffing',
-    h1: 'Facility Staffing & Manpower Services in Pune',
+    h1: 'Facility Staffing Services in Pune',
     heroSubtitle:
       'Skilled, semi-skilled and white-collar facility roles, recruited, verified and employed by KARGAR — so your site has stable people without the administration.',
     heroImage: heroImages.meeting,
@@ -420,6 +420,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
           ['Technical', 'Electricians, plumbers, STP operators, multi-skilled technicians, fire technicians, lift operators, access control and CCTV operators, MLCP operators — see [technical manpower](/technical-manpower-services-pune)'],
           ['Amenities and grounds', 'Gardeners, garden supervisors, gym instructors, lifeguards'],
           ['Office and administration', 'Front desk, admin supervisors, site supervisors, mailroom and helpdesk staff'],
+          ['Warehouse', 'Helpers, pickers, packers and shift supervisors: see [warehouse manpower](/warehouse-manpower-services-in-pune)'],
           ['Site management', 'Facility or site managers and administration managers who run the site organisation'],
         ],
       },

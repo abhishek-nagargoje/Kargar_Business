@@ -347,7 +347,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       keywords: ['Plumbing Maintenance Services Pune', 'Building Plumbing Maintenance Pune', 'Society Plumber Services Pune'],
     },
     eyebrow: 'Plumbing & Water Systems',
-    h1: 'Plumbing & Water System Maintenance in Pune',
+    h1: 'Plumbing Maintenance Services in Pune',
     heroSubtitle:
       'Water reaches every flat, washroom and pantry through pumps, tanks and pipelines that someone has to look after. We maintain them for societies, offices and campuses.',
     heroImage: heroImages.technicians,
@@ -490,7 +490,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       keywords: ['STP Operation and Maintenance Pune', 'STP Operator Services Pune', 'WTP Maintenance Pune'],
     },
     eyebrow: 'STP & WTP Operations',
-    h1: 'STP & WTP Operation and Maintenance in Pune',
+    h1: 'STP Operation and Maintenance in Pune',
     heroSubtitle:
       'Many Pune housing societies and campuses have their own sewage treatment plant. It only works if someone trained runs it every day. We provide those operators.',
     heroImage: heroImages.technicians,
@@ -558,7 +558,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       keywords: ['Landscaping Maintenance Services Pune', 'Garden Maintenance Pune', 'Society Gardener Services Pune'],
     },
     eyebrow: 'Landscaping & Horticulture',
-    h1: 'Landscaping & Garden Maintenance in Pune',
+    h1: 'Landscaping Services in Pune',
     heroSubtitle:
       'Gardens, lawns and podium landscapes are among the first things residents and visitors see. We keep them maintained through every season.',
     heroImage: heroImages.building,

@@ -793,6 +793,190 @@ export const guidePageList: GuidePageContent[] = [
       label: 'Request a housekeeping proposal',
     },
   },
+
+  // ───────────────────────────── WAREHOUSE HOUSEKEEPING CHECKLIST ─────────────────────────────
+  {
+    path: '/resources/warehouse-housekeeping-checklist',
+    breadcrumbLabel: 'Warehouse Housekeeping Checklist',
+    summary: 'Daily, weekly and monthly cleaning tasks for warehouse floors, racking, docks and staff areas.',
+    seo: {
+      title: 'Warehouse Cleaning Checklist',
+      description:
+        'A warehouse housekeeping checklist with daily, weekly and monthly tasks for floors, racking, docks and staff areas, plus 5S steps and safe floor cleaning.',
+      keywords: ['Warehouse Housekeeping Checklist', 'Warehouse Cleaning Checklist', '5S in Warehouse'],
+    },
+    h1: 'Warehouse Housekeeping Checklist',
+    standfirst: 'A working list for warehouse managers and supervisors. Adjust the areas and frequencies to your own site.',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    intro: [
+      'Warehouse housekeeping means keeping floors, aisles, docks, storage areas and staff facilities clean, clear and in order. It matters because loose wrap, broken pallets, spills and dust can cause falls, damage stock and slow down picking.',
+      'Use the checklist below as a starting point. Busy docks need attention more often than a reserve storage aisle, so set the frequency from traffic and not from floor area alone.',
+    ],
+    sections: [
+      {
+        kind: 'checklist',
+        heading: 'Warehouse Cleaning Checklist',
+        groups: [
+          { title: 'Daily', items: ['Clear shrink-wrap, straps and carton waste from aisles', 'Sweep picking aisles and dock areas', 'Clean up spills at once and mark the wet area', 'Empty bins at packing benches', 'Clean washrooms, pantry and rest areas', 'Check that exits and fire equipment are not blocked'] },
+          { title: 'Weekly', items: ['Clean under the lowest rack level', 'Remove broken pallets', 'Wipe packing benches, handrails and switch areas', 'Clean dock doors and the area around dock plates', 'Clear the yard, drains and entrance'] },
+          { title: 'Monthly', items: ['Clean less-used aisles and corners', 'Check floor markings and report worn lines', 'Look for signs of pests and leaks', 'Plan high-level dust removal with trained people and proper access equipment'] },
+        ],
+      },
+      {
+        kind: 'steps',
+        heading: 'How to Clean a Warehouse Floor',
+        steps: [
+          { title: 'Close the area', description: 'Agree the time with the shift supervisor and keep people and vehicles out.' },
+          { title: 'Remove loose waste', description: 'Pick up wrap, straps, nails and pallet pieces before sweeping.' },
+          { title: 'Remove dust', description: 'Use a method that does not spread dust onto stock, such as a dust mop or an industrial vacuum.' },
+          { title: 'Treat marks and spills', description: 'Use a cleaner suited to the floor and the spill. Follow the safety sheet for chemicals.' },
+          { title: 'Dry and reopen', description: 'Reopen the aisle only when the floor is dry and the signs have been removed.' },
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '5S in Warehouse',
+        intro: '5S is a simple method for keeping a workplace in order. Cleaning is only one of its five steps.',
+        caption: 'The five steps of 5S with a warehouse example of each',
+        columns: ['Step', 'Meaning', 'Warehouse example'],
+        rows: [
+          ['Sort', 'Remove what is not needed', 'Take damaged pallets and old cartons out of the aisles'],
+          ['Set in order', 'Give everything a place', 'Mark bays for trolleys, bins and empty pallets'],
+          ['Shine', 'Clean and inspect', 'Sweep the zone and report leaks or damage'],
+          ['Standardise', 'Do it the same way each time', 'Use one checklist for every shift'],
+          ['Sustain', 'Keep it going', 'Review the checklist with the supervisor every week'],
+        ],
+      },
+      {
+        kind: 'checklist',
+        heading: 'Warehouse Housekeeping SOP',
+        intro: 'A short standard operating procedure should answer these points.',
+        groups: [
+          { title: 'Who and when', items: ['Who cleans each zone', 'Time and frequency', 'Who signs the check'] },
+          { title: 'How', items: ['Method and tools for each floor type', 'Approved chemicals and protective equipment', 'Where waste is taken'] },
+          { title: 'If something is wrong', items: ['Whom to tell about spills, leaks or rack damage', 'When to close an aisle', 'How the fault is recorded'] },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'What is warehouse housekeeping?', answer: 'It is the routine work of keeping a warehouse clean, clear and in order, including floors, aisles, docks, waste, washrooms and staff areas.' },
+      { question: 'Why is housekeeping important in a warehouse?', answer: 'It reduces trip and slip hazards, protects stock from dust and spills, keeps exits clear and helps picking run without interruptions.' },
+      { question: 'Can I use this checklist as a PDF or in Excel?', answer: 'You can print this page to PDF from your browser, or copy the lists into a spreadsheet and add columns for zone, time and signature.' },
+    ],
+    relatedLinks: [
+      { label: 'Industrial Housekeeping Services', href: '/industrial-housekeeping-services-pune' },
+      { label: 'Warehouse Manpower Planning', href: '/resources/warehouse-manpower-planning' },
+      { label: 'Office Housekeeping Checklist', href: '/resources/office-housekeeping-checklist' },
+    ],
+    cta: {
+      enquiryService: 'housekeeping',
+      heading: 'Request Warehouse Housekeeping',
+      text: 'Share the floor area, number of docks and shift timings. We will visit the site and propose staff, tasks and a schedule.',
+      label: 'Request warehouse housekeeping',
+    },
+  },
+
+  // ───────────────────────────── WAREHOUSE MANPOWER PLANNING ─────────────────────────────
+  {
+    path: '/resources/warehouse-manpower-planning',
+    breadcrumbLabel: 'Warehouse Manpower Planning',
+    summary: 'How to calculate warehouse headcount from workload, work rate, shifts and absence, with a worked example.',
+    seo: {
+      title: 'Warehouse Manpower Planning',
+      description:
+        'Warehouse manpower planning explained: calculate staff from workload, work rate, shift hours and absence, with a worked example and a simple team structure.',
+      keywords: ['Warehouse Manpower Planning', 'Warehouse Manpower Calculation', 'Warehouse Staff Structure'],
+    },
+    h1: 'Warehouse Manpower Planning',
+    standfirst: 'A simple method for working out how many people each warehouse shift needs.',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    intro: [
+      'Warehouse manpower planning starts with the work, not the floor area. Two warehouses of the same size can need very different teams if one ships full pallets and the other packs single orders.',
+      'The method is to measure the work in one shift, divide it by what one person can do, and then add cover for absence and weekly offs. Use figures measured at your own site.',
+    ],
+    sections: [
+      {
+        kind: 'steps',
+        heading: 'Warehouse Manpower Calculation',
+        steps: [
+          { title: 'List the tasks', description: 'Separate receiving, put-away, picking, packing, dispatch and support work.' },
+          { title: 'Measure the volume', description: 'Count cartons, order lines or parcels per shift for each task.' },
+          { title: 'Measure the work rate', description: 'Time several people over normal shifts and use the average, not the fastest result.' },
+          { title: 'Use working hours', description: 'Take breaks, briefing and handover out of the shift length.' },
+          { title: 'Divide and round up', description: 'People needed = volume divided by (rate per hour x working hours).' },
+          { title: 'Add cover', description: 'Add people for weekly offs, leave and absence, based on your own attendance records.' },
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Warehouse Manpower Example',
+        intro: 'These figures only show the arithmetic. They are not a benchmark or a KARGAR work rate.',
+        caption: 'Illustrative calculation of pickers needed for one shift',
+        columns: ['Step', 'Example figure', 'Result'],
+        rows: [
+          ['Order lines per shift', '2,400', '2,400 lines'],
+          ['Lines per person per hour', '50', '50 lines'],
+          ['Working hours after breaks', '7', '350 lines per person'],
+          ['Pickers on duty', '2,400 divided by 350 = 6.86', '7 pickers'],
+          ['Cover for a 7-day site with 6-day weeks', '7 x 7 divided by 6 = 8.17', '9 pickers on the roster'],
+        ],
+        note: 'Leave and absence are extra. Repeat the calculation for each task, because a person who is picking cannot also be counted at the packing bench.',
+      },
+      {
+        kind: 'table',
+        heading: 'Warehouse Staff Structure',
+        caption: 'Common warehouse roles and responsibilities',
+        columns: ['Role', 'Responsibility'],
+        rows: [
+          ['Warehouse manager', 'Overall output, safety, stock accuracy and cost'],
+          ['Shift supervisor', 'Attendance, task allocation, daily targets and problems on the floor'],
+          ['Receiving and put-away staff', 'Unloading checks, sorting and moving goods to storage'],
+          ['Pickers', 'Collecting the right item and quantity'],
+          ['Packers', 'Packing, labelling and passing parcels to dispatch'],
+          ['Dispatch staff', 'Sorting, staging and vehicle handover'],
+          ['Support staff', 'Housekeeping, security and maintenance'],
+        ],
+      },
+      {
+        kind: 'cards',
+        heading: 'Warehouse Supervisor Responsibilities',
+        columns: 2,
+        items: [
+          { title: 'Before the shift', description: 'Check attendance, brief the team and assign zones or docks.' },
+          { title: 'During the shift', description: 'Move people to where work is building up, and stop unsafe work.' },
+          { title: 'At handover', description: 'Pass on pending orders, vehicles, damage and absences.' },
+          { title: 'Every week', description: 'Compare planned and actual output, then correct the staffing plan.' },
+        ],
+      },
+      {
+        kind: 'checklist',
+        heading: 'Warehouse Peak Planning',
+        groups: [
+          { title: 'Before the peak', items: ['Use last year’s daily volume, not the monthly average', 'Fix the dates and extra shifts', 'Allow time for verification and induction'] },
+          { title: 'During the peak', items: ['Check output every few hours', 'Keep trained people on the critical tasks', 'Watch overtime and rest breaks'] },
+          { title: 'After the peak', items: ['Record the actual headcount and output', 'Note where work piled up', 'Update the work rates in your plan'] },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How do I calculate manpower requirement in a warehouse?', answer: 'Divide the shift volume by the number of units one person can complete in the working hours. Round up, then add cover for weekly offs, leave and absence.' },
+      { question: 'Can I do this in Excel?', answer: 'Yes. Use one row per task with columns for volume, rate per hour, working hours, people on duty and relief cover.' },
+      { question: 'Should I plan from the average day or the busiest day?', answer: 'Plan the regular team from a normal busy day, and make a separate plan for known peaks.' },
+    ],
+    relatedLinks: [
+      { label: 'Warehouse Manpower Services in Pune', href: '/warehouse-manpower-services-in-pune' },
+      { label: 'Loading Unloading Labour in Pune', href: '/loading-unloading-labour-contractor-in-pune' },
+      { label: 'Warehouse Housekeeping Checklist', href: '/resources/warehouse-housekeeping-checklist' },
+    ],
+    cta: {
+      enquiryService: 'staffing',
+      heading: 'Request Warehouse Manpower',
+      text: 'Share your shift volume, timings and roles. We will visit the site and send a staffing proposal.',
+      label: 'Request warehouse manpower',
+    },
+  },
 ];
 
 export const guidePagesByPath: Record<string, GuidePageContent> = Object.fromEntries(

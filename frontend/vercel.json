@@ -159,6 +159,18 @@
       "destination": "/technical-manpower-services-pune.html"
     },
     {
+      "source": "/warehouse-security-services-in-pune",
+      "destination": "/warehouse-security-services-in-pune.html"
+    },
+    {
+      "source": "/warehouse-manpower-services-in-pune",
+      "destination": "/warehouse-manpower-services-in-pune.html"
+    },
+    {
+      "source": "/loading-unloading-labour-contractor-in-pune",
+      "destination": "/loading-unloading-labour-contractor-in-pune.html"
+    },
+    {
       "source": "/resources/how-to-choose-a-housekeeping-company-pune",
       "destination": "/resources/how-to-choose-a-housekeeping-company-pune.html"
     },
@@ -185,6 +197,22 @@
     {
       "source": "/resources/housing-society-facility-management-checklist",
       "destination": "/resources/housing-society-facility-management-checklist.html"
+    },
+    {
+      "source": "/resources/security-guard-post-planning-pune",
+      "destination": "/resources/security-guard-post-planning-pune.html"
+    },
+    {
+      "source": "/resources/housekeeping-quotation-comparison-pune",
+      "destination": "/resources/housekeeping-quotation-comparison-pune.html"
+    },
+    {
+      "source": "/resources/warehouse-housekeeping-checklist",
+      "destination": "/resources/warehouse-housekeeping-checklist.html"
+    },
+    {
+      "source": "/resources/warehouse-manpower-planning",
+      "destination": "/resources/warehouse-manpower-planning.html"
     },
     {
       "source": "/services/hard-services",
@@ -235,6 +263,11 @@
       "permanent": true
     },
     {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/services/hard-services/electrical-maintenance",
       "destination": "/electrical-maintenance-services-pune",
       "permanent": true
@@ -280,6 +313,24 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/logos/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
     },

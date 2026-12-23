@@ -25,12 +25,12 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Housekeeping Services in Pune', 'Housekeeping Company Pune', 'Housekeeping Agency Pune', 'Professional Housekeeping Services Pune'],
     },
     eyebrow: 'Housekeeping in Pune',
-    h1: 'Professional Housekeeping Services in Pune',
+    h1: 'Housekeeping Services in Pune',
     heroSubtitle:
       'KARGAR deploys trained, police-verified housekeeping teams — with on-site supervision, attendance tracking and documented checklists — for offices, commercial buildings, housing societies, educational institutes, healthcare facilities and manufacturing sites across Pune and PCMC.',
     heroImage: heroImages.lobbyScrubbing,
     intro: [
-      'KARGAR provides housekeeping services in Pune and Pimpri-Chinchwad for offices, commercial buildings, housing societies, schools, clinics and plants. We survey your site, write a scope of daily, weekly and monthly tasks, deploy trained and police-verified staff with a supervisor, and manage attendance, materials and reporting. To get a quote, share the property type, approximate area and operating hours; the site survey settles the rest.',
+      'KARGAR provides housekeeping services in Pune and Pimpri-Chinchwad for offices, commercial buildings, housing societies, schools, clinics and plants: we survey the site, write the scope, deploy trained and police-verified staff with a supervisor, and manage attendance, materials and reporting. Tell us your floor area, washrooms, operating hours and busiest spaces. We’ll use those details to plan cleaning tasks by area and shift, and clarify who supplies equipment and consumables.',
       'KARGAR Facility Management (Kargar Business Services Pvt. Ltd.) is a housekeeping and integrated facility management company based in Baner, Pune. As a housekeeping company and agency we work on contracts with organisations and housing societies, not one-off home cleaning visits. That is what lets us put a supervisor, checklists and relief cover behind every site, so the person responsible for the property deals with one accountable team instead of individual cleaners.',
     ],
     sections: [
@@ -63,6 +63,21 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Periodic / on request', 'Deep cleaning before events, audits, festivals or move-ins; post-renovation cleaning', 'Planned with the client in advance'],
         ],
         note: 'Want a ready-made version for your office? Use our [office housekeeping checklist](/resources/office-housekeeping-checklist).',
+      },
+      {
+        kind: 'table',
+        heading: 'Sample Scope by Area',
+        intro: 'The written scope lists each area of the site, the tasks done there, how often, and who signs them off. This sample shows the format; the frequencies on your scope are the ones agreed with you after the survey.',
+        caption: 'Sample housekeeping scope by area (format example, frequencies agreed per site)',
+        columns: ['Area', 'Task', 'Frequency agreed with client', 'Sign-off'],
+        rows: [
+          ['Entrance and lobby', 'Floor mopping, glass doors, reception counter dusting', 'For example, twice a shift', 'Housekeeping supervisor, daily checklist'],
+          ['Washrooms', 'Cleaning and restocking', 'For example, at set intervals during peak use', 'Supervisor, washroom check sheet'],
+          ['Work areas or common areas', 'Dusting, waste removal, vacuuming', 'For example, before opening and mid-day', 'Supervisor, daily checklist'],
+          ['Pantry or canteen', 'Surfaces, sinks, waste segregation', 'For example, after each meal break', 'Supervisor, daily checklist'],
+          ['Hard floors', 'Machine scrubbing', 'For example, monthly', 'Site or facility manager, monthly review'],
+        ],
+        note: 'Comparing proposals from more than one company? Our guide to [comparing housekeeping quotations](/resources/housekeeping-quotation-comparison-pune) shows how to line them up item by item.',
       },
       {
         kind: 'steps',
@@ -114,7 +129,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Reporting', 'Daily, weekly and monthly reports from KARGAR', 'Attendance records from KARGAR'],
           ['Site facilities such as a storage area, water and power points', 'Provided by the site', 'Provided by the site'],
         ],
-        note: 'Already have a facility team that will direct the staff? See [housekeeping staff and manpower supply](/housekeeping-staff-pune).',
+        note: 'Already have a facility team that will direct the staff? See [housekeeping staff and manpower supply](/housekeeping-staff-pune). Comparing a managed quote with a manpower quote? Our [quotation comparison sheet](/resources/housekeeping-quotation-comparison-pune) lines up what each one includes.',
       },
       {
         kind: 'prose',
@@ -136,6 +151,17 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           { title: 'Deep-cleaning frequency', description: 'How often machine scrubbing, high-level dusting and other periodic work is needed.' },
           { title: 'Materials and machines', description: 'Whether consumables, tools and machines are included in the contract or supplied by you.' },
           { title: 'Supervision level', description: 'Whether the site needs a full-time supervisor or periodic supervision. Our [staffing guide](/resources/how-many-housekeeping-staff) shows the method.' },
+        ],
+      },
+      {
+        // Restored 2026-12-23: removed in the 24 Nov release; the hub has since lost page 1 for the 'company' and 'agency' queries.
+        kind: 'checklist',
+        heading: 'What to Evaluate Before Hiring a Housekeeping Company',
+        intro: 'Whichever housekeeping agency you choose, these questions separate a reliable contract from a staffing headache. Our [guide to choosing a housekeeping company in Pune](/resources/how-to-choose-a-housekeeping-company-pune) goes deeper.',
+        groups: [
+          { title: 'People', items: ['Are staff police-verified before deployment?', 'Who trains them, and how often?', 'How are absences and replacements handled?'] },
+          { title: 'Process', items: ['Is there a written scope with daily, weekly and monthly tasks?', 'Who supervises, and how is quality inspected?', 'What reports will you receive?'] },
+          { title: 'Commercials', items: ['Are PF and ESIC paid and provable?', 'Can you see what the deployed staff are actually paid?', 'What is included: materials, machines, consumables?'] },
         ],
       },
       {
@@ -192,7 +218,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
     heroImage: heroImages.brightLobby,
     intro: [
       'In a multi-tenant commercial building, each tenant usually looks after its own office. Everything in between — the entrance lobby, lift lobbies, corridors, staircases, common washroom blocks, parking levels and the building surroundings — belongs to the owner, developer or association. Those areas carry the heaviest footfall and are the first thing a prospective tenant notices.',
-      'KARGAR provides commercial housekeeping and commercial cleaning services for these shared areas. The buyer is typically a building owner, a property manager or a commercial complex association, and the job is to keep common areas consistently presentable through the whole business day, not just at opening time.',
+      'KARGAR provides commercial housekeeping and commercial cleaning services for these shared areas. The buyer is typically a building owner, a property manager or a commercial complex association, and the job is to keep common areas consistently presentable through the whole business day, not just at opening time. If you occupy one office rather than manage the building, see [office housekeeping services in Pune](/office-housekeeping-services-pune).',
     ],
     sections: [
       {
@@ -369,7 +395,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Afternoon', 'Meeting-room resets, spot cleaning, consumables check'],
           ['Close of day', 'Final washroom round, pantry closed down, bins cleared, checklist completed'],
         ],
-        note: 'The full task list by day, week and month is in our free [office housekeeping checklist](/resources/office-housekeeping-checklist).',
+        note: 'The full task list by day, week and month is in our free [office housekeeping checklist](/resources/office-housekeeping-checklist). If you are comparing offers from more than one company, see [how to compare housekeeping quotations](/resources/housekeeping-quotation-comparison-pune).',
       },
       {
         kind: 'cards',
@@ -386,7 +412,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         heading: 'Sizing Housekeeping for a Smaller Office',
         paragraphs: [
           'The number of staff depends more on how the office is used than on its size alone: how many washrooms there are, whether there is a pantry, how many people come in, and the working hours. A compact office with one washroom block may need only one person on a single shift, while an office with a busy pantry and long hours may need housekeeping and pantry roles separated. Our [staffing guide](/resources/how-many-housekeeping-staff) explains the method we use.',
-          'Growing offices often move from a single housekeeper to a structured team. When that happens, the same contract can expand into [corporate housekeeping](/corporate-housekeeping-services-pune) with shift-based supervision.',
+          'Growing offices often move from a single housekeeper to a structured team. When that happens, the same contract can expand into [corporate housekeeping](/corporate-housekeeping-services-pune) with shift-based supervision. If you manage a whole multi-tenant building, [commercial housekeeping services](/commercial-housekeeping-services-pune) cover the shared areas. For an office near ours, see [housekeeping services in Baner](/housekeeping-services-baner).',
         ],
       },
     ],
@@ -424,7 +450,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Society Housekeeping Services Pune', 'Housing Society Cleaning Pune', 'Apartment Housekeeping Pune'],
     },
     eyebrow: 'Society Housekeeping',
-    h1: 'Housekeeping Services for Housing Societies in Pune',
+    h1: 'Society Housekeeping Services in Pune',
     heroSubtitle:
       'Residential societies are where KARGAR started. We run housekeeping for some of Pune’s premium residential societies — organised around the managing committee, the residents, and the realities of a society budget.',
     heroImage: heroImages.brightLobby,
@@ -463,7 +489,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         heading: 'Beyond Housekeeping: Running the Whole Society',
         paragraphs: [
           'Many committees start with housekeeping and later hand over more. KARGAR’s society model can include security staff such as watchmen, gatekeepers and security guards ([society security services](/society-security-services-pune)), technicians for STP, plumbing and electrical upkeep, and co-operative society administration.',
-          'When a society wants one provider for all of it, we set up a complete site organisation under a facility manager — explained on our [facility management for housing societies](/facility-management-for-societies-pune) page.',
+          'When a society wants one provider for all of it, we set up a complete site organisation under a facility manager — explained on our [facility management for housing societies](/facility-management-for-societies-pune) page. Committees in Baner can see an example written scope on our page for [housekeeping services in Baner](/housekeeping-services-baner).',
         ],
       },
     ],
@@ -502,7 +528,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Housekeeping Staff Pune', 'Housekeeping Manpower Pune', 'Housekeeping Manpower Supplier Pune', 'Housekeeping Manpower Agency Pune'],
     },
     eyebrow: 'Housekeeping Manpower',
-    h1: 'Housekeeping Staff & Manpower Supply in Pune',
+    h1: 'Housekeeping Staff in Pune',
     heroSubtitle:
       'Contract housekeeping manpower for businesses, institutions and societies — verified, trained and on KARGAR’s payroll, so you get the people without the employment administration.',
     heroImage: heroImages.officeCleaning,
@@ -588,7 +614,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       title: 'Industrial Housekeeping, Pune',
       description:
         'Industrial housekeeping services in Pune for manufacturing plants and warehouses — shop floors, canteens and amenities cleaned around your production shifts.',
-      keywords: ['Industrial Housekeeping Services Pune', 'Factory Housekeeping Pune', 'Plant Cleaning Services Pune'],
+      keywords: ['Industrial Housekeeping Services Pune', 'Factory Housekeeping Pune', 'Plant Cleaning Services Pune', 'Warehouse Housekeeping Services Pune'],
     },
     eyebrow: 'Industrial Housekeeping',
     h1: 'Industrial Housekeeping Services in Pune',
@@ -610,7 +636,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Canteen and dining', 'Cleaning between meal shifts, table and floor cleaning, waste segregation'],
           ['Washrooms and change rooms', 'High-frequency cleaning and restocking timed to shift changes'],
           ['Admin and office block', 'Office-standard housekeeping for administration, meeting and visitor areas'],
-          ['Warehouse and stores', 'Floor cleaning and dust control around racking and loading areas'],
+          ['Warehouse and stores', 'Aisles, racking areas and loading bays, set out area by area in the warehouse section below'],
           ['Plant surroundings', 'Internal roads, security gate areas and green areas'],
         ],
       },
@@ -625,6 +651,38 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         ],
       },
       {
+        kind: 'table',
+        heading: 'Warehouse Housekeeping Services in Pune',
+        intro:
+          'A warehouse is mostly floor, racking and dock, and goods move through it all day. Loose shrink-wrap, broken pallet pieces and dust get in the way of people, trolleys and stock. KARGAR provides housekeeping staff for warehouses, godowns and distribution centres in Pune, with the scope and timings agreed around your inbound and dispatch work.',
+        caption: 'Warehouse housekeeping by area',
+        columns: ['Warehouse area', 'What housekeeping covers', 'How it fits your operation'],
+        rows: [
+          ['Aisles and open floor', 'Warehouse floor cleaning, removal of packaging waste and pallet debris', 'Order and timing agreed with your team to suit picking and vehicle movement'],
+          ['Storage and racking areas', 'Dust and debris removal at floor level, around rack bases and between storage zones', 'Access to storage zones and stock follows your site rules'],
+          ['Loading and unloading bays', 'Sweeping, clearing strapping, cartons and shrink-wrap, keeping the bay floor clear', 'Timed around vehicle movements, as agreed for your site'],
+          ['Washrooms, pantry and rest areas', 'Cleaning and waste removal in areas used by warehouse staff, drivers and visitors', 'Frequency agreed from usage and shift pattern'],
+          ['Entrance, office and yard', 'Reception and office cleaning, litter clearance in the yard and parking area', 'Timing agreed around office hours and yard traffic'],
+        ],
+        note: 'This table is a guide. Tasks, frequency, and who provides equipment and cleaning materials are agreed for each site. If you need high-level racking cleaned or floors machine-scrubbed, tell us at the enquiry stage so we can confirm whether it can be included.',
+      },
+      {
+        kind: 'cards',
+        heading: 'How Outsourced Warehouse Cleaning Works',
+        columns: 2,
+        items: [
+          { title: 'Routine and periodic cleaning', description: 'Busy areas such as aisles, docks and washrooms usually need more frequent attention than corners, rack bases and less-used zones. How often each area is cleaned is agreed with you, based on traffic, dust and shift pattern.' },
+          { title: 'Warehouse housekeeping staff on our payroll', description: 'Staff are employed by KARGAR and police-verified before deployment, and we handle their PF and ESIC. If you only need people to work under your own supervisor, see [housekeeping staff in Pune](/housekeeping-staff-pune).' },
+          { title: 'What your warehouse manager gains', description: 'With housekeeping handled by a separate team, pickers and loaders can stay on their own work. We also provide [warehouse manpower](/warehouse-manpower-services-in-pune) and [warehouse security](/warehouse-security-services-in-pune). Clear aisles and docks also make audits, stock counts and customer visits easier to prepare for. Use our [warehouse housekeeping checklist](/resources/warehouse-housekeeping-checklist) to list the tasks.' },
+          { title: 'More than cleaning', description: 'Other support staff for the site can be arranged through [facility staffing and manpower](/facility-staffing-services-pune). Housekeeping, security and upkeep can also sit under one [facility management contract](/facility-management-company-pune).' },
+        ],
+      },
+      {
+        kind: 'callout',
+        heading: 'Get a Housekeeping Plan for Your Warehouse',
+        text: 'Tell us the floor area, number of docks, shift timings and what is cleaned today. We will walk the site with your team and propose the staff, tasks and schedule. [Request a warehouse site visit](/contact-us#contact-form).',
+      },
+      {
         kind: 'prose',
         heading: 'Combining Housekeeping with Plant Upkeep',
         paragraphs: [
@@ -636,6 +694,9 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       { question: 'Can you provide housekeeping for all three shifts?', answer: 'Yes. Staffing and supervision are planned per shift based on how your plant operates.' },
       { question: 'Will your staff follow our plant safety rules?', answer: 'Yes. Staff are inducted on your safety rules and PPE requirements before deployment and receive ongoing safety training.' },
       { question: 'Do you clean machinery?', answer: 'Our scope covers housekeeping of areas, amenities and surroundings. Any cleaning of machinery is agreed specifically with your plant team, following your own procedures.' },
+      { question: 'Do you clean warehouses and godowns in Pune?', answer: 'Yes. We provide housekeeping staff for warehouses, godowns and distribution centres. The scope can cover aisles, storage areas, loading bays, washrooms and common areas, and is agreed after a site visit.' },
+      { question: 'Can warehouse cleaning be done without stopping dispatch?', answer: 'Often, yes, depending on the layout and traffic. Timings are agreed with your warehouse manager, including any area that has to be cleared or closed first.' },
+      { question: 'What affects the cost of warehouse housekeeping?', answer: 'Mainly the floor area, number of docks and washrooms, shifts covered, cleaning frequency, and who provides equipment and cleaning materials. A site visit helps us quote on the actual scope.' },
     ],
     relatedLinks: [
       { label: 'Housekeeping Services in Pune', href: '/housekeeping-services-pune' },
@@ -647,7 +708,15 @@ export const housekeepingPages: PuneLandingPageContent[] = [
     ctaText: 'Share your plant size, shifts and the areas to be covered, and we will plan a shift-aligned team.',
     serviceType: 'Industrial Housekeeping',
     enquiryService: 'housekeeping',
-    review: REVIEWED_2026_11_17,
+    review: {
+      ...REVIEWED_2026_11_17,
+      pendingFacts: [
+        'Confirm whether high-level racking cleaning and machine floor scrubbing can be offered at warehouses',
+        'Confirm standard cleaning frequencies, if any, and rules on stock handling and safety near vehicles',
+        'Confirm who supplies cleaning machines and materials at warehouse sites',
+        'Provide a warehouse site that may be described, and permitted photographs',
+      ],
+    },
   },
 
   // ───────────────────────────── SCHOOLS ─────────────────────────────
@@ -664,7 +733,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['School Housekeeping Services Pune', 'College Housekeeping Pune', 'Educational Institute Cleaning Pune'],
     },
     eyebrow: 'Educational Institutes',
-    h1: 'Housekeeping for Schools & Educational Institutes in Pune',
+    h1: 'School Housekeeping Services in Pune',
     heroSubtitle:
       'Clean classrooms and safe washrooms for students, with housekeeping work timed around the school day, exams and vacations.',
     heroImage: heroImages.officeCleaning,
@@ -736,7 +805,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       keywords: ['Healthcare Housekeeping Pune', 'Hospital Housekeeping Services Pune', 'Clinic Cleaning Services Pune'],
     },
     eyebrow: 'Healthcare Facilities',
-    h1: 'Housekeeping for Clinics & Healthcare Facilities in Pune',
+    h1: 'Healthcare Housekeeping Services in Pune',
     heroSubtitle:
       'In a healthcare facility, housekeeping is part of patient safety. Our teams work to your infection-control protocols, under supervision, with every round recorded.',
     heroImage: heroImages.brightLobby,

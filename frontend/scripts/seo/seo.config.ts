@@ -46,6 +46,9 @@ export const REDIRECTS: RedirectRule[] = [
   { from: '/amp', to: '/', permanent: true },
   // Legacy pre-React homepage URL; GSC reported it as 404 (Nov 2026). Not linked anywhere in this codebase.
   { from: '/home', to: '/', permanent: true },
+  // GSC reported /home/ -> /home -> / (two hops). Explicit rule so it can be one hop where the
+  // platform matches it before trailing-slash stripping.
+  { from: '/home/', to: '/', permanent: true },
   // 2026-11-24: generic service-detail pages consolidated into their Pune landing pages.
   ...Object.values(serviceCategories).flatMap((category) =>
     Object.values(allServices)

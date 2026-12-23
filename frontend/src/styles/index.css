@@ -3381,13 +3381,18 @@
 .kb-contact-form input,
 .kb-contact-form textarea {
   width: 100%;
-  border: 1px solid #cfd8e5;
+  border: 1px solid #7b879b;
   border-radius: 6px;
   padding: 12px 14px;
   color: var(--kb-text);
   font: inherit;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kb-contact-form ::placeholder {
+  color: #5a6680;
+  opacity: 1;
 }
 
 .kb-contact-form input {
@@ -3431,7 +3436,7 @@
 .kb-contact-form select {
   width: 100%;
   min-height: 52px;
-  border: 1px solid #cfd8e5;
+  border: 1px solid #7b879b;
   border-radius: 6px;
   padding: 12px 14px;
   background: #fff;
@@ -4480,10 +4485,14 @@
   .kb-hero-stats,
   .kb-feature-pill,
   .kb-company__grid,
-  .kb-contact-grid,
   .kb-info-card,
   .kb-sector-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Two columns pushed half the enquiry form off-screen on tablets. */
+  .kb-contact-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .kb-contact-grid,
@@ -6794,5 +6803,32 @@
   .kb-site .kb-review-card,
   .kb-site .kb-review-form {
     padding: 20px;
+  }
+}
+
+/* Printable worksheets (/resources): print the guide body and sheet only, not site chrome. */
+@media print {
+  body:has(.kb-worksheet) header,
+  body:has(.kb-worksheet) footer,
+  body:has(.kb-worksheet) nav,
+  body:has(.kb-worksheet) .print\:hidden {
+    display: none !important;
+  }
+  body:has(.kb-worksheet) section {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  body:has(.kb-worksheet) main * {
+    color: #000 !important;
+    background-color: transparent !important;
+  }
+  .kb-worksheet-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+  .kb-worksheet [role='region'] {
+    overflow: visible !important;
   }
 }

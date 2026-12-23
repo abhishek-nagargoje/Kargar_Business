@@ -38,7 +38,8 @@ export function buttonVariants({ variant = 'primary', size = 'md', fullWidth, cl
   const sizes: Record<NonNullable<ButtonProps['size']>, ClassValue> = {
     sm: 'h-9 px-4 text-xs',
     md: 'h-11 px-5',
-    lg: 'h-12 px-6',
+    // Long CTA labels wrap on phones; body clips overflow, so nowrap cut them off at 320px.
+    lg: 'h-12 px-6 max-sm:h-auto! max-sm:min-h-12 max-sm:py-3 max-sm:whitespace-normal!',
     icon: 'h-11 w-11',
   };
 

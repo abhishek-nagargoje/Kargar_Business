@@ -63,7 +63,7 @@ export function validateMetadata(): string[] {
   for (const [title, paths] of titles) {
     if (paths.length > 1) errors.push(`Duplicate title "${title}" used by: ${paths.join(', ')}`);
   }
-  for (const [description, paths] of descriptions) {
+  for (const paths of descriptions.values()) {
     if (paths.length > 1) errors.push(`Duplicate description used by: ${paths.join(', ')}`);
   }
 

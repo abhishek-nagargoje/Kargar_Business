@@ -209,7 +209,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'What happens if there is an electrical breakdown?', answer: 'Breakdowns are coordinated through an agreed escalation process, with OEMs or specialist vendors brought in where their involvement is required.' },
       { question: 'Do you maintain DG sets?', answer: 'Yes. DG operation and maintenance is part of our hard-services scope.' },
       { question: 'Can you work alongside our OEM service contracts?', answer: 'Yes. We follow OEM schedules and coordinate with OEMs where their involvement is required.' },
-      { question: 'Can you provide an electrician who stays on site?', answer: 'Yes. Resident electricians can be deployed, usually as part of a [building maintenance](/building-maintenance-services-pune) team with plumbers and other technicians.' },
+      { question: 'Can you provide an electrician who stays on site?', answer: 'Yes. Resident electricians can be deployed, usually as part of a [building maintenance](/building-maintenance-services-pune) team with plumbers and other technicians. If you only need the people, see [technical manpower services in Pune](/technical-manpower-services-pune).' },
     ],
     relatedLinks: [
       { label: 'Facility Maintenance Services', href: '/facility-maintenance-services-pune' },
@@ -347,7 +347,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       keywords: ['Plumbing Maintenance Services Pune', 'Building Plumbing Maintenance Pune', 'Society Plumber Services Pune'],
     },
     eyebrow: 'Plumbing & Water Systems',
-    h1: 'Plumbing & Water System Maintenance in Pune',
+    h1: 'Plumbing Maintenance Services in Pune',
     heroSubtitle:
       'Water reaches every flat, washroom and pantry through pumps, tanks and pipelines that someone has to look after. We maintain them for societies, offices and campuses.',
     heroImage: heroImages.technicians,
@@ -455,7 +455,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Building Maintenance as Part of Society or Commercial FM',
         paragraphs: [
-          'Most buildings combine maintenance with housekeeping and security. For housing societies this is our [society facility management](/facility-management-for-societies-pune) model; for multi-tenant buildings, it is [commercial facility management](/commercial-facility-management-pune). The technical scope on its own is described in [facility maintenance services](/facility-maintenance-services-pune).',
+          'Most buildings combine maintenance with housekeeping and security. For housing societies this is our [society facility management](/facility-management-for-societies-pune) model; for multi-tenant buildings, it is [commercial facility management](/commercial-facility-management-pune). The technical scope on its own is described in [facility maintenance services](/facility-maintenance-services-pune), including [HVAC maintenance](/hvac-maintenance-services-pune) for buildings with central cooling. If your own engineer will direct the work, we can supply the [technical manpower](/technical-manpower-services-pune) alone. For a building in Baner, see [facility maintenance services in Baner](/facility-maintenance-services-baner).',
         ],
       },
     ],
@@ -490,7 +490,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       keywords: ['STP Operation and Maintenance Pune', 'STP Operator Services Pune', 'WTP Maintenance Pune'],
     },
     eyebrow: 'STP & WTP Operations',
-    h1: 'STP & WTP Operation and Maintenance in Pune',
+    h1: 'STP Operation and Maintenance in Pune',
     heroSubtitle:
       'Many Pune housing societies and campuses have their own sewage treatment plant. It only works if someone trained runs it every day. We provide those operators.',
     heroImage: heroImages.technicians,
@@ -558,7 +558,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       keywords: ['Landscaping Maintenance Services Pune', 'Garden Maintenance Pune', 'Society Gardener Services Pune'],
     },
     eyebrow: 'Landscaping & Horticulture',
-    h1: 'Landscaping & Garden Maintenance in Pune',
+    h1: 'Landscaping Services in Pune',
     heroSubtitle:
       'Gardens, lawns and podium landscapes are among the first things residents and visitors see. We keep them maintained through every season.',
     heroImage: heroImages.building,

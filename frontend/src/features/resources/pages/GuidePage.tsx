@@ -1,6 +1,6 @@
 import { Link, Navigate, useLocation } from 'react-router';
 import { ArrowRight } from 'lucide-react';
-import { Header, Footer } from '@/pages/KargarSinglePage';
+import { Header, Footer } from '@/components/layout/SiteChrome';
 import { SEO } from '@/components/seo/SEO';
 import { Container } from '@/components/ui/Container';
 import { buttonVariants } from '@/components/ui/Button';
@@ -12,6 +12,11 @@ import { config } from '@/config';
 import { buildCanonicalUrl } from '@/lib/seo/canonical';
 import { buildFAQSchema } from '@/lib/seo/schema';
 import { guidePagesByPath } from '../config/guides';
+import { SecurityPostPlanSheet } from '../components/SecurityPostPlanSheet';
+import { HousekeepingQuoteSheet } from '../components/HousekeepingQuoteSheet';
+import type { WorksheetTool } from '@/features/pune-landing/domain/types';
+
+const renderTool = (tool: WorksheetTool) => (tool === 'security-post-plan' ? <SecurityPostPlanSheet /> : <HousekeepingQuoteSheet />);
 
 function formatDate(iso: string): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -91,7 +96,7 @@ export function GuidePage() {
           </Container>
         </section>
 
-        <ContentSections sections={guide.sections} startAlt />
+        <ContentSections sections={guide.sections} startAlt renderTool={renderTool} />
 
         {guide.faqs && guide.faqs.length > 0 && (
           <section className="py-14 lg:py-20 bg-slate-50">
@@ -125,16 +130,16 @@ export function GuidePage() {
 
         <section className="py-14 lg:py-20 bg-navy-950">
           <Container size="md" className="text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Talk to KARGAR About Your Property</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{guide.cta?.heading ?? 'Talk to KARGAR About Your Property'}</h2>
             <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">
-              We survey the site, write the scope and staffing, and send a proposal you can compare line by line.
+              {guide.cta?.text ?? 'We survey the site, write the scope and staffing, and send a proposal you can compare line by line.'}
             </p>
             <Link
               className={buttonVariants({ variant: 'primary', size: 'lg' })}
               to={contactHref}
-              onClick={(e) => { navigateToContact({ source: 'guide_cta', service: guide.path, ctaPosition: 'guide-cta' }, e); }}
+              onClick={(e) => { navigateToContact({ source: 'guide_cta', service: guide.path, ctaPosition: 'guide-cta', enquiry: guide.cta?.enquiryService }, e); }}
             >
-              Talk to KARGAR
+              {guide.cta?.label ?? 'Talk to KARGAR'}
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </Link>
           </Container>

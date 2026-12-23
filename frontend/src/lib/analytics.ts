@@ -34,12 +34,18 @@ export function initGoogleTag(): void {
 
   const { gaId, googleAdsId, debugMode } = config.analytics;
 
-  if (!document.querySelector(`script[src^="${GTAG_SRC}"]`)) {
+  // The dataLayer queue below is set up immediately, so no early event is lost; only the download of
+  // gtag.js waits until the page has loaded, so it does not compete with the hero image and app code.
+  const loadScript = () => {
+    if (document.querySelector(`script[src^="${GTAG_SRC}"]`)) return;
     const script = document.createElement('script');
     script.async = true;
     script.src = `${GTAG_SRC}?id=${encodeURIComponent(gaId || googleAdsId)}`;
     document.head.appendChild(script);
-  }
+  };
+  const afterLoad = () => { window.setTimeout(loadScript, 1000); };
+  if (document.readyState === 'complete') afterLoad();
+  else window.addEventListener('load', afterLoad, { once: true });
 
   const dataLayer = (window.dataLayer = window.dataLayer ?? []);
   window.gtag =

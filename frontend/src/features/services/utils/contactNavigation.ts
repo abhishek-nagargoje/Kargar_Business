@@ -20,6 +20,7 @@ export function buildContactUrl(options?: ContactNavigationOptions): string {
   if (options?.source) params.set('source', options.source);
   if (options?.campaign) params.set('campaign', options.campaign);
   if (options?.ctaPosition) params.set('cta_position', options.ctaPosition);
+  if (options?.enquiry) params.set('enquiry', options.enquiry);
 
   const queryString = params.toString();
   return `/contact-us${queryString ? `?${queryString}` : ''}#contact-form`;

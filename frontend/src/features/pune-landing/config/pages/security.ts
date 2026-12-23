@@ -28,20 +28,20 @@ export const securityPages: PuneLandingPageContent[] = [
     summary: 'Police-verified security guards, supervisors and CCTV operators for offices, plants, institutes and housing societies in Pune.',
     seo: {
       // Restored 2026-12-12: the pre-24-Nov title. 'Security Services in Pune' is the query this page
-      // was recorded ranking for (P1/4, 23 Nov); the H1 and description keep 'security guard services'.
+      // was recorded ranking for (P1/4, 23 Nov); the description keeps 'security guard services'. H1 matches the URL (owner's rule, 2026-12-23).
       title: 'Security Services in Pune',
       description:
         'Security guard services in Pune for offices, plants, institutes and societies: police-verified guards, supervised posts and incident records. Get a proposal.',
       keywords: ['Security Guard Services in Pune', 'Security Services in Pune', 'Security Agency in Pune', 'Security Guards in Pune'],
     },
     eyebrow: 'Security in Pune',
-    h1: 'Security Guard Services in Pune',
+    h1: 'Security Services in Pune',
     heroSubtitle:
       'Police-verified, trained security guards for offices, commercial buildings, plants, institutes and housing societies, deployed to a written post plan under a security supervisor.',
     heroImage: heroImages.security,
     intro: [
-      'KARGAR provides security guard services in Pune and Pimpri-Chinchwad for corporate offices, commercial buildings, factories and warehouses, institutes and housing societies. We assess your site, propose the posts and shifts it needs, deploy police-verified guards under a security supervisor, and keep visitor, attendance and incident records you can audit. To start, [request a security staffing proposal](/contact-us#contact-form) with your property type, locality and hours of coverage. We confirm everything else during the site assessment.',
-      'Security services in Pune means more than a guard at the gate. A working arrangement has the right posts on the right shifts, written instructions for each post, a supervisor who checks them, and cover when a guard is absent. Guards are KARGAR employees with PF and ESIC compliance, so you do not carry the employer risk of a directly hired guard, and they receive year-round skill, safety and behavioural training from our Field Trainers and Quality Managers.',
+      'Which entrances need a guard, and at what hours? Share your Pune site’s gates, visitor traffic and shift timings. We can use those details to prepare a guarding proposal for your office, housing society or industrial site. [Request a security staffing proposal](/contact-us#contact-form) with what you know today; we confirm the rest during the site assessment.',
+      'KARGAR provides security services in Pune and Pimpri-Chinchwad for offices, commercial buildings, factories and warehouses, institutes and housing societies. We propose the posts and shifts your site needs, deploy police-verified guards under a security supervisor, cover absences, and keep visitor, attendance and incident records you can audit. Guards are KARGAR employees with PF and ESIC compliance, so you do not carry the employer risk of a directly hired guard.',
     ],
     sections: [
       {
@@ -82,6 +82,19 @@ export const securityPages: PuneLandingPageContent[] = [
           { title: 'Deployment and briefing', description: 'Verified, trained guards are deployed and briefed on your site’s instructions. The supervisor checks that each post follows them.' },
           { title: 'Records and review', description: 'Visitor logs, attendance and incident reports give you an auditable record. Performance is reviewed with you and the post plan is updated when the site changes.' },
         ],
+      },
+      {
+        kind: 'table',
+        heading: 'Example Post Schedule',
+        intro: 'A post schedule lists where a guard is needed, when, and what each post records. This illustrative example is for a site with a visitor gate and a delivery bay; your own schedule is drawn up after the site assessment.',
+        caption: 'Illustrative post schedule (example only, not a fixed plan)',
+        columns: ['Post', 'When coverage is needed', 'What to record'],
+        rows: [
+          ['Main gate', 'During visitor access hours', 'Visitor and vehicle log'],
+          ['Loading bay', 'During delivery windows', 'Vehicle and material movement'],
+          ['Rounds', 'At agreed intervals', 'Exceptions found and shift handover notes'],
+        ],
+        note: 'A post is not the same as a headcount. One post covered round the clock, seven days a week, needs several guards once shifts and weekly offs are counted, as the next table shows. To list your own posts and add up the hours, use the [security guard post planning sheet](/resources/security-guard-post-planning-pune).',
       },
       {
         kind: 'table',
@@ -256,6 +269,7 @@ export const securityPages: PuneLandingPageContent[] = [
             'Common areas, parking and the main gate are covered for all tenants',
             'Each tenant’s visitor rules have to be supported at one reception',
             'Often combined with common-area services under [commercial facility management](/commercial-facility-management-pune)',
+            'For a building in Baner, see [security guard services in Baner](/security-services-baner)',
           ],
         },
       },
@@ -298,7 +312,7 @@ export const securityPages: PuneLandingPageContent[] = [
       title: 'Industrial Security in Pune',
       description:
         'Industrial security services in Pune for factories and warehouses: gate control, material gate passes, contractor entry, patrols and police-verified guards.',
-      keywords: ['Industrial Security Services Pune', 'Factory Security Services Pune', 'Warehouse Security Services Pune', 'Industrial Security Guards Pune'],
+      keywords: ['Industrial Security Services Pune', 'Factory Security Services Pune', 'Industrial Security Guards Pune'],
     },
     eyebrow: 'Industrial Security',
     h1: 'Industrial Security Services in Pune',
@@ -313,7 +327,7 @@ export const securityPages: PuneLandingPageContent[] = [
       {
         kind: 'table',
         heading: 'Industrial Security Posts and What Each One Does',
-        intro: 'The posts depend on your layout. This is the framework we start from during the site assessment.',
+        intro: 'The posts depend on your layout. This is the framework we start from during the site assessment. To list your own gates and add up the hours, use the [security guard post planning sheet](/resources/security-guard-post-planning-pune).',
         caption: 'Common security posts at factories and warehouses and their duties',
         columns: ['Post', 'Main duties'],
         rows: [
@@ -363,7 +377,7 @@ export const securityPages: PuneLandingPageContent[] = [
     faqs: [
       { question: 'What is industrial security?', answer: 'Industrial security protects manufacturing units, warehouses and their material, people and assets. In practice it means gate control, material gate-pass checks, vehicle and contractor entry records, perimeter patrols and incident reporting across every shift.' },
       { question: 'Can your guards follow our plant’s gate-pass procedure?', answer: 'Yes. Your gate-pass formats, signing authorities and vehicle-checking rules are written into the post instructions, and guards are briefed on them before deployment.' },
-      { question: 'Do you provide security for warehouses as well as factories?', answer: 'Yes. Warehouses need the same core controls of gate, vehicle and material checks and patrols. The posts are planned around loading bays and dispatch timings.' },
+      { question: 'Do you provide security for warehouses as well as factories?', answer: 'Yes. Warehouses need the same core controls of gate, vehicle and material checks and patrols. The posts are planned around loading bays and dispatch timings. See [warehouse security services in Pune](/warehouse-security-services-in-pune).' },
       { question: 'Can security be planned around three production shifts?', answer: 'Yes. Posts, guard shifts and supervisor coverage are planned to match your production shifts, with a fixed handover routine at each changeover.' },
       { question: 'Do you also provide housekeeping for industrial sites?', answer: 'Yes. Shop floors, canteens and amenities can be covered by our [industrial housekeeping](/industrial-housekeeping-services-pune) team under the same provider.' },
     ],
@@ -397,7 +411,7 @@ export const securityPages: PuneLandingPageContent[] = [
       keywords: ['Society Security Services Pune', 'Security Guards for Housing Society Pune', 'Apartment Security Pune'],
     },
     eyebrow: 'Society Security',
-    h1: 'Security Services for Housing Societies in Pune',
+    h1: 'Society Security Services in Pune',
     heroSubtitle:
       'At a residential society, the gate is where security happens: visitors, domestic staff, deliveries, cabs and residents’ vehicles — all day, every day.',
     heroImage: heroImages.security,
@@ -419,6 +433,7 @@ export const securityPages: PuneLandingPageContent[] = [
           ['Security reception supervisor', 'Front-desk and visitor management at the main lobby'],
           ['Valets and bouncers', 'Parking assistance and crowd management for events, where needed'],
         ],
+        note: 'Before a committee meeting, list each gate and tower entrance with the hours it must be manned on our [security guard post planning sheet](/resources/security-guard-post-planning-pune). It adds up the coverage hours so the discussion starts from the same numbers.',
       },
       {
         kind: 'checklist',
@@ -434,7 +449,7 @@ export const securityPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'One Team for the Society',
         paragraphs: [
-          'When security and housekeeping report to the same site manager, problems at the gate, in the waste room or in the parking area stop bouncing between vendors. That is the idea behind our [facility management for housing societies](/facility-management-for-societies-pune). Security can also be engaged on its own; for business premises, see our main [security services in Pune](/security-services-pune).',
+          'When security and housekeeping report to the same site manager, problems at the gate, in the waste room or in the parking area stop bouncing between vendors. That is the idea behind our [facility management for housing societies](/facility-management-for-societies-pune). Security can also be engaged on its own; for business premises, see our main [security services in Pune](/security-services-pune). For a society in Baner, see how posts and shifts are planned for [security guard services in Baner](/security-services-baner).',
         ],
       },
     ],
@@ -448,6 +463,7 @@ export const securityPages: PuneLandingPageContent[] = [
       { label: 'Security Services in Pune', href: '/security-services-pune' },
       { label: 'Society Housekeeping in Pune', href: '/society-housekeeping-services-pune' },
       { label: 'Facility Management for Societies', href: '/facility-management-for-societies-pune' },
+      { label: 'Security Guard Post Planning Sheet', href: '/resources/security-guard-post-planning-pune' },
     ],
     ctaHeading: 'Request a Society Security Plan',
     ctaText: 'Tell us the number of gates, towers and current guards, and we will propose posts and shifts.',

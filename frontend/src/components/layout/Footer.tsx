@@ -8,6 +8,7 @@ import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
 import { config } from '@/config';
+import { contactDetails } from '@/config/contact';
 import { BrandLogo } from '../ui/BrandLogo';
 import { subscribeToNewsletter } from '@/services/newsletter.service';
 import { useContactNavigation } from '@/features/services/hooks/useContactNavigation';
@@ -106,7 +107,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 shrink-0 text-orange-500" />
-                <a href="mailto:info@kargarfm.com" className="hover:text-orange-500 transition-colors">info@kargarfm.com</a>
+                <a href={`mailto:${contactDetails.email}`} className="hover:text-orange-500 transition-colors">{contactDetails.email}</a>
               </li>
             </ul>
           </div>

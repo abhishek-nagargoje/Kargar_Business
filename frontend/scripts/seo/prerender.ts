@@ -9,9 +9,10 @@
  */
 import { chromium, type Browser, type Page, type Request } from 'playwright-core';
 import { preview, type PreviewServer } from 'vite';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { DATA_STATE_KEY, PRERENDER_FLAG, type DataState } from '@/lib/prerender';
 import { buildRouteInventory } from './route-inventory';
 import { routeToStaticFile } from './seo.config';
 
@@ -97,7 +98,7 @@ class BrowserManager {
 }
 
 const MAX_ATTEMPTS = 3;
-/** Hard cap per attempt (goto 60s + networkidle 30s + hydration 30s + margin) so a wedged browser can't hang the build. */
+/** Hard cap per attempt (goto 60s + networkidle 30s + hydration 30s + data 20s + margin) so a wedged browser can't hang the build. */
 const ATTEMPT_DEADLINE_MS = 150000;
 /** Requests that only fetch bytes for already-rendered elements; they never change the saved DOM. */
 const NON_DOM_RESOURCE_TYPES = new Set(['image', 'media', 'font', 'stylesheet']);
@@ -125,7 +126,9 @@ async function prerenderWithRetry(
         (async () => {
           handles.browser = await browsers.get();
           handles.page = await handles.browser.newPage();
-          await prerenderRoute(handles.page, baseUrl, routePath, outFile);
+          // Animated figures render their final value, so a slow machine cannot save them mid-count.
+          await handles.page.addInitScript((flag) => { Object.assign(globalThis, { [flag]: true }); }, PRERENDER_FLAG);
+          await prerenderRoute(handles.page, baseUrl, routePath, outFile, attempt === MAX_ATTEMPTS);
         })(),
         ATTEMPT_DEADLINE_MS,
         'Prerender attempt',
@@ -162,11 +165,30 @@ async function waitForHydration(page: Page): Promise<void> {
   await page.waitForTimeout(250);
 }
 
+/**
+ * Waits until every data lookup on the page has finished, then rejects a failed one so the route is
+ * retried. On the last attempt a failure is accepted with a warning: the page then has its static
+ * fallback images, which is what visitors see too when the database is down, and a deploy still works.
+ */
+async function waitForData(page: Page, routePath: string, lastAttempt: boolean): Promise<void> {
+  const handle = await page.waitForFunction((key) => {
+    const state = (globalThis as unknown as Record<string, () => string>)[key]();
+    return state === 'pending' ? false : state;
+  }, DATA_STATE_KEY, { timeout: 20000 });
+  if ((await handle.jsonValue()) as DataState !== 'failed') return;
+  if (!lastAttempt) throw new Error('a data lookup failed (Media Library or reviews)');
+  console.warn(`[prerender] WARNING ${routePath}: data lookup still failing; saved with fallback content.`);
+}
+
+/** The untouched SPA shell (dist/index.html as Vite wrote it), read before the first route is saved. */
+let shellHtml = '';
+
 async function prerenderRoute(
   page: Page,
   baseUrl: string,
   routePath: string,
   outFile: string,
+  lastAttempt: boolean,
 ): Promise<void> {
   const url = `${baseUrl}${routePath}`;
   // 60s, not 30s: pages with several unthumbnailed real photos in a "Real Service Work"
@@ -182,7 +204,22 @@ async function prerenderRoute(
   page.on('requestfinished', (request) => pending.delete(request));
   page.on('requestfailed', (request) => pending.delete(request));
 
+  // JS chunks this route actually needs (lazy page code, vendor chunks), written into the saved HTML as
+  // modulepreload hints so the browser fetches them with the entry script, not after it runs.
+  const loadedScripts = new Set<string>();
+  page.on('response', (response) => {
+    const path = new URL(response.url()).pathname;
+    if (path.startsWith('/assets/') && path.endsWith('.js')) loadedScripts.add(path);
+  });
+
+  // vite preview falls back to dist/index.html, which this script overwrites with the first prerendered
+  // route. Always answer the document request with the original shell so no route starts from another
+  // route's HTML (its markup and preload hints).
+  await page.route(url, (route) => route.request().resourceType() === 'document'
+    ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: shellHtml })
+    : route.continue());
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  await page.unroute(url);
   const reachedIdle = await page
     .waitForLoadState('networkidle', { timeout: 30000 })
     .then(() => true)
@@ -200,14 +237,41 @@ async function prerenderRoute(
     );
   }
   await waitForHydration(page);
+  await waitForData(page, routePath, lastAttempt);
   // The font stylesheet swaps itself from rel=preload to rel=stylesheet on load (index.html).
   // Undo that in the saved HTML so visitors get the non-blocking form, not a baked blocking one.
-  await page.evaluate(() => {
+  await page.evaluate((scripts) => {
     document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('rel', 'preload'));
-  });
+    // GSAP scroll reveals set their hidden start state inline (opacity: 0) before the snapshot.
+    // Saved as-is, that content stays invisible until JS runs; the app re-applies it when it renders.
+    document.querySelectorAll<HTMLElement>('[data-gsap-reveal], [data-gsap-stagger-item]').forEach((el) => {
+      el.style.removeProperty('opacity');
+      el.style.removeProperty('transform');
+      el.style.removeProperty('translate');
+      el.style.removeProperty('rotate');
+      el.style.removeProperty('scale');
+      if (!el.getAttribute('style')?.trim()) el.removeAttribute('style');
+    });
+    // Admin and recorder chunks are never needed to show a public page; Supabase loads after first paint.
+    // Vite also adds preload links to the live page when it lazy-loads a chunk (e.g. the managed-image lookup
+    // pulling in Supabase). Saved, they would make every visitor download those chunks up front.
+    document.querySelectorAll('link[rel="modulepreload"]').forEach((el) => {
+      if (/Admin|VideoRecorder|Recorder|Mentor|vendor-supabase|\/client-/.test(el.getAttribute('href') ?? '')) el.remove();
+    });
+    const known = new Set(Array.from(document.querySelectorAll('script[src], link[rel="modulepreload"]')).map((el) => new URL(el.getAttribute('src') ?? el.getAttribute('href') ?? '', location.href).pathname));
+    for (const src of scripts) {
+      if (known.has(src) || /Admin|VideoRecorder|Recorder|Mentor|vendor-supabase|\/client-/.test(src)) continue;
+      const link = document.createElement('link');
+      link.rel = 'modulepreload';
+      link.crossOrigin = '';
+      link.href = src;
+      document.head.appendChild(link);
+    }
+  }, Array.from(loadedScripts));
   const html = await page.content();
   mkdirSync(dirname(outFile), { recursive: true });
-  writeFileSync(outFile, `<!DOCTYPE html>\n${html}`, 'utf8');
+  // page.content() already serializes the document's doctype; prepending one gave every page two.
+  writeFileSync(outFile, /^\s*<!doctype/i.test(html) ? html : `<!DOCTYPE html>\n${html}`, 'utf8');
   console.log(`[prerender] ${routePath} -> ${outFile.replace(`${ROOT_DIR}\\`, '').replace(`${ROOT_DIR}/`, '')}`);
 }
 
@@ -217,6 +281,7 @@ async function main() {
     process.exit(1);
   }
 
+  shellHtml = readFileSync(join(DIST_DIR, 'index.html'), 'utf8');
   const inventory = buildRouteInventory();
   if (inventory.length === 0) {
     console.error('[prerender] ERROR: route inventory is empty — nothing to prerender.');

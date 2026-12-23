@@ -2,7 +2,7 @@ import { useParams, Navigate } from 'react-router';
 import { useServices } from '../hooks/useServices';
 import { ServiceLayout } from '../layouts/ServiceLayout';
 import { SEO } from '@/components/seo/SEO';
-import { Header, Footer } from '@/pages/KargarSinglePage';
+import { Header, Footer } from '@/components/layout/SiteChrome';
 import { config } from '@/config';
 import { buildCanonicalUrl } from '@/lib/seo/canonical';
 import { buildServiceBreadcrumbs } from '@/lib/seo/breadcrumbs';

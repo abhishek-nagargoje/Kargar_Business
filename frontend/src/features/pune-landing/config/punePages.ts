@@ -6,6 +6,7 @@ import { maintenancePages } from './pages/maintenance';
 import { securityPages } from './pages/security';
 import { banerPages } from './pages/baner';
 import { specialistPages } from './pages/specialist';
+import { warehousePages } from './pages/warehouse';
 
 /**
  * Single source of truth for the Pune local-commercial landing pages.
@@ -21,6 +22,7 @@ export const allAuthoredPunePages: PuneLandingPageContent[] = [
   ...securityPages,
   ...banerPages,
   ...specialistPages,
+  ...warehousePages,
 ];
 
 /**

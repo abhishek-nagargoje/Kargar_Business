@@ -78,7 +78,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
       },
       {
         kind: 'steps',
-        heading: 'Moving From Several Vendors to One Facility Management Contract',
+        heading: 'Integrated Facility Management: Moving From Several Vendors to One Contract',
         intro: 'Most clients already have a housekeeping agency, a security agency and a few technicians. The transition is planned so nothing is left uncovered.',
         steps: [
           { title: 'Survey and scope', description: 'We survey the site, list every service and vendor in place today, and write the combined scope and org structure.' },
@@ -91,7 +91,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Facility Management Across Pune and PCMC',
         paragraphs: [
-          'We operate from Baner and run sites across Pune and Pimpri-Chinchwad: residential societies throughout the city, offices and commercial buildings in the western and eastern business districts, institutes and healthcare facilities, and manufacturing sites in the PCMC industrial belt. Staff are deployed to each site, so coverage is planned per property during the survey.',
+          'We operate from Baner and run sites across Pune and Pimpri-Chinchwad: residential societies throughout the city, offices and commercial buildings in the western and eastern business districts, institutes and healthcare facilities, and manufacturing sites in the PCMC industrial belt. Staff are deployed to each site, so coverage is planned per property during the survey. For buildings close to our office, see [housekeeping services in Baner](/housekeeping-services-baner), [security guard services in Baner](/security-services-baner) and [facility maintenance services in Baner](/facility-maintenance-services-baner).',
         ],
       },
       {
@@ -119,6 +119,17 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
           ['Your nominated contact', 'Approves scope changes and receives reports', 'Internal sign-off on your side'],
         ],
         note: 'Reporting is daily, weekly and monthly, and statutory documentation and registers are maintained as part of support services. See how each service works on the [housekeeping](/housekeeping-services-pune), [security](/security-services-pune) and [facility maintenance](/facility-maintenance-services-pune) pages.',
+      },
+      {
+        // Restored 2026-12-23: removed in the 24 Nov release; 'facility management companies in pune' fell from #5 to page 2 after it.
+        kind: 'checklist',
+        heading: 'How to Evaluate a Facility Management Company in Pune',
+        intro: 'Use the same questions for every facility management company on your shortlist, including us. Ask for the answers in writing.',
+        groups: [
+          { title: 'Structure', items: ['Is there a named site or facility manager?', 'Is the org structure sized to your property?', 'Who escalates above the site team?'] },
+          { title: 'Proof', items: ['Can they show checklists and reports from live sites?', 'Can they speak to client retention and staff turnover?', 'Are PF and ESIC deposits provable?'] },
+          { title: 'Fit', items: ['Do they serve your property type already?', 'Can services start small and expand?', 'Is the transition from your current vendors planned?'] },
+        ],
       },
     ],
     faqs: [
@@ -159,7 +170,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
       keywords: ['Facility Management for Housing Societies Pune', 'Society Management Services Pune', 'Society Maintenance Company Pune'],
     },
     eyebrow: 'Housing Societies',
-    h1: 'Facility Management for Housing Societies in Pune',
+    h1: 'Facility Management for Societies in Pune',
     heroSubtitle:
       'The best-run residential societies in Pune are managed holistically, not in piecemeal. KARGAR sets up a complete organisation for your society — sized to its scale and complexity.',
     heroImage: heroImages.building,
@@ -268,7 +279,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         items: [
           { title: 'Workplace upkeep', description: 'Housekeeping, washroom hygiene and pantry services. See [office housekeeping](/office-housekeeping-services-pune).' },
           { title: 'Front of house', description: 'Front desk and reception support, visitor handling and mailroom operations.' },
-          { title: 'Technical upkeep', description: 'Electrical, HVAC and plumbing maintenance coordinated through [facility maintenance services](/facility-maintenance-services-pune).' },
+          { title: 'Technical upkeep', description: 'Electrical and plumbing work and [HVAC maintenance](/hvac-maintenance-services-pune), coordinated through [facility maintenance services](/facility-maintenance-services-pune).' },
           { title: 'Consumables', description: 'Tools, tackles and consumables managed so supplies never run out.' },
           { title: 'Statutory documentation', description: 'Records and documentation for outsourced staff maintained as part of the contract.' },
           { title: 'Reporting', description: 'Daily, weekly and monthly reports so the admin team can see service delivery at a glance.' },
@@ -343,7 +354,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         items: [
           { title: 'Common-area housekeeping', description: 'Zone-wise cleaning of shared spaces. See [commercial housekeeping services](/commercial-housekeeping-services-pune).' },
           { title: 'Security', description: 'Guards, access control and CCTV monitoring of entrances and common areas. See [security services in Pune](/security-services-pune).' },
-          { title: 'Building systems', description: 'Electrical, DG, UPS, HVAC for common areas, plumbing, fire systems and STP/WTP. See [building maintenance](/building-maintenance-services-pune).' },
+          { title: 'Building systems', description: 'Electrical, DG, UPS, plumbing, fire systems and STP/WTP, plus [HVAC maintenance](/hvac-maintenance-services-pune) for common areas. See [building maintenance](/building-maintenance-services-pune).' },
           { title: 'Vendor consolidation', description: 'AMC management and breakdown coordination with OEMs, so the owner is not chasing multiple vendors.' },
         ],
       },
@@ -389,7 +400,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
       keywords: ['Facility Staffing Services Pune', 'Manpower Services Pune', 'Facility Manpower Supply Pune'],
     },
     eyebrow: 'Facility Staffing',
-    h1: 'Facility Staffing & Manpower Services in Pune',
+    h1: 'Facility Staffing Services in Pune',
     heroSubtitle:
       'Skilled, semi-skilled and white-collar facility roles, recruited, verified and employed by KARGAR — so your site has stable people without the administration.',
     heroImage: heroImages.meeting,
@@ -409,6 +420,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
           ['Technical', 'Electricians, plumbers, STP operators, multi-skilled technicians, fire technicians, lift operators, access control and CCTV operators, MLCP operators — see [technical manpower](/technical-manpower-services-pune)'],
           ['Amenities and grounds', 'Gardeners, garden supervisors, gym instructors, lifeguards'],
           ['Office and administration', 'Front desk, admin supervisors, site supervisors, mailroom and helpdesk staff'],
+          ['Warehouse', 'Helpers, pickers, packers and shift supervisors: see [warehouse manpower](/warehouse-manpower-services-in-pune)'],
           ['Site management', 'Facility or site managers and administration managers who run the site organisation'],
         ],
       },

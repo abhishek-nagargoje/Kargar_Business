@@ -7,6 +7,7 @@
 const VARIANTS: Record<string, { width: number; widths: number[] }> = {
   '/images/page/hero-building.webp': { width: 1672, widths: [640, 1024] },
   '/images/page/services-hero.webp': { width: 1672, widths: [640, 1024] },
+  '/images/page/contact-building.webp': { width: 1448, widths: [640, 1024] },
   '/images/services/housekeeping-services.webp': { width: 1024, widths: [640] },
   '/images/services/soft-services.webp': { width: 1024, widths: [640] },
   '/images/services/hard-services.webp': { width: 1024, widths: [640] },

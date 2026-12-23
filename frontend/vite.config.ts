@@ -45,7 +45,9 @@ export default defineConfig({
           'vendor-react': ['react', 'react-dom', 'react-router'],
           'vendor-animation': ['gsap', '@gsap/react', 'framer-motion'],
           'vendor-swiper': ['swiper'],
-          'vendor-data': ['@tanstack/react-query', '@supabase/supabase-js'],
+          'vendor-data': ['@tanstack/react-query'],
+          // Separate from react-query: loaded on first database use (see src/supabase/lazy.ts), not with every page.
+          'vendor-supabase': ['@supabase/supabase-js'],
           'vendor-forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
         },
       },

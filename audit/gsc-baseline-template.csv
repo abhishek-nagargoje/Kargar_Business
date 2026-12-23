@@ -1,0 +1,3 @@
+query,page,device,country,period,clicks,impressions,ctr_from_totals,position_impression_weighted,clicks_prev,impressions_prev,position_prev,clicks_ly,impressions_ly,segment(branded|job|commercial),notes
+,,mobile,IND,last 28 complete days,,,,,,,,,,,"Fill from GSC Performance > Search results, Web, India. Leave unavailable or suppressed values blank, not zero."
+,,desktop,IND,last 28 complete days,,,,,,,,,,,

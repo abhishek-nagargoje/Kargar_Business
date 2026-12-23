@@ -236,6 +236,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'How to Compare Quotes Fairly',
+        intro: 'For a printable side-by-side sheet and a worked example, see [how to compare housekeeping quotations in Pune](/resources/housekeeping-quotation-comparison-pune).',
         groups: [
           { title: 'Normalise the scope', items: ['Same number of staff and shifts', 'Same task list and frequencies', 'Same supervision level'] },
           { title: 'Check inclusions', items: ['Materials and consumables', 'Machines and equipment', 'Uniforms and safety gear'] },
@@ -429,7 +430,7 @@ export const guidePageList: GuidePageContent[] = [
         kind: 'prose',
         heading: 'Working Out How Many Guards You Need',
         paragraphs: [
-          'Count posts and hours, not floor area. One post manned round the clock needs three guards on duty each day plus relief for weekly offs, so about four people for that post. Add day-only posts, patrols and a supervisor where there are several posts. Then compare agencies on that same plan.',
+          'Count posts and hours, not floor area. One post manned round the clock needs three guards on duty each day plus relief for weekly offs, so about four people for that post. Add day-only posts, patrols and a supervisor where there are several posts. Then compare agencies on that same plan. Our [security guard post planning sheet](/resources/security-guard-post-planning-pune) lays out each post and adds up the hours for you.',
           'KARGAR provides [security services in Pune](/security-services-pune) using this method, with separate set-ups for [corporate offices and commercial buildings](/corporate-security-services-pune), [factories and warehouses](/industrial-security-services-pune) and [housing societies](/society-security-services-pune).',
         ],
       },
@@ -443,6 +444,7 @@ export const guidePageList: GuidePageContent[] = [
       { label: 'Security Services in Pune', href: '/security-services-pune' },
       { label: 'Corporate Security Services', href: '/corporate-security-services-pune' },
       { label: 'Industrial Security Services', href: '/industrial-security-services-pune' },
+      { label: 'Security Guard Post Planning Sheet', href: '/resources/security-guard-post-planning-pune' },
     ],
   },
 
@@ -628,6 +630,352 @@ export const guidePageList: GuidePageContent[] = [
       { label: 'Facility Management Cost in Pune', href: '/resources/facility-management-cost-pune' },
       { label: 'Choosing a Security Agency', href: '/resources/how-to-choose-a-security-agency-pune' },
     ],
+  },
+  // ───────────────────────────── SECURITY POST PLANNING (2026-12-17) ─────────────────────────────
+  // Worksheet only: coverage hours from the buyer's own inputs. No statutory advice, no headcount
+  // promise, no rates. The worked example numbers are checked in tests/worksheet-math.test.ts.
+  {
+    path: '/resources/security-guard-post-planning-pune',
+    breadcrumbLabel: 'Security Post Planning Sheet',
+    summary: 'A printable sheet to list each guard post with its hours, duties, backup and escalation, and add up the coverage hours before you ask for quotes.',
+    seo: {
+      title: 'Security Guard Post Planning',
+      description:
+        'Security guard post planning for Pune properties: a printable sheet to list each post with its hours, duties, backup and escalation, and add up coverage hours.',
+      keywords: ['Security Guard Post Planning', 'Security Post Plan Pune', 'Security Guard Coverage Hours'],
+    },
+    h1: 'Security Guard Post Planning Sheet for Pune Properties',
+    standfirst: 'For society committees, admin managers and plant teams who want to agree where guards are needed, and when, before comparing security agencies.',
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    intro: [
+      'A security quote is easier to judge when you already know what you are buying: which posts must be manned, for how many hours, on which days, and what each guard records. This sheet helps you write that down for your Pune property and adds up the coverage hours as you go. It does not decide how many guards you need; that comes from a roster review, explained below.',
+    ],
+    sections: [
+      {
+        kind: 'table',
+        heading: 'Worked Example: One Gate and a Delivery Bay',
+        intro: 'An illustrative site with a main gate that is always manned and a delivery bay that is open during the working day.',
+        caption: 'Worked example of weekly coverage hours for two security posts',
+        columns: ['Post', 'Hours manned', 'Days per week', 'Handover overlap', 'Weekly coverage'],
+        rows: [
+          ['Main gate', 'Round the clock (24 hours)', '7', '45 minutes a day (three handovers of 15 minutes)', '24.75 × 7 = 173.25 hours'],
+          ['Delivery bay', '8:00 am to 6:00 pm (10 hours)', '6', 'None', '10 × 6 = 60 hours'],
+          ['Total', '', '', '', '233.25 hours a week'],
+        ],
+        note: '233.25 hours is about 29 eight-hour shifts a week. That is a measure of coverage, not the number of guards: shift pattern, weekly offs, leave, relief cover and supervision still have to be planned.',
+      },
+      {
+        kind: 'tool',
+        heading: 'Plan Your Own Posts',
+        intro: 'The sheet opens with the worked example. Change the values, add posts, or start blank, then print it for your committee or admin team. Nothing you type is saved or sent.',
+        tool: 'security-post-plan',
+      },
+      {
+        kind: 'checklist',
+        heading: 'What to Write in Each Field',
+        groups: [
+          { title: 'Where and when', items: ['Post: one line per place a guard must stand or patrol, such as a gate, lobby, loading bay or round', 'Hours and days: when the post must be manned, not when the building is open', 'Handover overlap: the minutes per day one guard spends briefing the next'] },
+          { title: 'What the post does', items: ['Duties: what the guard checks and what they record, for example a visitor log or material gate passes', 'Backup: who covers the post during breaks or a short absence', 'Escalation: who the guard calls first when something goes wrong'] },
+        ],
+      },
+      {
+        kind: 'callout',
+        heading: 'From Coverage Hours to a Roster',
+        text: 'Coverage hours tell you how much guarding the site needs. Turning them into a headcount means deciding shift lengths, weekly offs, leave and relief cover, and whether the site needs a supervisor, all within the labour rules that apply to the agency’s staff. That roster review is the security agency’s job, and this sheet is not legal or statutory advice. Ask each agency to show its roster against your post list, as our [guide to choosing a security agency](/resources/how-to-choose-a-security-agency-pune) recommends.',
+      },
+      {
+        kind: 'prose',
+        heading: 'Using the Sheet With KARGAR',
+        paragraphs: [
+          'Bring the printed sheet to the site assessment, or attach the details to your enquiry. We check the posts on the ground, then propose the roster, supervision and relief cover in writing. See how we set up [security guard services in Pune](/security-services-pune), and how posts work for [housing society security](/society-security-services-pune).',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Does the sheet tell me how many guards I need?', answer: 'No. It adds up coverage hours. The guard count also depends on the shift pattern, weekly offs, leave, relief cover and supervision, which are worked out in a roster review for your site.' },
+      { question: 'Is anything I type saved or sent to KARGAR?', answer: 'No. The sheet works in your browser only. Nothing is stored or sent unless you choose to contact us separately.' },
+      { question: 'How do I record a post that runs overnight?', answer: 'Enter the start time and an earlier end time, for example 8:00 pm to 8:00 am. Enter the same start and end time for a post that is manned round the clock.' },
+    ],
+    relatedLinks: [
+      { label: 'Security Services in Pune', href: '/security-services-pune' },
+      { label: 'Society Security Services', href: '/society-security-services-pune' },
+      { label: 'Choosing a Security Agency', href: '/resources/how-to-choose-a-security-agency-pune' },
+    ],
+    cta: {
+      enquiryService: 'security',
+      heading: 'Request a Security Staffing Proposal',
+      text: 'Send us your posts and hours. We check them at a site assessment and propose the roster, supervision and relief cover in writing.',
+      label: 'Request a security staffing proposal',
+    },
+  },
+
+  // ───────────────────────────── HOUSEKEEPING QUOTATION COMPARISON (2026-12-17) ─────────────────────────────
+  // No market rates: amounts are typed by the buyer. Distinct from the cost guide (what drives
+  // price), the choosing guide (vendor checks) and the staffing guide (headcount).
+  {
+    path: '/resources/housekeeping-quotation-comparison-pune',
+    breadcrumbLabel: 'Comparing Housekeeping Quotations',
+    summary: 'A printable side-by-side sheet for housekeeping quotations: coverage, supervision, leave cover, consumables, equipment, exclusions, tax and the monthly total.',
+    seo: {
+      title: 'Compare Housekeeping Quotes',
+      description:
+        'Housekeeping quotation comparison for Pune buyers: a printable sheet to line up coverage, supervision, leave cover, consumables, equipment, tax and totals.',
+      keywords: ['Housekeeping Quotation Comparison', 'Compare Housekeeping Quotes Pune', 'Housekeeping Vendor Comparison'],
+    },
+    h1: 'How to Compare Housekeeping Quotations in Pune',
+    standfirst: 'For admin managers, procurement teams and society committees holding two or three housekeeping quotations that do not quite match.',
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-17',
+    intro: [
+      'Two housekeeping quotations for the same building can differ because they cover different things: one includes consumables and a supervisor, another leaves them out. Comparing the monthly totals alone hides that. This guide gives you one sheet to line the quotations up item by item, and a way to make their totals comparable.',
+    ],
+    sections: [
+      {
+        kind: 'prose',
+        heading: 'How This Guide Differs From Our Other Guides',
+        paragraphs: [
+          'Our [housekeeping cost guide](/resources/housekeeping-cost-pune) explains what drives the price. The guide to [choosing a housekeeping company](/resources/how-to-choose-a-housekeeping-company-pune) covers the checks to make on a vendor, and the [staffing guide](/resources/how-many-housekeeping-staff) helps estimate headcount. This page is for the step after that: you have quotations in hand and need to compare them fairly.',
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Worked Example: Two Offers, One Difference',
+        intro: 'An illustrative case. Both offers cover the same hours, staff and supervision. Only one includes consumables.',
+        caption: 'Worked example comparing two housekeeping quotations that differ on consumables',
+        columns: ['Item', 'Quote A', 'Quote B'],
+        rows: [
+          ['Coverage hours and staff', 'Same scope', 'Same scope'],
+          ['Supervision', 'Same', 'Same'],
+          ['Consumables (tissue, soap, liners, chemicals)', 'Not included', 'Included'],
+          ['Monthly total, as quoted', 'Amount A', 'Amount B'],
+          ['Comparable monthly total', 'Amount A + your own consumables estimate', 'Amount B'],
+        ],
+        note: 'If Amount A looks lower, check whether the gap is larger than what you would spend on consumables yourself. Use your own purchase records for that estimate; this guide does not assume a price.',
+      },
+      {
+        kind: 'tool',
+        heading: 'Compare Your Quotations',
+        intro: 'Fill in one column per quotation, exactly as each one is written. Add your own estimate for anything a quotation excludes. Print the sheet for your committee or approval file. Nothing you type is saved or sent.',
+        tool: 'housekeeping-quote-compare',
+      },
+      {
+        kind: 'checklist',
+        heading: 'Before You Fill In the Sheet',
+        groups: [
+          { title: 'Make the scope match', items: ['Ask every company to quote the same areas, hours and shifts', 'Ask each to state supervision: on-site, visiting or none', 'Ask how leave and absences are covered, and whether that is in the price'] },
+          { title: 'Get it in writing', items: ['Which consumables, equipment and machines are included', 'What is excluded, such as deep cleaning or high-level glass', 'How tax is shown: as a separate line or included in the total'] },
+          { title: 'Read the totals carefully', items: ['Compare totals on the same tax basis as each quotation states it', 'Add your estimate for excluded items before comparing', 'Ask about any figure you cannot explain rather than assuming'] },
+        ],
+      },
+      {
+        kind: 'prose',
+        heading: 'Managed Contract and Manpower Quotations',
+        paragraphs: [
+          'A managed housekeeping contract and a manpower supply quotation are not the same product, so their totals are not directly comparable. In a managed contract the provider owns the scope, supervision and quality checks; with manpower supply your own team directs the staff. The [comparison of the two models](/housekeeping-services-pune) on our housekeeping page shows who provides what. If you want staff only, see [housekeeping staff in Pune](/housekeeping-staff-pune).',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'Why do two housekeeping quotations for the same building differ so much?', answer: 'Usually because they include different things: supervision, leave cover, consumables, equipment or the tax treatment. Lining them up item by item shows where the difference comes from.' },
+      { question: 'Does this sheet include typical Pune rates?', answer: 'No. It compares the figures on your own quotations. A market rate would not reflect your site’s scope, hours or inclusions.' },
+      { question: 'Is anything I type saved or sent to KARGAR?', answer: 'No. The sheet works in your browser only. Nothing is stored or sent unless you choose to contact us separately.' },
+    ],
+    relatedLinks: [
+      { label: 'Housekeeping Cost in Pune', href: '/resources/housekeeping-cost-pune' },
+      { label: 'Choosing a Housekeeping Company', href: '/resources/how-to-choose-a-housekeeping-company-pune' },
+      { label: 'Office Housekeeping Services', href: '/office-housekeeping-services-pune' },
+    ],
+    cta: {
+      enquiryService: 'housekeeping',
+      heading: 'Request a Housekeeping Proposal',
+      text: 'We survey the site, write the scope and staffing, and send a proposal that states what is included, so you can add it to your comparison.',
+      label: 'Request a housekeeping proposal',
+    },
+  },
+
+  // ───────────────────────────── WAREHOUSE HOUSEKEEPING CHECKLIST ─────────────────────────────
+  {
+    path: '/resources/warehouse-housekeeping-checklist',
+    breadcrumbLabel: 'Warehouse Housekeeping Checklist',
+    summary: 'Daily, weekly and monthly cleaning tasks for warehouse floors, racking, docks and staff areas.',
+    seo: {
+      title: 'Warehouse Cleaning Checklist',
+      description:
+        'A warehouse housekeeping checklist with daily, weekly and monthly tasks for floors, racking, docks and staff areas, plus 5S steps and safe floor cleaning.',
+      keywords: ['Warehouse Housekeeping Checklist', 'Warehouse Cleaning Checklist', '5S in Warehouse'],
+    },
+    h1: 'Warehouse Housekeeping Checklist',
+    standfirst: 'A working list for warehouse managers and supervisors. Adjust the areas and frequencies to your own site.',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    intro: [
+      'Warehouse housekeeping means keeping floors, aisles, docks, storage areas and staff facilities clean, clear and in order. It matters because loose wrap, broken pallets, spills and dust can cause falls, damage stock and slow down picking.',
+      'Use the checklist below as a starting point. Busy docks need attention more often than a reserve storage aisle, so set the frequency from traffic and not from floor area alone.',
+    ],
+    sections: [
+      {
+        kind: 'checklist',
+        heading: 'Warehouse Cleaning Checklist',
+        groups: [
+          { title: 'Daily', items: ['Clear shrink-wrap, straps and carton waste from aisles', 'Sweep picking aisles and dock areas', 'Clean up spills at once and mark the wet area', 'Empty bins at packing benches', 'Clean washrooms, pantry and rest areas', 'Check that exits and fire equipment are not blocked'] },
+          { title: 'Weekly', items: ['Clean under the lowest rack level', 'Remove broken pallets', 'Wipe packing benches, handrails and switch areas', 'Clean dock doors and the area around dock plates', 'Clear the yard, drains and entrance'] },
+          { title: 'Monthly', items: ['Clean less-used aisles and corners', 'Check floor markings and report worn lines', 'Look for signs of pests and leaks', 'Plan high-level dust removal with trained people and proper access equipment'] },
+        ],
+      },
+      {
+        kind: 'steps',
+        heading: 'How to Clean a Warehouse Floor',
+        steps: [
+          { title: 'Close the area', description: 'Agree the time with the shift supervisor and keep people and vehicles out.' },
+          { title: 'Remove loose waste', description: 'Pick up wrap, straps, nails and pallet pieces before sweeping.' },
+          { title: 'Remove dust', description: 'Use a method that does not spread dust onto stock, such as a dust mop or an industrial vacuum.' },
+          { title: 'Treat marks and spills', description: 'Use a cleaner suited to the floor and the spill. Follow the safety sheet for chemicals.' },
+          { title: 'Dry and reopen', description: 'Reopen the aisle only when the floor is dry and the signs have been removed.' },
+        ],
+      },
+      {
+        kind: 'table',
+        heading: '5S in Warehouse',
+        intro: '5S is a simple method for keeping a workplace in order. Cleaning is only one of its five steps.',
+        caption: 'The five steps of 5S with a warehouse example of each',
+        columns: ['Step', 'Meaning', 'Warehouse example'],
+        rows: [
+          ['Sort', 'Remove what is not needed', 'Take damaged pallets and old cartons out of the aisles'],
+          ['Set in order', 'Give everything a place', 'Mark bays for trolleys, bins and empty pallets'],
+          ['Shine', 'Clean and inspect', 'Sweep the zone and report leaks or damage'],
+          ['Standardise', 'Do it the same way each time', 'Use one checklist for every shift'],
+          ['Sustain', 'Keep it going', 'Review the checklist with the supervisor every week'],
+        ],
+      },
+      {
+        kind: 'checklist',
+        heading: 'Warehouse Housekeeping SOP',
+        intro: 'A short standard operating procedure should answer these points.',
+        groups: [
+          { title: 'Who and when', items: ['Who cleans each zone', 'Time and frequency', 'Who signs the check'] },
+          { title: 'How', items: ['Method and tools for each floor type', 'Approved chemicals and protective equipment', 'Where waste is taken'] },
+          { title: 'If something is wrong', items: ['Whom to tell about spills, leaks or rack damage', 'When to close an aisle', 'How the fault is recorded'] },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'What is warehouse housekeeping?', answer: 'It is the routine work of keeping a warehouse clean, clear and in order, including floors, aisles, docks, waste, washrooms and staff areas.' },
+      { question: 'Why is housekeeping important in a warehouse?', answer: 'It reduces trip and slip hazards, protects stock from dust and spills, keeps exits clear and helps picking run without interruptions.' },
+      { question: 'Can I use this checklist as a PDF or in Excel?', answer: 'You can print this page to PDF from your browser, or copy the lists into a spreadsheet and add columns for zone, time and signature.' },
+    ],
+    relatedLinks: [
+      { label: 'Industrial Housekeeping Services', href: '/industrial-housekeeping-services-pune' },
+      { label: 'Warehouse Manpower Planning', href: '/resources/warehouse-manpower-planning' },
+      { label: 'Office Housekeeping Checklist', href: '/resources/office-housekeeping-checklist' },
+    ],
+    cta: {
+      enquiryService: 'housekeeping',
+      heading: 'Request Warehouse Housekeeping',
+      text: 'Share the floor area, number of docks and shift timings. We will visit the site and propose staff, tasks and a schedule.',
+      label: 'Request warehouse housekeeping',
+    },
+  },
+
+  // ───────────────────────────── WAREHOUSE MANPOWER PLANNING ─────────────────────────────
+  {
+    path: '/resources/warehouse-manpower-planning',
+    breadcrumbLabel: 'Warehouse Manpower Planning',
+    summary: 'How to calculate warehouse headcount from workload, work rate, shifts and absence, with a worked example.',
+    seo: {
+      title: 'Warehouse Manpower Planning',
+      description:
+        'Warehouse manpower planning explained: calculate staff from workload, work rate, shift hours and absence, with a worked example and a simple team structure.',
+      keywords: ['Warehouse Manpower Planning', 'Warehouse Manpower Calculation', 'Warehouse Staff Structure'],
+    },
+    h1: 'Warehouse Manpower Planning',
+    standfirst: 'A simple method for working out how many people each warehouse shift needs.',
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    intro: [
+      'Warehouse manpower planning starts with the work, not the floor area. Two warehouses of the same size can need very different teams if one ships full pallets and the other packs single orders.',
+      'The method is to measure the work in one shift, divide it by what one person can do, and then add cover for absence and weekly offs. Use figures measured at your own site.',
+    ],
+    sections: [
+      {
+        kind: 'steps',
+        heading: 'Warehouse Manpower Calculation',
+        steps: [
+          { title: 'List the tasks', description: 'Separate receiving, put-away, picking, packing, dispatch and support work.' },
+          { title: 'Measure the volume', description: 'Count cartons, order lines or parcels per shift for each task.' },
+          { title: 'Measure the work rate', description: 'Time several people over normal shifts and use the average, not the fastest result.' },
+          { title: 'Use working hours', description: 'Take breaks, briefing and handover out of the shift length.' },
+          { title: 'Divide and round up', description: 'People needed = volume divided by (rate per hour x working hours).' },
+          { title: 'Add cover', description: 'Add people for weekly offs, leave and absence, based on your own attendance records.' },
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Warehouse Manpower Example',
+        intro: 'These figures only show the arithmetic. They are not a benchmark or a KARGAR work rate.',
+        caption: 'Illustrative calculation of pickers needed for one shift',
+        columns: ['Step', 'Example figure', 'Result'],
+        rows: [
+          ['Order lines per shift', '2,400', '2,400 lines'],
+          ['Lines per person per hour', '50', '50 lines'],
+          ['Working hours after breaks', '7', '350 lines per person'],
+          ['Pickers on duty', '2,400 divided by 350 = 6.86', '7 pickers'],
+          ['Cover for a 7-day site with 6-day weeks', '7 x 7 divided by 6 = 8.17', '9 pickers on the roster'],
+        ],
+        note: 'Leave and absence are extra. Repeat the calculation for each task, because a person who is picking cannot also be counted at the packing bench.',
+      },
+      {
+        kind: 'table',
+        heading: 'Warehouse Staff Structure',
+        caption: 'Common warehouse roles and responsibilities',
+        columns: ['Role', 'Responsibility'],
+        rows: [
+          ['Warehouse manager', 'Overall output, safety, stock accuracy and cost'],
+          ['Shift supervisor', 'Attendance, task allocation, daily targets and problems on the floor'],
+          ['Receiving and put-away staff', 'Unloading checks, sorting and moving goods to storage'],
+          ['Pickers', 'Collecting the right item and quantity'],
+          ['Packers', 'Packing, labelling and passing parcels to dispatch'],
+          ['Dispatch staff', 'Sorting, staging and vehicle handover'],
+          ['Support staff', 'Housekeeping, security and maintenance'],
+        ],
+      },
+      {
+        kind: 'cards',
+        heading: 'Warehouse Supervisor Responsibilities',
+        columns: 2,
+        items: [
+          { title: 'Before the shift', description: 'Check attendance, brief the team and assign zones or docks.' },
+          { title: 'During the shift', description: 'Move people to where work is building up, and stop unsafe work.' },
+          { title: 'At handover', description: 'Pass on pending orders, vehicles, damage and absences.' },
+          { title: 'Every week', description: 'Compare planned and actual output, then correct the staffing plan.' },
+        ],
+      },
+      {
+        kind: 'checklist',
+        heading: 'Warehouse Peak Planning',
+        groups: [
+          { title: 'Before the peak', items: ['Use last year’s daily volume, not the monthly average', 'Fix the dates and extra shifts', 'Allow time for verification and induction'] },
+          { title: 'During the peak', items: ['Check output every few hours', 'Keep trained people on the critical tasks', 'Watch overtime and rest breaks'] },
+          { title: 'After the peak', items: ['Record the actual headcount and output', 'Note where work piled up', 'Update the work rates in your plan'] },
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'How do I calculate manpower requirement in a warehouse?', answer: 'Divide the shift volume by the number of units one person can complete in the working hours. Round up, then add cover for weekly offs, leave and absence.' },
+      { question: 'Can I do this in Excel?', answer: 'Yes. Use one row per task with columns for volume, rate per hour, working hours, people on duty and relief cover.' },
+      { question: 'Should I plan from the average day or the busiest day?', answer: 'Plan the regular team from a normal busy day, and make a separate plan for known peaks.' },
+    ],
+    relatedLinks: [
+      { label: 'Warehouse Manpower Services in Pune', href: '/warehouse-manpower-services-in-pune' },
+      { label: 'Loading Unloading Labour in Pune', href: '/loading-unloading-labour-contractor-in-pune' },
+      { label: 'Warehouse Housekeeping Checklist', href: '/resources/warehouse-housekeeping-checklist' },
+    ],
+    cta: {
+      enquiryService: 'staffing',
+      heading: 'Request Warehouse Manpower',
+      text: 'Share your shift volume, timings and roles. We will visit the site and send a staffing proposal.',
+      label: 'Request warehouse manpower',
+    },
   },
 ];
 

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchPublishedImages } from '@/services/media.service';
+import { fetchPublishedImages } from '@/services/media.public';
 import type { MediaImage, MediaPlacement, MediaType } from '@/types';
 
 interface UseManagedMediaListOptions {

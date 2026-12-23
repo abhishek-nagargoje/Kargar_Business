@@ -2,6 +2,7 @@ import CountUpModule from 'react-countup';
 import { useInView } from 'react-intersection-observer';
 import { Star, ShieldCheck } from 'lucide-react';
 import { useReviewStats } from '@/features/reviews/hooks';
+import { isPrerendering } from '@/lib/prerender';
 
 // Handle dynamic import of react-countup correctly
 const CountUp =
@@ -21,7 +22,7 @@ const CountUp =
  */
 export function ReviewStats() {
   const { ref, inView } = useInView({ triggerOnce: true, threshold: 0.1 });
-  const statsQuery = useReviewStats({ enabled: inView });
+  const statsQuery = useReviewStats({ enabled: inView && !isPrerendering });
 
   const data = statsQuery.data;
   const hasData = Boolean(data && data.totalReviews > 0);

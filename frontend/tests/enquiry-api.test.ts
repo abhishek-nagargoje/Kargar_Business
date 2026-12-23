@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { beforeEach, describe, it } from 'node:test';
-import { formatIST, handleEnquiry, normalisePhone, resetAbuseState } from '../api/enquiry.ts';
+import { classifyUpstream, formatIST, handleEnquiry, normalisePhone, resetAbuseState } from '../api/enquiry.ts';
 
 const ENV = {
   VITE_EMAILJS_SERVICE_ID: 'svc_test',
@@ -64,7 +64,7 @@ describe('POST /api/enquiry', () => {
     const { calls, fetchImpl } = mockEmailJs(ok);
     const res = await handleEnquiry(post(valid()), ENV, fetchImpl);
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { ok: true });
+    assert.equal(((await res.json()) as { ok: boolean }).ok, true);
     assert.equal(calls.length, 1);
     const { url, body } = calls[0];
     assert.equal(url, 'https://api.emailjs.com/api/v1.0/email/send');
@@ -141,13 +141,18 @@ describe('POST /api/enquiry', () => {
     assert.equal(res.status, 503);
     assert.deepEqual(await res.json(), { ok: false, error: 'unavailable' });
     assert.equal(calls.length, 0);
+    const quoted = await handleEnquiry(post(valid()), { ...ENV, EMAILJS_PRIVATE_KEY: '   ' }, mockEmailJs(ok).fetchImpl);
+    assert.equal(quoted.status, 503);
   });
 
   it('reports EmailJS auth/API failures without leaking details', async () => {
     const { fetchImpl } = mockEmailJs(() => new Response('The Private Key is invalid', { status: 403 }));
     const res = await handleEnquiry(post(valid()), ENV, fetchImpl);
     assert.equal(res.status, 502);
-    assert.deepEqual(await res.json(), { ok: false, error: 'unavailable' });
+    const reply = (await res.json()) as { ok: boolean; error: string; ref: string };
+    assert.equal(reply.error, 'unavailable');
+    assert.match(reply.ref, /^[0-9a-f]{8}$/);
+    assert.ok(!JSON.stringify(reply).includes('Private Key'));
   });
 
   it('reports network errors and timeouts', async () => {
@@ -195,5 +200,59 @@ describe('helpers', () => {
 
   it('formats the submission time in IST', () => {
     assert.match(formatIST(new Date('2026-12-17T06:30:00Z')), /17 Dec 2026.*12:00\s?pm IST/i);
+  });
+});
+
+describe('EmailJS response handling and diagnostics', () => {
+  it('accepts a plain-text OK and a JSON success body', async () => {
+    for (const reply of [() => new Response('OK', { status: 200 }), () => Response.json({ status: 200, text: 'OK' })]) {
+      resetAbuseState();
+      assert.equal((await handleEnquiry(post(valid()), ENV, mockEmailJs(reply).fetchImpl)).status, 200);
+    }
+  });
+
+  it('strips quotes and whitespace from env values before calling EmailJS', async () => {
+    const { calls, fetchImpl } = mockEmailJs(ok);
+    await handleEnquiry(post(valid()), { ...ENV, VITE_EMAILJS_SERVICE_ID: ' "svc_test"\n', EMAILJS_PRIVATE_KEY: "'priv_test' " }, fetchImpl);
+    assert.equal(calls[0]?.body.service_id, 'svc_test');
+    assert.equal(calls[0]?.body.accessToken, 'priv_test');
+    assert.equal(calls[0]?.body.user_id, 'pub_test');
+  });
+
+  it('maps provider rejections to log categories', () => {
+    assert.equal(classifyUpstream(403, 'API access in strict mode, but missing or invalid Private Key provided.'), 'EMAIL_AUTH_FAILED');
+    assert.equal(classifyUpstream(401, ''), 'EMAIL_AUTH_FAILED');
+    assert.equal(classifyUpstream(400, 'The template ID not found.'), 'EMAIL_TEMPLATE_INVALID');
+    assert.equal(classifyUpstream(400, 'The Service ID not found.'), 'EMAIL_SERVICE_INVALID');
+    assert.equal(classifyUpstream(412, 'Gmail_API: Invalid grant. Please reconnect your Gmail account'), 'EMAIL_SERVICE_INVALID');
+    assert.equal(classifyUpstream(429, ''), 'EMAIL_RATE_LIMITED');
+    assert.equal(classifyUpstream(402, 'Monthly quota reached'), 'EMAIL_QUOTA_EXCEEDED');
+    assert.equal(classifyUpstream(422, 'x'), 'EMAIL_PROVIDER_REJECTED');
+    assert.equal(classifyUpstream(500, 'boom'), 'EMAIL_UNKNOWN_ERROR');
+  });
+
+  it('logs a category and reference but no customer data, credentials or provider text', async () => {
+    const lines: string[] = [];
+    const orig = [console.error, console.info, console.warn];
+    console.error = console.info = console.warn = (m: unknown) => void lines.push(String(m));
+    try {
+      const body = valid();
+      await handleEnquiry(post(body), ENV, mockEmailJs(() => new Response('Invalid grant for asha@example.com', { status: 412 })).fetchImpl);
+      const out = lines.join('\n');
+      assert.match(out, /EMAIL_SERVICE_INVALID/);
+      assert.match(out, new RegExp(body.submissionId.slice(0, 8)));
+      for (const secret of ['priv_test', 'asha@example.com', 'Asha', '98765', 'Need 4 guards', 'Invalid grant']) assert.ok(!out.includes(secret), secret);
+    } finally {
+      [console.error, console.info, console.warn] = orig;
+    }
+  });
+
+  it('classifies each provider status as a 502 without leaking text', async () => {
+    for (const status of [400, 401, 403, 404, 422, 429, 500, 503]) {
+      resetAbuseState();
+      const res = await handleEnquiry(post(valid()), ENV, mockEmailJs(() => new Response('secret detail', { status })).fetchImpl);
+      assert.equal(res.status, 502, String(status));
+      assert.ok(!(await res.text()).includes('secret'));
+    }
   });
 });

@@ -107,6 +107,8 @@ export interface ContactResult {
   /** EmailJS accepted the notification email. Only this counts as a successful submission. */
   emailSent: boolean;
   emailFailure?: EmailFailure;
+  /** Support reference from the server, for the visitor to quote. */
+  emailRef?: string;
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -199,7 +201,7 @@ export async function submitContactMessage(input: ContactSubmission, options: { 
 
   if (!emailResult.success) {
     if (stored) console.warn('[Contact] Email notification failed — database record preserved.');
-    return { stored, emailSent: false, emailFailure: emailResult.reason };
+    return { stored, emailSent: false, emailFailure: emailResult.reason, emailRef: emailResult.ref };
   }
   return { stored, emailSent: true };
 }

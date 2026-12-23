@@ -34,7 +34,7 @@ export interface EnquiryNotification {
 }
 
 export type EmailFailure = 'invalid' | 'rate_limited' | 'unavailable' | 'network' | 'timeout';
-export type EmailResult = { success: true } | { success: false; reason: EmailFailure };
+export type EmailResult = { success: true } | { success: false; reason: EmailFailure; ref?: string };
 
 const REQUEST_TIMEOUT_MS = 15_000;
 const FAILURES: EmailFailure[] = ['invalid', 'rate_limited', 'unavailable'];
@@ -53,9 +53,10 @@ export async function sendEnquiryNotification(input: EnquiryNotification): Promi
     return { success: false, reason: timedOut ? 'timeout' : 'network' };
   }
 
-  const body = (await response.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+  const body = (await response.json().catch(() => null)) as { ok?: boolean; error?: string; ref?: string } | null;
   if (response.ok && body?.ok === true) return { success: true };
   const reason = FAILURES.find((f) => f === body?.error) ?? 'unavailable';
-  console.warn('[Enquiry] Email notification not accepted:', response.status, reason);
-  return { success: false, reason };
+  const ref = typeof body?.ref === 'string' ? body.ref : undefined;
+  console.warn('[Enquiry] Email notification not accepted:', response.status, reason, ref ?? '');
+  return { success: false, reason, ref };
 }

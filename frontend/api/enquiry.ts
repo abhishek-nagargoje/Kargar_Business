@@ -187,24 +187,56 @@ export function resetAbuseState(): void {
 // ---------------------------------------------------------------------------
 
 type Env = Record<string, string | undefined>;
-type Reply = { ok: true } | { ok: false; error: 'invalid' | 'rate_limited' | 'unavailable' | 'method_not_allowed' };
+type Reply =
+  | { ok: true; ref?: string }
+  | { ok: false; error: 'invalid' | 'rate_limited' | 'unavailable' | 'method_not_allowed'; ref?: string };
 
 const json = (body: Reply, status: number) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
+export type FailureCategory =
+  | 'EMAIL_CONFIG_MISSING' | 'EMAIL_AUTH_FAILED' | 'EMAIL_SERVICE_INVALID' | 'EMAIL_TEMPLATE_INVALID'
+  | 'EMAIL_PROVIDER_REJECTED' | 'EMAIL_RATE_LIMITED' | 'EMAIL_QUOTA_EXCEEDED' | 'EMAIL_NETWORK_ERROR'
+  | 'EMAIL_TIMEOUT' | 'EMAIL_RESPONSE_PARSE_ERROR' | 'EMAIL_UNKNOWN_ERROR';
+
+/**
+ * Maps an EmailJS rejection to a category for the logs. Only the status and a few fixed phrases are
+ * read, so the category never carries customer data, credentials or the raw provider text.
+ */
+export function classifyUpstream(status: number, text: string): FailureCategory {
+  const t = text.toLowerCase();
+  if (status === 429) return 'EMAIL_RATE_LIMITED';
+  if (status === 402 || /quota|limit.*(reached|exceeded)/.test(t)) return 'EMAIL_QUOTA_EXCEEDED';
+  if (status === 401 || status === 403 || /private key|public key|strict mode|non-browser|origin/.test(t)) return 'EMAIL_AUTH_FAILED';
+  if (/template/.test(t)) return 'EMAIL_TEMPLATE_INVALID';
+  // 412 = the connected mailbox (e.g. Gmail OAuth) needs reconnecting; "service" = unknown service id.
+  if (status === 412 || /service|reconnect|invalid grant|account/.test(t)) return 'EMAIL_SERVICE_INVALID';
+  if (status === 400 || status === 404 || status === 422) return 'EMAIL_PROVIDER_REJECTED';
+  return 'EMAIL_UNKNOWN_ERROR';
+}
+
+/** One structured, PII-free log line per stage; `ref` ties the lines of one enquiry together. */
+function log(level: 'info' | 'warn' | 'error', fields: Record<string, string | number | undefined>): void {
+  console[level](JSON.stringify({ evt: 'enquiry', env: process.env.VERCEL_ENV ?? 'local', ...fields }));
+}
+
+/** Env values pasted into dashboards often carry stray quotes, spaces or newlines. */
+const clean = (v: string | undefined) => v?.trim().replace(/^["']+|["']+$/g, '').trim();
+
 export async function handleEnquiry(request: Request, env: Env = process.env, fetchImpl: typeof fetch = fetch): Promise<Response> {
   if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
 
-  const serviceId = env.VITE_EMAILJS_SERVICE_ID;
-  const templateId = env.VITE_EMAILJS_TEMPLATE_ID;
-  const publicKey = env.VITE_EMAILJS_PUBLIC_KEY;
-  const privateKey = env.EMAILJS_PRIVATE_KEY;
-  const recipient = env.ADMIN_EMAIL?.trim() || DEFAULT_RECIPIENT;
+  const started = Date.now();
+  const serviceId = clean(env.VITE_EMAILJS_SERVICE_ID);
+  const templateId = clean(env.VITE_EMAILJS_TEMPLATE_ID);
+  const publicKey = clean(env.VITE_EMAILJS_PUBLIC_KEY);
+  const privateKey = clean(env.EMAILJS_PRIVATE_KEY);
+  const recipient = clean(env.ADMIN_EMAIL) || DEFAULT_RECIPIENT;
   if (!serviceId || !templateId || !publicKey || !privateKey) {
     const missing = Object.entries({ VITE_EMAILJS_SERVICE_ID: serviceId, VITE_EMAILJS_TEMPLATE_ID: templateId, VITE_EMAILJS_PUBLIC_KEY: publicKey, EMAILJS_PRIVATE_KEY: privateKey })
       .filter(([, v]) => !v)
       .map(([k]) => k);
-    console.error('[enquiry] missing configuration:', missing.join(', '));
+    log('error', { stage: 'config', category: 'EMAIL_CONFIG_MISSING', missing: missing.join(','), status: 503 });
     return json({ ok: false, error: 'unavailable' }, 503);
   }
 
@@ -218,22 +250,28 @@ export async function handleEnquiry(request: Request, env: Env = process.env, fe
 
   const parsed = enquirySchema.safeParse(body);
   if (!parsed.success) {
-    console.warn('[enquiry] rejected:', parsed.error.issues.map((i) => i.path.join('.') || i.message).join(', '));
+    log('warn', { stage: 'validation', result: 'rejected', fields: parsed.error.issues.map((i) => i.path.join('.') || i.message).join(','), status: 400 });
     return json({ ok: false, error: 'invalid' }, 400);
   }
   const enquiry = parsed.data;
   const now = Date.now();
+  /** Support reference: shown to the visitor and logged, so one enquiry can be traced end to end. */
+  const ref = enquiry.submissionId.slice(0, 8);
 
   // Bots get a normal-looking success so they do not adapt; nothing is sent.
   if (enquiry.website || now - enquiry.startedAt < MIN_FILL_MS) {
-    console.warn('[enquiry] spam filtered');
+    log('warn', { ref, stage: 'spam', result: 'filtered', status: 200 });
     return json({ ok: true }, 200);
   }
   // A retry of an enquiry this instance already delivered: do not email it twice.
-  if (alreadySent(enquiry.submissionId, now)) return json({ ok: true }, 200);
+  if (alreadySent(enquiry.submissionId, now)) return json({ ok: true, ref }, 200);
 
   const ip = (request.headers.get('x-forwarded-for') ?? '').split(',')[0].trim() || 'unknown';
-  if (rateLimited(ip, now)) return json({ ok: false, error: 'rate_limited' }, 429);
+  if (rateLimited(ip, now)) {
+    log('warn', { ref, stage: 'rate_limit', status: 429 });
+    return json({ ok: false, error: 'rate_limited', ref }, 429);
+  }
+  log('info', { ref, stage: 'emailjs_request' });
 
   try {
     const res = await fetchImpl(EMAILJS_ENDPOINT, {
@@ -248,19 +286,23 @@ export async function handleEnquiry(request: Request, env: Env = process.env, fe
       }),
       signal: AbortSignal.timeout(EMAILJS_TIMEOUT_MS),
     });
+    // EmailJS answers plain text ("OK" or an error sentence), not JSON: read it as text, never res.json().
+    const text = await res.text().catch(() => '');
     if (!res.ok) {
-      // EmailJS error text names the cause (e.g. non-browser API disabled) and carries no secrets.
-      console.error('[enquiry] EmailJS rejected:', res.status, (await res.text()).slice(0, 200));
-      return json({ ok: false, error: 'unavailable' }, 502);
+      const category = classifyUpstream(res.status, text);
+      log('error', { ref, stage: 'emailjs_response', upstreamStatus: res.status, category, ms: Date.now() - started, status: 502 });
+      return json({ ok: false, error: 'unavailable', ref }, 502);
     }
+    log('info', { ref, stage: 'emailjs_response', upstreamStatus: res.status, ms: Date.now() - started });
   } catch (error) {
-    console.error('[enquiry] EmailJS request failed:', error instanceof Error ? error.name : 'unknown');
-    return json({ ok: false, error: 'unavailable' }, 504);
+    const timedOut = error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
+    log('error', { ref, stage: 'emailjs_request', category: timedOut ? 'EMAIL_TIMEOUT' : 'EMAIL_NETWORK_ERROR', ms: Date.now() - started, status: 504 });
+    return json({ ok: false, error: 'unavailable', ref }, 504);
   }
 
   sentIds.set(enquiry.submissionId, now);
-  console.info('[enquiry] accepted by EmailJS:', enquiry.submissionId);
-  return json({ ok: true }, 200);
+  log('info', { ref, stage: 'accepted', status: 200, ms: Date.now() - started });
+  return json({ ok: true, ref }, 200);
 }
 
 export default {

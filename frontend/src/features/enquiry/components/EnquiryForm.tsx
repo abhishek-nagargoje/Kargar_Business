@@ -18,6 +18,8 @@ import {
 
 export const SUCCESS_MESSAGE =
   'Thank you for contacting Kargar Business Services Pvt Ltd. Your enquiry has been submitted successfully. Our Business Development Team will connect with you shortly.';
+/** Lead is saved but the notification email did not go out: tell the truth and stop a duplicate resubmit. */
+export const RECORDED_MESSAGE = `Thank you. Your enquiry has been recorded. There is no need to submit it again. For urgent assistance, please contact ${contactDetails.email}.`;
 export const ERROR_MESSAGE = `Unable to submit your enquiry at the moment. Please try again or contact us directly at ${contactDetails.email}.`;
 
 /** react-hot-toast has its own live region; the inline status already announces the result. */
@@ -186,6 +188,19 @@ export function EnquiryForm() {
     setStatus(null);
     try {
       const result = await submitContactMessage(submission, { alreadyStored: storedFingerprintRef.current === fingerprint });
+
+      // Saved lead + email not accepted for a server-side reason (not a validation or rate-limit refusal):
+      // the team can still see it in the database, so do not ask the visitor to submit again.
+      if (!result.emailSent && result.stored && result.emailFailure !== 'invalid' && result.emailFailure !== 'rate_limited') {
+        setStatus({ tone: 'success', text: result.emailRef ? `${RECORDED_MESSAGE} Reference: ${result.emailRef}.` : RECORDED_MESSAGE });
+        toast.success('Enquiry recorded.', SILENT_TOAST);
+        form.reset();
+        setSelected(initialService);
+        storedFingerprintRef.current = null;
+        submissionIdRef.current = crypto.randomUUID();
+        startedAtRef.current = Date.now();
+        return;
+      }
 
       if (!result.emailSent) {
         // Keep everything the visitor typed; a retry re-sends the email without a second DB row.

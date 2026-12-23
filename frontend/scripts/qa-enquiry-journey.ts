@@ -80,7 +80,7 @@ const ROUTING: { page: string; service: string; team: string; detail: [string, s
 
 interface Captured { leads: Record<string, unknown>[]; emails: Record<string, unknown>[]; gaEvents: unknown[][] }
 
-async function instrument(page: Page, captured: Captured, opts: { failDb?: boolean; failEmail?: () => boolean; emailDelayMs?: number } = {}) {
+async function instrument(page: Page, captured: Captured, opts: { failDb?: boolean | (() => boolean); failEmail?: () => boolean; emailDelayMs?: number } = {}) {
   await page.addInitScript(() => {
     // Capture gtag calls without loading Google scripts.
     (window as unknown as { __ga: unknown[] }).__ga = [];
@@ -100,7 +100,7 @@ async function instrument(page: Page, captured: Captured, opts: { failDb?: boole
       if (req.method() === 'POST' && url.pathname.includes('/contact_messages')) {
         const body = req.postDataJSON() as Record<string, unknown>;
         captured.leads.push(body);
-        return opts.failDb
+        return (typeof opts.failDb === 'function' ? opts.failDb() : opts.failDb)
           ? route.fulfill({ status: 500, contentType: 'application/json', body: '{"message":"mock failure"}' })
           : route.fulfill({ status: 201, body: '' });
       }
@@ -310,27 +310,45 @@ async function main() {
         cap.leads.length === 1 && cap.emails.length === 1 && busy.includes('Submitting...') && nameAfter === '');
       await ctx.close();
     }
-    // Email failure: error shown, input kept; the retry re-sends the email without a second DB row
+    // Saved lead, email failed (Case B): the visitor is told it is recorded, the form resets, nothing is resent
+    {
+      const ctx = await browser.newContext();
+      const page = await ctx.newPage();
+      const cap: Captured = { leads: [], emails: [], gaEvents: [] };
+      await instrument(page, cap, { failEmail: () => true });
+      await fill(page);
+      await page.locator('#contact-form button[type="submit"]').click();
+      await page.waitForSelector('#contact-form .kb-enquiry-status--success', { timeout: 8000 }).catch(() => undefined);
+      const text = await statusOf(page);
+      const nameAfter = await page.inputValue('#contact-form input[name="name"]');
+      record('saved, email failed', '/contact-us', 'recorded message with BD@kargar.co.in, no resubmit needed, 1 lead, form reset',
+        `"${text.slice(0, 60)}", ${cap.leads.length} lead(s), name after "${nameAfter}"`,
+        text.startsWith('Thank you. Your enquiry has been recorded') && text.includes('BD@kargar.co.in') && cap.leads.length === 1 && nameAfter === '');
+      await ctx.close();
+    }
+    // Both failed (Case D): error shown, input kept; the retry succeeds without a duplicate lead
     {
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
       const cap: Captured = { leads: [], emails: [], gaEvents: [] };
       let failEmail = true;
-      await instrument(page, cap, { failEmail: () => failEmail });
+      let failDb = true;
+      await instrument(page, cap, { failEmail: () => failEmail, failDb: () => failDb });
       await fill(page);
       await page.locator('#contact-form button[type="submit"]').click();
       await page.waitForSelector('#contact-form .kb-enquiry-status--error', { timeout: 8000 }).catch(() => undefined);
       const text = await statusOf(page);
       const nameKept = await page.inputValue('#contact-form input[name="name"]');
-      record('email failure', '/contact-us', 'error with BD@kargar.co.in, input kept, no success', `"${text.slice(0, 90)}", name kept ${nameKept === 'QA Test'}`,
+      record('both failed', '/contact-us', 'error with BD@kargar.co.in, input kept, no success', `"${text.slice(0, 90)}", name kept ${nameKept === 'QA Test'}`,
         text.startsWith('Unable to submit your enquiry') && text.includes('BD@kargar.co.in') && nameKept === 'QA Test');
       failEmail = false;
+      failDb = false;
       await page.locator('#contact-form button[type="submit"]').click();
       await page.waitForSelector('#contact-form .kb-enquiry-status--success', { timeout: 8000 }).catch(() => undefined);
       const ids = new Set(cap.emails.map((e) => e.submissionId));
       const after = await statusOf(page);
-      record('email retry', '/contact-us', 'success; 1 lead row, 2 email attempts with one submission id', `${cap.leads.length} lead(s), ${cap.emails.length} email attempt(s), ${ids.size} id(s); "${after.slice(0, 40)}"`,
-        cap.leads.length === 1 && cap.emails.length === 2 && ids.size === 1 && after.startsWith('Thank you for contacting'));
+      record('retry after both failed', '/contact-us', 'success; 2 insert attempts (1 failed, 1 saved), 2 email attempts with one submission id', `${cap.leads.length} insert(s), ${cap.emails.length} email attempt(s), ${ids.size} id(s); "${after.slice(0, 40)}"`,
+        cap.leads.length === 2 && cap.emails.length === 2 && ids.size === 1 && after.startsWith('Thank you for contacting'));
       await ctx.close();
     }
     // DB failure, email accepted: the lead reached the inbox, so the visitor sees success

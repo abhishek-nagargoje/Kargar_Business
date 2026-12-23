@@ -23,6 +23,7 @@ import { OptimizedImage } from '@/components/ui/OptimizedImage';
 import { Header, Footer } from '@/components/layout/SiteChrome';
 import { EnquiryForm } from '@/features/enquiry/components/EnquiryForm';
 import { useBusinessPhone } from '@/hooks/useBusinessPhone';
+import { isPrerendering } from '@/lib/prerender';
 import { contactDetails } from '@/config/contact';
 import { ReviewsSection } from '@/features/reviews/components/ReviewsSection';
 import { TrustedClientsSection } from '@/features/reviews/components/TrustedClientsSection';
@@ -214,7 +215,7 @@ function AnimatedStatValue({
   reducedMotion: boolean;
   delay: number;
 }) {
-  if (reducedMotion) {
+  if (reducedMotion || isPrerendering) {
     return <>{value}</>;
   }
 

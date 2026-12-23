@@ -12,6 +12,7 @@ import { preview, type PreviewServer } from 'vite';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PRERENDER_FLAG } from '@/lib/prerender';
 import { buildRouteInventory } from './route-inventory';
 import { routeToStaticFile } from './seo.config';
 
@@ -125,6 +126,8 @@ async function prerenderWithRetry(
         (async () => {
           handles.browser = await browsers.get();
           handles.page = await handles.browser.newPage();
+          // Animated figures render their final value, so a slow machine cannot save them mid-count.
+          await handles.page.addInitScript((flag) => { Object.assign(globalThis, { [flag]: true }); }, PRERENDER_FLAG);
           await prerenderRoute(handles.page, baseUrl, routePath, outFile);
         })(),
         ATTEMPT_DEADLINE_MS,

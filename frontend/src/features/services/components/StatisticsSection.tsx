@@ -3,6 +3,7 @@ import { memo, useRef, useEffect, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Container } from '@/components/ui/Container';
 import { usePrefersReducedMotion } from '@/components/ui/logos/hooks/usePrefersReducedMotion';
+import { isPrerendering } from '@/lib/prerender';
 import type { ServiceBlockProps } from '../registry/BlockRenderer';
 
 const AnimatedCounter = ({ value, label }: { value: string; label: string }) => {
@@ -22,7 +23,7 @@ const AnimatedCounter = ({ value, label }: { value: string; label: string }) => 
   const [count, setCount] = useState(isNumber ? targetNum : 0);
 
   useEffect(() => {
-    if (isInView && isNumber && !prefersReducedMotion) {
+    if (isInView && isNumber && !prefersReducedMotion && !isPrerendering) {
       setCount(0);
       const start = 0;
       const end = targetNum;

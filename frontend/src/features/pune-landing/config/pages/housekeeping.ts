@@ -614,7 +614,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       title: 'Industrial Housekeeping, Pune',
       description:
         'Industrial housekeeping services in Pune for manufacturing plants and warehouses — shop floors, canteens and amenities cleaned around your production shifts.',
-      keywords: ['Industrial Housekeeping Services Pune', 'Factory Housekeeping Pune', 'Plant Cleaning Services Pune'],
+      keywords: ['Industrial Housekeeping Services Pune', 'Factory Housekeeping Pune', 'Plant Cleaning Services Pune', 'Warehouse Housekeeping Services Pune'],
     },
     eyebrow: 'Industrial Housekeeping',
     h1: 'Industrial Housekeeping Services in Pune',
@@ -636,7 +636,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           ['Canteen and dining', 'Cleaning between meal shifts, table and floor cleaning, waste segregation'],
           ['Washrooms and change rooms', 'High-frequency cleaning and restocking timed to shift changes'],
           ['Admin and office block', 'Office-standard housekeeping for administration, meeting and visitor areas'],
-          ['Warehouse and stores', 'Floor cleaning and dust control around racking and loading areas'],
+          ['Warehouse and stores', 'Aisles, racking areas and loading bays, set out area by area in the warehouse section below'],
           ['Plant surroundings', 'Internal roads, security gate areas and green areas'],
         ],
       },
@@ -651,6 +651,38 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         ],
       },
       {
+        kind: 'table',
+        heading: 'Warehouse Housekeeping Services in Pune',
+        intro:
+          'A warehouse is mostly floor, racking and dock, and goods move through it all day. Loose shrink-wrap, broken pallet pieces and dust get in the way of people, trolleys and stock. KARGAR provides housekeeping staff for warehouses, godowns and distribution centres in Pune, with the scope and timings agreed around your inbound and dispatch work.',
+        caption: 'Warehouse housekeeping by area',
+        columns: ['Warehouse area', 'What housekeeping covers', 'How it fits your operation'],
+        rows: [
+          ['Aisles and open floor', 'Warehouse floor cleaning, removal of packaging waste and pallet debris', 'Order and timing agreed with your team to suit picking and vehicle movement'],
+          ['Storage and racking areas', 'Dust and debris removal at floor level, around rack bases and between storage zones', 'Access to storage zones and stock follows your site rules'],
+          ['Loading and unloading bays', 'Sweeping, clearing strapping, cartons and shrink-wrap, keeping the bay floor clear', 'Timed around vehicle movements, as agreed for your site'],
+          ['Washrooms, pantry and rest areas', 'Cleaning and waste removal in areas used by warehouse staff, drivers and visitors', 'Frequency agreed from usage and shift pattern'],
+          ['Entrance, office and yard', 'Reception and office cleaning, litter clearance in the yard and parking area', 'Timing agreed around office hours and yard traffic'],
+        ],
+        note: 'This table is a guide. Tasks, frequency, and who provides equipment and cleaning materials are agreed for each site. If you need high-level racking cleaned or floors machine-scrubbed, tell us at the enquiry stage so we can confirm whether it can be included.',
+      },
+      {
+        kind: 'cards',
+        heading: 'How Outsourced Warehouse Cleaning Works',
+        columns: 2,
+        items: [
+          { title: 'Routine and periodic cleaning', description: 'Busy areas such as aisles, docks and washrooms usually need more frequent attention than corners, rack bases and less-used zones. How often each area is cleaned is agreed with you, based on traffic, dust and shift pattern.' },
+          { title: 'Warehouse housekeeping staff on our payroll', description: 'Staff are employed by KARGAR and police-verified before deployment, and we handle their PF and ESIC. If you only need people to work under your own supervisor, see [housekeeping staff in Pune](/housekeeping-staff-pune).' },
+          { title: 'What your warehouse manager gains', description: 'With housekeeping handled by a separate team, pickers and loaders can stay on their own work. Clear aisles and docks also make audits, stock counts and customer visits easier to prepare for.' },
+          { title: 'More than cleaning', description: 'Other support staff for the site can be arranged through [facility staffing and manpower](/facility-staffing-services-pune). Housekeeping, security and upkeep can also sit under one [facility management contract](/facility-management-company-pune).' },
+        ],
+      },
+      {
+        kind: 'callout',
+        heading: 'Get a Housekeeping Plan for Your Warehouse',
+        text: 'Tell us the floor area, number of docks, shift timings and what is cleaned today. We will walk the site with your team and propose the staff, tasks and schedule. [Request a warehouse site visit](/contact-us#contact-form).',
+      },
+      {
         kind: 'prose',
         heading: 'Combining Housekeeping with Plant Upkeep',
         paragraphs: [
@@ -662,6 +694,9 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       { question: 'Can you provide housekeeping for all three shifts?', answer: 'Yes. Staffing and supervision are planned per shift based on how your plant operates.' },
       { question: 'Will your staff follow our plant safety rules?', answer: 'Yes. Staff are inducted on your safety rules and PPE requirements before deployment and receive ongoing safety training.' },
       { question: 'Do you clean machinery?', answer: 'Our scope covers housekeeping of areas, amenities and surroundings. Any cleaning of machinery is agreed specifically with your plant team, following your own procedures.' },
+      { question: 'Do you clean warehouses and godowns in Pune?', answer: 'Yes. We provide housekeeping staff for warehouses, godowns and distribution centres. The scope can cover aisles, storage areas, loading bays, washrooms and common areas, and is agreed after a site visit.' },
+      { question: 'Can warehouse cleaning be done without stopping dispatch?', answer: 'Often, yes, depending on the layout and traffic. Timings are agreed with your warehouse manager, including any area that has to be cleared or closed first.' },
+      { question: 'What affects the cost of warehouse housekeeping?', answer: 'Mainly the floor area, number of docks and washrooms, shifts covered, cleaning frequency, and who provides equipment and cleaning materials. A site visit helps us quote on the actual scope.' },
     ],
     relatedLinks: [
       { label: 'Housekeeping Services in Pune', href: '/housekeeping-services-pune' },
@@ -673,7 +708,15 @@ export const housekeepingPages: PuneLandingPageContent[] = [
     ctaText: 'Share your plant size, shifts and the areas to be covered, and we will plan a shift-aligned team.',
     serviceType: 'Industrial Housekeeping',
     enquiryService: 'housekeeping',
-    review: REVIEWED_2026_11_17,
+    review: {
+      ...REVIEWED_2026_11_17,
+      pendingFacts: [
+        'Confirm whether high-level racking cleaning and machine floor scrubbing can be offered at warehouses',
+        'Confirm standard cleaning frequencies, if any, and rules on stock handling and safety near vehicles',
+        'Confirm who supplies cleaning machines and materials at warehouse sites',
+        'Provide a warehouse site that may be described, and permitted photographs',
+      ],
+    },
   },
 
   // ───────────────────────────── SCHOOLS ─────────────────────────────

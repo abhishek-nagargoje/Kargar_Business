@@ -12,7 +12,7 @@ import { preview, type PreviewServer } from 'vite';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PRERENDER_FLAG } from '@/lib/prerender';
+import { DATA_STATE_KEY, PRERENDER_FLAG, type DataState } from '@/lib/prerender';
 import { buildRouteInventory } from './route-inventory';
 import { routeToStaticFile } from './seo.config';
 
@@ -98,7 +98,7 @@ class BrowserManager {
 }
 
 const MAX_ATTEMPTS = 3;
-/** Hard cap per attempt (goto 60s + networkidle 30s + hydration 30s + margin) so a wedged browser can't hang the build. */
+/** Hard cap per attempt (goto 60s + networkidle 30s + hydration 30s + data 20s + margin) so a wedged browser can't hang the build. */
 const ATTEMPT_DEADLINE_MS = 150000;
 /** Requests that only fetch bytes for already-rendered elements; they never change the saved DOM. */
 const NON_DOM_RESOURCE_TYPES = new Set(['image', 'media', 'font', 'stylesheet']);
@@ -128,7 +128,7 @@ async function prerenderWithRetry(
           handles.page = await handles.browser.newPage();
           // Animated figures render their final value, so a slow machine cannot save them mid-count.
           await handles.page.addInitScript((flag) => { Object.assign(globalThis, { [flag]: true }); }, PRERENDER_FLAG);
-          await prerenderRoute(handles.page, baseUrl, routePath, outFile);
+          await prerenderRoute(handles.page, baseUrl, routePath, outFile, attempt === MAX_ATTEMPTS);
         })(),
         ATTEMPT_DEADLINE_MS,
         'Prerender attempt',
@@ -165,6 +165,21 @@ async function waitForHydration(page: Page): Promise<void> {
   await page.waitForTimeout(250);
 }
 
+/**
+ * Waits until every data lookup on the page has finished, then rejects a failed one so the route is
+ * retried. On the last attempt a failure is accepted with a warning: the page then has its static
+ * fallback images, which is what visitors see too when the database is down, and a deploy still works.
+ */
+async function waitForData(page: Page, routePath: string, lastAttempt: boolean): Promise<void> {
+  const handle = await page.waitForFunction((key) => {
+    const state = (globalThis as unknown as Record<string, () => string>)[key]();
+    return state === 'pending' ? false : state;
+  }, DATA_STATE_KEY, { timeout: 20000 });
+  if ((await handle.jsonValue()) as DataState !== 'failed') return;
+  if (!lastAttempt) throw new Error('a data lookup failed (Media Library or reviews)');
+  console.warn(`[prerender] WARNING ${routePath}: data lookup still failing; saved with fallback content.`);
+}
+
 /** The untouched SPA shell (dist/index.html as Vite wrote it), read before the first route is saved. */
 let shellHtml = '';
 
@@ -173,6 +188,7 @@ async function prerenderRoute(
   baseUrl: string,
   routePath: string,
   outFile: string,
+  lastAttempt: boolean,
 ): Promise<void> {
   const url = `${baseUrl}${routePath}`;
   // 60s, not 30s: pages with several unthumbnailed real photos in a "Real Service Work"
@@ -221,6 +237,7 @@ async function prerenderRoute(
     );
   }
   await waitForHydration(page);
+  await waitForData(page, routePath, lastAttempt);
   // The font stylesheet swaps itself from rel=preload to rel=stylesheet on load (index.html).
   // Undo that in the saved HTML so visitors get the non-blocking form, not a baked blocking one.
   await page.evaluate((scripts) => {

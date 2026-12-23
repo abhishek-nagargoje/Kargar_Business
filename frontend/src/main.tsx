@@ -6,6 +6,7 @@ import { Toaster } from 'react-hot-toast';
 import { BrowserRouter } from 'react-router';
 import App from './App';
 import { initGoogleTag } from '@/lib/analytics';
+import { exposeDataState, isPrerendering } from '@/lib/prerender';
 import '@/styles/index.css';
 
 // Google tag (GA4 + Google Ads): loaded once per page load, before the first render.
@@ -29,6 +30,8 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+if (isPrerendering) exposeDataState(queryClient);
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element not found');

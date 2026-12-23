@@ -30,7 +30,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       'KARGAR deploys trained, police-verified housekeeping teams — with on-site supervision, attendance tracking and documented checklists — for offices, commercial buildings, housing societies, educational institutes, healthcare facilities and manufacturing sites across Pune and PCMC.',
     heroImage: heroImages.lobbyScrubbing,
     intro: [
-      'Tell us your floor area, washrooms, operating hours and busiest spaces. We’ll use those details to plan cleaning tasks by area and shift, and clarify who supplies equipment and consumables. KARGAR provides housekeeping services in Pune and Pimpri-Chinchwad for offices, commercial buildings, housing societies, schools, clinics and plants: we survey the site, write the scope, deploy trained and police-verified staff with a supervisor, and manage attendance, materials and reporting.',
+      'KARGAR provides housekeeping services in Pune and Pimpri-Chinchwad for offices, commercial buildings, housing societies, schools, clinics and plants: we survey the site, write the scope, deploy trained and police-verified staff with a supervisor, and manage attendance, materials and reporting. Tell us your floor area, washrooms, operating hours and busiest spaces. We’ll use those details to plan cleaning tasks by area and shift, and clarify who supplies equipment and consumables.',
       'KARGAR Facility Management (Kargar Business Services Pvt. Ltd.) is a housekeeping and integrated facility management company based in Baner, Pune. As a housekeeping company and agency we work on contracts with organisations and housing societies, not one-off home cleaning visits. That is what lets us put a supervisor, checklists and relief cover behind every site, so the person responsible for the property deals with one accountable team instead of individual cleaners.',
     ],
     sections: [
@@ -154,6 +154,17 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         ],
       },
       {
+        // Restored 2026-12-23: removed in the 24 Nov release; the hub has since lost page 1 for the 'company' and 'agency' queries.
+        kind: 'checklist',
+        heading: 'What to Evaluate Before Hiring a Housekeeping Company',
+        intro: 'Whichever housekeeping agency you choose, these questions separate a reliable contract from a staffing headache. Our [guide to choosing a housekeeping company in Pune](/resources/how-to-choose-a-housekeeping-company-pune) goes deeper.',
+        groups: [
+          { title: 'People', items: ['Are staff police-verified before deployment?', 'Who trains them, and how often?', 'How are absences and replacements handled?'] },
+          { title: 'Process', items: ['Is there a written scope with daily, weekly and monthly tasks?', 'Who supervises, and how is quality inspected?', 'What reports will you receive?'] },
+          { title: 'Commercials', items: ['Are PF and ESIC paid and provable?', 'Can you see what the deployed staff are actually paid?', 'What is included: materials, machines, consumables?'] },
+        ],
+      },
+      {
         kind: 'steps',
         heading: 'What Happens After You Enquire',
         steps: [
@@ -207,7 +218,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
     heroImage: heroImages.brightLobby,
     intro: [
       'In a multi-tenant commercial building, each tenant usually looks after its own office. Everything in between — the entrance lobby, lift lobbies, corridors, staircases, common washroom blocks, parking levels and the building surroundings — belongs to the owner, developer or association. Those areas carry the heaviest footfall and are the first thing a prospective tenant notices.',
-      'KARGAR provides commercial housekeeping and commercial cleaning services for these shared areas. The buyer is typically a building owner, a property manager or a commercial complex association, and the job is to keep common areas consistently presentable through the whole business day, not just at opening time.',
+      'KARGAR provides commercial housekeeping and commercial cleaning services for these shared areas. The buyer is typically a building owner, a property manager or a commercial complex association, and the job is to keep common areas consistently presentable through the whole business day, not just at opening time. If you occupy one office rather than manage the building, see [office housekeeping services in Pune](/office-housekeeping-services-pune).',
     ],
     sections: [
       {
@@ -401,7 +412,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         heading: 'Sizing Housekeeping for a Smaller Office',
         paragraphs: [
           'The number of staff depends more on how the office is used than on its size alone: how many washrooms there are, whether there is a pantry, how many people come in, and the working hours. A compact office with one washroom block may need only one person on a single shift, while an office with a busy pantry and long hours may need housekeeping and pantry roles separated. Our [staffing guide](/resources/how-many-housekeeping-staff) explains the method we use.',
-          'Growing offices often move from a single housekeeper to a structured team. When that happens, the same contract can expand into [corporate housekeeping](/corporate-housekeeping-services-pune) with shift-based supervision.',
+          'Growing offices often move from a single housekeeper to a structured team. When that happens, the same contract can expand into [corporate housekeeping](/corporate-housekeeping-services-pune) with shift-based supervision. If you manage a whole multi-tenant building, [commercial housekeeping services](/commercial-housekeeping-services-pune) cover the shared areas. For an office near ours, see [housekeeping services in Baner](/housekeeping-services-baner).',
         ],
       },
     ],
@@ -478,7 +489,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
         heading: 'Beyond Housekeeping: Running the Whole Society',
         paragraphs: [
           'Many committees start with housekeeping and later hand over more. KARGAR’s society model can include security staff such as watchmen, gatekeepers and security guards ([society security services](/society-security-services-pune)), technicians for STP, plumbing and electrical upkeep, and co-operative society administration.',
-          'When a society wants one provider for all of it, we set up a complete site organisation under a facility manager — explained on our [facility management for housing societies](/facility-management-for-societies-pune) page.',
+          'When a society wants one provider for all of it, we set up a complete site organisation under a facility manager — explained on our [facility management for housing societies](/facility-management-for-societies-pune) page. Committees in Baner can see an example written scope on our page for [housekeeping services in Baner](/housekeeping-services-baner).',
         ],
       },
     ],

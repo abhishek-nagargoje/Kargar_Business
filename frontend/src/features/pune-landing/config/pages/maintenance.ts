@@ -209,7 +209,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'What happens if there is an electrical breakdown?', answer: 'Breakdowns are coordinated through an agreed escalation process, with OEMs or specialist vendors brought in where their involvement is required.' },
       { question: 'Do you maintain DG sets?', answer: 'Yes. DG operation and maintenance is part of our hard-services scope.' },
       { question: 'Can you work alongside our OEM service contracts?', answer: 'Yes. We follow OEM schedules and coordinate with OEMs where their involvement is required.' },
-      { question: 'Can you provide an electrician who stays on site?', answer: 'Yes. Resident electricians can be deployed, usually as part of a [building maintenance](/building-maintenance-services-pune) team with plumbers and other technicians.' },
+      { question: 'Can you provide an electrician who stays on site?', answer: 'Yes. Resident electricians can be deployed, usually as part of a [building maintenance](/building-maintenance-services-pune) team with plumbers and other technicians. If you only need the people, see [technical manpower services in Pune](/technical-manpower-services-pune).' },
     ],
     relatedLinks: [
       { label: 'Facility Maintenance Services', href: '/facility-maintenance-services-pune' },
@@ -455,7 +455,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Building Maintenance as Part of Society or Commercial FM',
         paragraphs: [
-          'Most buildings combine maintenance with housekeeping and security. For housing societies this is our [society facility management](/facility-management-for-societies-pune) model; for multi-tenant buildings, it is [commercial facility management](/commercial-facility-management-pune). The technical scope on its own is described in [facility maintenance services](/facility-maintenance-services-pune).',
+          'Most buildings combine maintenance with housekeeping and security. For housing societies this is our [society facility management](/facility-management-for-societies-pune) model; for multi-tenant buildings, it is [commercial facility management](/commercial-facility-management-pune). The technical scope on its own is described in [facility maintenance services](/facility-maintenance-services-pune), including [HVAC maintenance](/hvac-maintenance-services-pune) for buildings with central cooling. If your own engineer will direct the work, we can supply the [technical manpower](/technical-manpower-services-pune) alone. For a building in Baner, see [facility maintenance services in Baner](/facility-maintenance-services-baner).',
         ],
       },
     ],

@@ -269,6 +269,7 @@ export const securityPages: PuneLandingPageContent[] = [
             'Common areas, parking and the main gate are covered for all tenants',
             'Each tenant’s visitor rules have to be supported at one reception',
             'Often combined with common-area services under [commercial facility management](/commercial-facility-management-pune)',
+            'For a building in Baner, see [security guard services in Baner](/security-services-baner)',
           ],
         },
       },
@@ -326,7 +327,7 @@ export const securityPages: PuneLandingPageContent[] = [
       {
         kind: 'table',
         heading: 'Industrial Security Posts and What Each One Does',
-        intro: 'The posts depend on your layout. This is the framework we start from during the site assessment.',
+        intro: 'The posts depend on your layout. This is the framework we start from during the site assessment. To list your own gates and add up the hours, use the [security guard post planning sheet](/resources/security-guard-post-planning-pune).',
         caption: 'Common security posts at factories and warehouses and their duties',
         columns: ['Post', 'Main duties'],
         rows: [
@@ -448,7 +449,7 @@ export const securityPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'One Team for the Society',
         paragraphs: [
-          'When security and housekeeping report to the same site manager, problems at the gate, in the waste room or in the parking area stop bouncing between vendors. That is the idea behind our [facility management for housing societies](/facility-management-for-societies-pune). Security can also be engaged on its own; for business premises, see our main [security services in Pune](/security-services-pune).',
+          'When security and housekeeping report to the same site manager, problems at the gate, in the waste room or in the parking area stop bouncing between vendors. That is the idea behind our [facility management for housing societies](/facility-management-for-societies-pune). Security can also be engaged on its own; for business premises, see our main [security services in Pune](/security-services-pune). For a society in Baner, see how posts and shifts are planned for [security guard services in Baner](/security-services-baner).',
         ],
       },
     ],

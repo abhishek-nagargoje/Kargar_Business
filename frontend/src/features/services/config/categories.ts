@@ -50,6 +50,7 @@ export const serviceCategories: Record<string, Category> = {
         { title: 'Plumbing & Water Systems', description: 'Pumps, tanks, pipelines and water systems maintained by trained plumbers.', href: '/plumbing-maintenance-services-pune' },
         { title: 'STP / WTP Operation', description: 'Daily operation of sewage and water treatment plants by STP operators.', href: '/stp-operation-maintenance-pune' },
         { title: 'Fire Systems & BMS', description: 'Fire alarm and fire-fighting systems, and building management system monitoring.', href: '/building-maintenance-services-pune' },
+        { title: 'Technicians for Your Own Team', description: 'Electricians, plumbers, STP operators and multi-skilled technicians on KARGAR’s payroll, working to your maintenance plan.', href: '/technical-manpower-services-pune' },
       ],
     },
     challenges: [
@@ -100,6 +101,7 @@ export const serviceCategories: Record<string, Category> = {
     operations: {
       scopeOfWork: [
         { title: 'Housekeeping & Deep Cleaning', description: 'Daily, weekly and monthly cleaning schedules, with periodic deep cleaning, supervised against checklists.', href: '/housekeeping-services-pune' },
+        { title: 'Commercial Common Areas', description: 'Shared lobbies, corridors, washroom blocks and parking in multi-tenant buildings.', href: '/commercial-housekeeping-services-pune' },
         { title: 'Façade Cleaning', description: 'Cleaning of the building’s external façade, as part of the soft-services scope.' },
         { title: 'Washroom Hygiene & Pantry', description: 'Washroom cleaning and restocking, plus pantry services and office-boy support for workplaces.', href: '/office-housekeeping-services-pune' },
         { title: 'Waste Management', description: 'Wet and dry waste segregation, and OWC operators for societies that process organic waste on site.', href: '/society-housekeeping-services-pune' },

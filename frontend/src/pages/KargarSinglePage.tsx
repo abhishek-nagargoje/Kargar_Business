@@ -384,7 +384,9 @@ function ContactPage() {
               />
             </div>
             <div className="kb-info-list">
-              <ContactInfo icon={MapPin} title="Our Office" text={`${contactDetails.address.display}, India`} />
+              <ContactInfo icon={MapPin} title="Our Office" text={`${contactDetails.address.display}, India`}>
+                <p><Link to="/housekeeping-services-baner" className="font-semibold underline underline-offset-2 focus-ring rounded-sm">Request a Baner housekeeping survey</Link></p>
+              </ContactInfo>
               <ContactInfo icon={Phone} title="Call Us" text={`${phone.display}|Alternate: ${contactDetails.alternatePhone.display}|${contactDetails.hours}`} />
               <ContactInfo icon={Mail} title="Email Us" text={`${contactDetails.email}|We'll reply as soon as possible`} />
               <ContactInfo icon={Globe} title="Website" text="www.kargarbusinessservices.com|Visit our website for more information" />
@@ -402,7 +404,7 @@ function ContactPage() {
   );
 }
 
-function ContactInfo({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
+function ContactInfo({ icon: Icon, title, text, children }: { icon: LucideIcon; title: string; text: string; children?: ReactNode }) {
   const lines = text.split('|');
   return (
     <article>
@@ -410,6 +412,7 @@ function ContactInfo({ icon: Icon, title, text }: { icon: LucideIcon; title: str
       <div>
         <strong>{title}</strong>
         {lines.map((line) => <p key={line}>{line}</p>)}
+        {children}
       </div>
     </article>
   );
@@ -465,7 +468,16 @@ function ServicesPage() {
     <>
       <ServicesHero />
       <ServiceCatalogSection />
-      <PuneServicesLinksSection />
+      <PuneServicesLinksSection
+        note={
+          <>
+            Is your property near our office? See what to prepare for{' '}
+            <Link to="/housekeeping-services-baner" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm">housekeeping in Baner</Link>,{' '}
+            <Link to="/security-services-baner" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm">security guards in Baner</Link> and{' '}
+            <Link to="/facility-maintenance-services-baner" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm">building maintenance in Baner</Link>.
+          </>
+        }
+      />
       <StatsBand />
     </>
   );

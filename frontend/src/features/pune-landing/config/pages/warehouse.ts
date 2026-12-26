@@ -26,12 +26,10 @@ export const warehousePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Warehouse Security',
     summary: 'Gate, dock and night guards for warehouses, godowns and distribution centres in Pune.',
     seo: {
-      title: 'Warehouse Security in Pune',
       description:
         'Warehouse security services in Pune for godowns and distribution centres: gate and dock guards, vehicle checks, dispatch records and planned night patrols.',
       keywords: ['Warehouse Security Services in Pune', 'Warehouse Security Guard Services', 'Security Guard for Warehouse', 'Godown Security Services'],
     },
-    eyebrow: 'Warehouse Security',
     h1: 'Warehouse Security Services in Pune',
     heroSubtitle:
       'Police-verified guards for warehouses, godowns and distribution centres, posted where goods, vehicles and people change hands.',
@@ -64,7 +62,7 @@ export const warehousePages: PuneLandingPageContent[] = [
         steps: [
           { title: 'Arrival', description: 'The guard records the vehicle, driver and papers, and tells the dock team.' },
           { title: 'Dock allocation', description: 'The vehicle waits in the yard until your team allots a dock.' },
-          { title: 'Seal check', description: 'If your procedure uses seals, the seal number is compared with the paperwork before the doors open.' },
+          { title: 'Seal check', description: 'If your procedure uses seals, the seal number is compared with the paperwork before the doors open. A broken or mismatched seal is noted and reported, and the vehicle waits until your team decides what to do.' },
           { title: 'Loading or unloading', description: 'The dock stays limited to the people assigned to that vehicle.' },
           { title: 'Exit', description: 'The guard compares the vehicle with the dispatch document or gate pass, then records the exit.' },
         ],
@@ -103,7 +101,7 @@ export const warehousePages: PuneLandingPageContent[] = [
         heading: 'Warehouse Security Areas in Pune',
         paragraphs: [
           'We operate from Baner and plan guarding for sites across Pune and Pimpri-Chinchwad, including industrial areas such as Chakan, Bhosari and Talegaon. Coverage for a specific site is confirmed during the site visit.',
-          'For production plants with contractor gates and shift changeovers, see [industrial security services in Pune](/industrial-security-services-pune). The same site can also take [warehouse manpower](/warehouse-manpower-services-in-pune) and [warehouse housekeeping](/industrial-housekeeping-services-pune) from KARGAR.',
+          'For production plants with contractor gates and shift changeovers, see [industrial security services in Pune](/industrial-security-services-pune). The same site can also take [warehouse manpower](/warehouse-manpower-services-in-pune) and [warehouse housekeeping](/industrial-housekeeping-services-pune) from KARGAR. If you are setting shift numbers at the same time, our [warehouse manpower planning guide](/resources/warehouse-manpower-planning) shows the calculation.',
         ],
       },
     ],
@@ -136,12 +134,10 @@ export const warehousePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Warehouse Manpower',
     summary: 'Warehouse helpers, pickers, packers and supervisors for sites in Pune, on KARGAR’s payroll.',
     seo: {
-      title: 'Warehouse Manpower in Pune',
       description:
         'Warehouse manpower services in Pune: helpers, pickers, packers and supervisors on KARGAR’s payroll, police-verified, with attendance, PF and ESIC handled.',
       keywords: ['Warehouse Manpower Services in Pune', 'Warehouse Staffing Services in Pune', 'Warehouse Labour Contractor in Pune', 'Picker Packer Manpower in Pune'],
     },
-    eyebrow: 'Warehouse Manpower',
     h1: 'Warehouse Manpower Services in Pune',
     heroSubtitle:
       'Helpers, pickers, packers and supervisors for warehouses and distribution centres, employed and verified by KARGAR.',
@@ -164,7 +160,7 @@ export const warehousePages: PuneLandingPageContent[] = [
           ['Sorter and dispatch helper', 'Sorting by route or courier and staging for loading', 'Dispatch area'],
           ['Shift supervisor', 'Attendance, work allocation and daily reporting', 'Whole shift'],
         ],
-        note: 'For truck and container work, see [loading and unloading labour in Pune](/loading-unloading-labour-contractor-in-pune).',
+        note: 'For truck and container work, see [loading and unloading labour in Pune](/loading-unloading-labour-contractor-in-pune). If helpers will also keep aisles and docks clear, agree the tasks from our [warehouse housekeeping checklist](/resources/warehouse-housekeeping-checklist).',
       },
       {
         kind: 'cards',
@@ -250,19 +246,17 @@ export const warehousePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Loading Unloading Labour',
     summary: 'Loading and unloading labour for warehouses, factories and other business sites in Pune.',
     seo: {
-      title: 'Loading Unloading Labour Pune',
       description:
         'Loading unloading labour contractor in Pune for warehouses and factories: teams for trucks, containers and dock work on contract. Not for house shifting.',
       keywords: ['Loading Unloading Labour Contractor in Pune', 'Loader Unloader Manpower Supply in Pune', 'Truck Unloading Labour', 'Container Unloading Labour'],
     },
-    eyebrow: 'Loading and Unloading',
     h1: 'Loading Unloading Labour Contractor in Pune',
     heroSubtitle:
       'Loading and unloading teams for warehouses, factories and distribution centres. This is a contract service for businesses, not house shifting.',
     heroImage: heroImages.building,
     intro: [
       'KARGAR works as a loading unloading labour contractor in Pune for business sites that receive or dispatch goods. A late or short team at the dock holds up vehicles, blocks the yard and pushes dispatch past its cut-off. The work needs the right number of people, at the right hours, with one person responsible for them.',
-      'We do not provide packers and movers, transport or household shifting. Your business arranges the vehicles and goods, and we agree the labour, timings and supervision with you.',
+      'We do not provide packers and movers, transport, household shifting or construction labour. Your business arranges the vehicles and goods, and we agree the labour, timings and supervision with you.',
     ],
     sections: [
       {
@@ -286,7 +280,7 @@ export const warehousePages: PuneLandingPageContent[] = [
           ['Busy days or month-end', 'Extra people for agreed dates', 'Dates and expected volume, as early as possible'],
           ['Container arrivals', 'A team booked around the arrival time', 'Container size, packing type and unloading area'],
         ],
-        note: 'For pickers, packers and floor helpers, see [warehouse manpower services in Pune](/warehouse-manpower-services-in-pune).',
+        note: 'To turn vehicles and cartons per shift into a team size, use our [warehouse manpower planning guide](/resources/warehouse-manpower-planning). For pickers, packers and floor helpers, see [warehouse manpower services in Pune](/warehouse-manpower-services-in-pune).',
       },
       {
         kind: 'cards',

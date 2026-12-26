@@ -27,14 +27,10 @@ export const securityPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Security Services Pune',
     summary: 'Police-verified security guards, supervisors and CCTV operators for offices, plants, institutes and housing societies in Pune.',
     seo: {
-      // Restored 2026-12-12: the pre-24-Nov title. 'Security Services in Pune' is the query this page
-      // was recorded ranking for (P1/4, 23 Nov); the description keeps 'security guard services'. H1 matches the URL (owner's rule, 2026-12-23).
-      title: 'Security Services in Pune',
       description:
         'Security guard services in Pune for offices, plants, institutes and societies: police-verified guards, supervised posts and incident records. Get a proposal.',
       keywords: ['Security Guard Services in Pune', 'Security Services in Pune', 'Security Agency in Pune', 'Security Guards in Pune'],
     },
-    eyebrow: 'Security in Pune',
     h1: 'Security Services in Pune',
     heroSubtitle:
       'Police-verified, trained security guards for offices, commercial buildings, plants, institutes and housing societies, deployed to a written post plan under a security supervisor.',
@@ -196,12 +192,10 @@ export const securityPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Corporate Security',
     summary: 'Reception, visitor management, access control, after-hours patrols and asset movement for corporate offices and commercial buildings in Pune.',
     seo: {
-      title: 'Corporate Security in Pune',
       description:
         'Corporate security services in Pune for offices and commercial buildings: visitor management, access control, after-hours patrols and police-verified guards.',
       keywords: ['Corporate Security Services Pune', 'Office Security Services Pune', 'Commercial Security Services Pune', 'Corporate Security Guards Pune'],
     },
-    eyebrow: 'Corporate Security',
     h1: 'Corporate Security Services in Pune',
     heroSubtitle:
       'For admin, facility and HR teams running offices and commercial buildings in Pune: security that manages visitors and access, protects assets after hours, and gives you records you can rely on.',
@@ -243,7 +237,7 @@ export const securityPages: PuneLandingPageContent[] = [
         heading: 'What Corporate Clients Usually Ask Us to Cover',
         columns: 2,
         items: [
-          { title: 'After-hours and weekend security', description: 'Patrol rounds with recorded checks when the office is empty, plus controlled entry for staff working late or on weekends.' },
+          { title: 'After-hours and weekend security', description: 'Patrol rounds with recorded checks when the office is empty, plus controlled entry for staff working late or on weekends. The evening handover passes on visitors still inside, keys issued and contractors on site.' },
           { title: 'Asset and material movement', description: 'Gate-pass checks for IT equipment, furniture and stock, with outward and inward entries logged.' },
           { title: 'Professional front-of-house conduct', description: 'Guards at reception are trained to be courteous with clients and candidates while still applying procedure firmly.' },
           { title: 'Emergency procedures', description: 'Guards follow the building’s emergency and evacuation plan, help keep exits clear and escalate through the supervisor.' },
@@ -309,12 +303,10 @@ export const securityPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Industrial Security',
     summary: 'Gate control, material gate passes, contractor labour entry, perimeter patrols and shift changeovers for factories and warehouses around Pune.',
     seo: {
-      title: 'Industrial Security in Pune',
       description:
         'Industrial security services in Pune for factories and warehouses: gate control, material gate passes, contractor entry, patrols and police-verified guards.',
       keywords: ['Industrial Security Services Pune', 'Factory Security Services Pune', 'Industrial Security Guards Pune'],
     },
-    eyebrow: 'Industrial Security',
     h1: 'Industrial Security Services in Pune',
     heroSubtitle:
       'For plant heads, admin and HR managers at manufacturing units and warehouses: security built around gates, gate passes, shifts and large perimeters.',
@@ -362,9 +354,10 @@ export const securityPages: PuneLandingPageContent[] = [
       },
       {
         kind: 'prose',
-        heading: 'Security for Pune’s Manufacturing Belts',
+        heading: 'Industrial Security in Chakan and Pune’s Manufacturing Belts',
         paragraphs: [
           'Much of Pune’s manufacturing sits in industrial areas such as Chakan, Talegaon, Bhosari and the Pimpri-Chinchwad MIDC zones. Sites there often run round the clock, cover large plots with long boundary walls, and handle heavy transporter traffic. These factors drive the number of posts and patrols far more than the built-up area does. We confirm coverage and staffing for each site during the assessment.',
+          'For a plant or warehouse in Chakan, tell us the nearest landmark or MIDC phase, the number of vehicle and labour gates, shift change times and the busiest hours for transporters. We work from our Baner office, so the assessment also settles how guards reach the site, who supervises them there and how relief is arranged. Storage and distribution sites can start from our [warehouse security](/warehouse-security-services-in-pune) page.',
           'Because KARGAR also provides housekeeping, technicians and support staff, a plant can bring security together with other services under one provider. See our [facility staffing and manpower services](/facility-staffing-services-pune) or the main [security services in Pune](/security-services-pune) page for other property types.',
         ],
       },
@@ -405,12 +398,10 @@ export const securityPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Society Security',
     summary: 'Gatekeeping, visitor and delivery management, watchmen, valets and CCTV for Pune housing societies.',
     seo: {
-      title: 'Society Security Services Pune',
       description:
         'Society security services in Pune — police-verified guards, watchmen and gatekeepers handling visitors, deliveries and CCTV for residential societies.',
       keywords: ['Society Security Services Pune', 'Security Guards for Housing Society Pune', 'Apartment Security Pune'],
     },
-    eyebrow: 'Society Security',
     h1: 'Society Security Services in Pune',
     heroSubtitle:
       'At a residential society, the gate is where security happens: visitors, domestic staff, deliveries, cabs and residents’ vehicles — all day, every day.',

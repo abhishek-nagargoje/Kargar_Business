@@ -43,7 +43,7 @@ export function buildRouteInventory(): RoutePage[] {
   for (const page of punePageList) {
     pages.push({
       path: page.path,
-      title: page.seo.title,
+      title: page.h1,
       description: page.seo.description,
       keywords: page.seo.keywords,
       canonical: buildCanonicalUrl(page.path),

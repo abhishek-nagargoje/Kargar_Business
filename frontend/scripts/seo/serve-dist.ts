@@ -84,7 +84,7 @@ export function startDistServer(port = 4180): Promise<{ server: Server; baseUrl:
     }
     const redirect = redirects.find((r) => r.re.test(path));
     if (redirect) {
-      res.writeHead(redirect.permanent === false ? 307 : 308, { Location: redirect.destination });
+      res.writeHead(redirect.permanent === false ? 307 : 308, { Location: redirect.destination + url.search });
       res.end();
       return;
     }

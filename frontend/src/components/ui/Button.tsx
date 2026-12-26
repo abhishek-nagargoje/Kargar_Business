@@ -4,7 +4,7 @@ import { clsx, type ClassValue } from 'clsx';
 import { Loader2 } from 'lucide-react';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'outline-inverse' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg' | 'icon';
   isLoading?: boolean;
   leftIcon?: React.ReactNode;
@@ -21,7 +21,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
  */
 export function buttonVariants({ variant = 'primary', size = 'md', fullWidth, className }: Partial<ButtonProps> = {}) {
   const baseStyles: ClassValue =
-    'inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-bold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
+    'inline-flex items-center justify-center whitespace-nowrap rounded-xl text-sm font-bold transition-all duration-300 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50';
 
   const variants: Record<NonNullable<ButtonProps['variant']>, ClassValue> = {
     primary:
@@ -31,6 +31,9 @@ export function buttonVariants({ variant = 'primary', size = 'md', fullWidth, cl
       'bg-navy-800 text-white hover:bg-navy-700 focus-visible:ring-navy-800 shadow-sm',
     outline:
       'border border-gray-300 bg-transparent hover:bg-gray-100 focus-visible:ring-gray-400 text-gray-900',
+    // For navy backgrounds, next to a primary button.
+    'outline-inverse':
+      'border border-white/70 bg-transparent text-white hover:bg-white/10 focus-visible:ring-white focus-visible:ring-offset-navy-950',
     ghost: 'hover:bg-gray-100 hover:text-gray-900 text-gray-600 focus-visible:ring-gray-400',
     danger: 'bg-red-500 text-white hover:bg-red-600 focus-visible:ring-red-500 shadow-sm',
   };

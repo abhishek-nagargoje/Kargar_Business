@@ -69,7 +69,8 @@ export function PuneLandingPage() {
   return (
     <div className="kargar-site kb-site">
       <SEO
-        title={content.seo.title}
+        title={content.h1}
+        exactTitle
         description={content.seo.description}
         canonicalUrl={canonicalUrl}
         ogImage={`${config.siteUrl}${content.heroImage.src}`}
@@ -97,17 +98,23 @@ export function PuneLandingPage() {
           </div>
           <Container size="lg" className="relative z-10 pt-8 pb-16 lg:pb-24">
             <Breadcrumb items={breadcrumbItems} tone="dark" />
-            <p className="text-orange-400 font-semibold tracking-wide uppercase text-sm mb-4">{content.eyebrow}</p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight max-w-[860px]">{content.h1}</h1>
             <p className="text-lg text-gray-300 max-w-2xl mb-8">{content.heroSubtitle}</p>
-            <Link
-              className={buttonVariants({ variant: 'primary', size: 'lg' })}
-              to={contactHref}
-              onClick={(e) => { navigateToContact(heroCtaOptions, e); }}
-            >
-              {content.ctaLabel ?? 'Request a Quote'}
-              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                className={buttonVariants({ variant: 'primary', size: 'lg' })}
+                to={contactHref}
+                onClick={(e) => { navigateToContact(heroCtaOptions, e); }}
+              >
+                {content.ctaLabel ?? 'Request a Quote'}
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+              {content.heroSecondaryCta && (
+                <a className={buttonVariants({ variant: 'outline-inverse', size: 'lg' })} href={content.heroSecondaryCta.href}>
+                  {content.heroSecondaryCta.label}
+                </a>
+              )}
+            </div>
           </Container>
         </section>
 

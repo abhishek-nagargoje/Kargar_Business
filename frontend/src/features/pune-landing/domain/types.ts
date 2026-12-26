@@ -17,8 +17,8 @@ export interface PuneRelatedLink {
 }
 
 /**
- * Text that may contain internal links written as `[anchor text](/path)`.
- * Rendered as real <Link> elements by `renderInline`, validated by scripts/seo/check-links.ts.
+ * Text that may contain links written as `[anchor text](/path)` or, for an outside source,
+ * `[anchor text](https://...)`. Internal paths are validated by scripts/seo/check-links.ts.
  */
 export type InlineText = string;
 
@@ -30,11 +30,12 @@ export type ClusterId = 'housekeeping' | 'facility-management' | 'maintenance' |
  * every page sharing one fixed template.
  */
 export type ContentSection =
-  | { kind: 'prose'; heading: string; paragraphs: InlineText[] }
+  | { kind: 'prose'; heading: string; paragraphs: InlineText[]; id?: string }
   | { kind: 'cards'; heading: string; intro?: InlineText; items: PuneChecklistItem[]; columns?: 2 | 3 | 4 }
   | { kind: 'steps'; heading: string; intro?: InlineText; steps: PuneChecklistItem[] }
-  | { kind: 'table'; heading: string; intro?: InlineText; caption: string; columns: string[]; rows: string[][]; note?: InlineText }
-  | { kind: 'checklist'; heading: string; intro?: InlineText; groups: { title: string; items: InlineText[] }[] }
+  | { kind: 'table'; heading: string; intro?: InlineText; caption: string; columns: string[]; rows: string[][]; note?: InlineText; id?: string }
+  /** `printLabel` adds a button that prints only this checklist, as a card to take on a site walk. */
+  | { kind: 'checklist'; heading: string; intro?: InlineText; groups: { title: string; items: InlineText[] }[]; printLabel?: string }
   | { kind: 'compare'; heading: string; intro?: InlineText; left: { title: string; items: InlineText[] }; right: { title: string; items: InlineText[] } }
   | { kind: 'callout'; heading: string; text: InlineText }
   /** Interactive, printable worksheet (client-side only; nothing typed into it is sent anywhere). */
@@ -68,11 +69,13 @@ export interface PuneLandingPageContent {
   /** One-sentence description used on hub cards and in the footer directory. */
   summary: string;
   seo: {
-    title: string;
     description: string;
     keywords: string[];
   };
-  eyebrow: string;
+  /**
+   * The search phrase this URL owns, and nothing else. It is both the H1 and the whole <title>
+   * (no brand suffix). The path-to-phrase table is pinned in tests/seo-contract.test.ts.
+   */
   h1: string;
   heroSubtitle: string;
   heroImage: { src: string; alt: string };
@@ -90,6 +93,8 @@ export interface PuneLandingPageContent {
   ctaHeading: string;
   ctaText: string;
   ctaLabel?: string;
+  /** Second hero button: jumps to a section on the same page (`href` is '#' plus that section's id). */
+  heroSecondaryCta?: PuneRelatedLink;
   /** Schema.org Service serviceType value. */
   serviceType: string;
   /** Which service the contact form preselects and which team receives the lead. */

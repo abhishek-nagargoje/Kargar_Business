@@ -10,7 +10,6 @@ import { stripInline } from '../src/features/pune-landing/utils/inlineText';
 import { enquiryServicesById } from '../src/features/enquiry/enquiryServices';
 import type { ContentSection, PuneLandingPageContent } from '../src/features/pune-landing/domain/types';
 
-const SUFFIX = ' | KARGAR Facility Management';
 const md = (t: string) => t.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '[$1](https://www.kargarbusinessservices.com$2)');
 
 function section(s: ContentSection): string[] {
@@ -50,7 +49,7 @@ function page(p: PuneLandingPageContent): string {
     `URL: https://www.kargarbusinessservices.com${p.path}`,
     '',
     '| Field | Value |', '|---|---|',
-    `| Title tag | ${p.seo.title}${SUFFIX} |`,
+    `| Title tag | ${p.h1} |`,
     `| Meta description (${p.seo.description.length} chars) | ${p.seo.description} |`,
     `| H1 | ${p.h1} |`,
     `| Primary CTA | ${p.ctaLabel ?? 'Request a Quote'} |`,

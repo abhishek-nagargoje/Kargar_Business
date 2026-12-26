@@ -268,6 +268,186 @@
       "permanent": true
     },
     {
+      "source": "/housekeeping-services-in-pune",
+      "destination": "/housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/housekeeping-services-in-baner",
+      "destination": "/housekeeping-services-baner",
+      "permanent": true
+    },
+    {
+      "source": "/security-services-in-pune",
+      "destination": "/security-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/security-services-in-baner",
+      "destination": "/security-services-baner",
+      "permanent": true
+    },
+    {
+      "source": "/facility-management-company-in-pune",
+      "destination": "/facility-management-company-pune",
+      "permanent": true
+    },
+    {
+      "source": "/office-housekeeping-services-in-pune",
+      "destination": "/office-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/facility-staffing-services-in-pune",
+      "destination": "/facility-staffing-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-housekeeping-services-in-pune",
+      "destination": "/commercial-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-housekeeping-services-in-pune",
+      "destination": "/corporate-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/society-housekeeping-services-in-pune",
+      "destination": "/society-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/housekeeping-staff-in-pune",
+      "destination": "/housekeeping-staff-pune",
+      "permanent": true
+    },
+    {
+      "source": "/industrial-housekeeping-services-in-pune",
+      "destination": "/industrial-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/facility-management-for-societies-in-pune",
+      "destination": "/facility-management-for-societies-pune",
+      "permanent": true
+    },
+    {
+      "source": "/office-facility-management-in-pune",
+      "destination": "/office-facility-management-pune",
+      "permanent": true
+    },
+    {
+      "source": "/commercial-facility-management-in-pune",
+      "destination": "/commercial-facility-management-pune",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-security-services-in-pune",
+      "destination": "/corporate-security-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/industrial-security-services-in-pune",
+      "destination": "/industrial-security-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/society-security-services-in-pune",
+      "destination": "/society-security-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/industrial-facility-management-in-pune",
+      "destination": "/industrial-facility-management-pune",
+      "permanent": true
+    },
+    {
+      "source": "/facility-maintenance-services-in-pune",
+      "destination": "/facility-maintenance-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/facility-maintenance-services-in-baner",
+      "destination": "/facility-maintenance-services-baner",
+      "permanent": true
+    },
+    {
+      "source": "/electrical-maintenance-services-in-pune",
+      "destination": "/electrical-maintenance-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/hvac-maintenance-services-in-pune",
+      "destination": "/hvac-maintenance-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/plumbing-maintenance-services-in-pune",
+      "destination": "/plumbing-maintenance-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/building-maintenance-services-in-pune",
+      "destination": "/building-maintenance-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/landscaping-services-in-pune",
+      "destination": "/landscaping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/technical-manpower-services-in-pune",
+      "destination": "/technical-manpower-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/school-housekeeping-services-in-pune",
+      "destination": "/school-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/healthcare-housekeeping-services-in-pune",
+      "destination": "/healthcare-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/stp-operation-and-maintenance-in-pune",
+      "destination": "/stp-operation-maintenance-pune",
+      "permanent": true
+    },
+    {
+      "source": "/security-agency-in-pune",
+      "destination": "/security-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/security-guard-services-in-pune",
+      "destination": "/security-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/facility-management-services-in-pune",
+      "destination": "/facility-management-company-pune",
+      "permanent": true
+    },
+    {
+      "source": "/housekeeping-agency-in-pune",
+      "destination": "/housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/office-cleaning-services-in-pune",
+      "destination": "/office-housekeeping-services-pune",
+      "permanent": true
+    },
+    {
+      "source": "/housekeeping-services-in-Pune",
+      "destination": "/housekeeping-services-pune",
+      "permanent": true
+    },
+    {
       "source": "/services/hard-services/electrical-maintenance",
       "destination": "/electrical-maintenance-services-pune",
       "permanent": true

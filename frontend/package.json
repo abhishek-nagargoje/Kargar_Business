@@ -17,7 +17,7 @@
     "seo": "tsx --tsconfig scripts/tsconfig.seo.json scripts/seo/index.ts",
     "lint": "eslint src/",
     "type-check": "tsc -b",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --tsconfig scripts/tsconfig.seo.json --test tests/*.test.ts",
     "format": "prettier --write src/",
     "preview": "vite preview"
   },

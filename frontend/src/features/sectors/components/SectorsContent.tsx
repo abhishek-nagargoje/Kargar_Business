@@ -91,6 +91,16 @@ export function SectorsContent() {
                   <p className="text-slate-700 leading-relaxed">
                     <Inline text={sector.approach} />
                   </p>
+                  {sector.subsection && (
+                    <>
+                      <h3 className="mt-6 text-lg font-bold text-navy-900 mb-3">{sector.subsection.heading}</h3>
+                      {sector.subsection.paragraphs.map((paragraph) => (
+                        <p key={paragraph} className="text-slate-700 leading-relaxed mb-4 last:mb-0">
+                          <Inline text={paragraph} />
+                        </p>
+                      ))}
+                    </>
+                  )}
                 </div>
                 <dl className="lg:col-span-2 space-y-4">
                   {[

@@ -31,6 +31,8 @@ export interface SectorProfile {
   security: InlineText;
   technical: InlineText;
   approach: InlineText;
+  /** A property type inside this sector that buyers look for by name. Not a separate sector. */
+  subsection?: { heading: string; paragraphs: InlineText[] };
 }
 
 export const sectorProfiles: SectorProfile[] = [
@@ -72,9 +74,9 @@ export const sectorProfiles: SectorProfile[] = [
       'No single report showing what was done, what was missed and what was escalated',
     ],
     housekeeping:
-      'Work-floor cleaning before and during office hours, washroom hygiene rounds, pantry services and office-boy support, with periodic deep cleaning. See [office housekeeping services in Pune](/office-housekeeping-services-pune).',
+      'Work-floor cleaning before and during office hours, washroom hygiene rounds, pantry services and office-boy support, with periodic deep cleaning. See [office housekeeping services in Pune](/office-housekeeping-services-pune), or [corporate housekeeping](/corporate-housekeeping-services-pune) for multi-floor campuses and IT offices.',
     security:
-      'Trained security guards for reception, access points and after-hours cover, with front desk staff where the office needs them. See [security services in Pune](/security-services-pune).',
+      'Trained security guards for reception, access points and after-hours cover, with front desk staff where the office needs them. See [corporate security services in Pune](/corporate-security-services-pune).',
     technical:
       'Scheduled maintenance of [HVAC systems](/hvac-maintenance-services-pune) such as AHUs, FCUs and VRV/VRF units, UPS rooms and [electrical distribution](/electrical-maintenance-services-pune), plus BMS monitoring where a system is installed.',
     approach:
@@ -170,7 +172,14 @@ export const sectorProfiles: SectorProfile[] = [
     technical:
       '[Electrical maintenance](/electrical-maintenance-services-pune) of LT panels, distribution boards and cabling, DG and UPS maintenance, and STP/WTP operation, with breakdowns coordinated with OEMs or specialist vendors where needed.',
     approach:
-      'Staff receive skill, safety and behavioural training round the year from KARGAR Field Trainers and Quality Managers, and tools, tackles and consumables can be managed as a support service. See [hard services](/services/hard-services).',
+      'Staff receive skill, safety and behavioural training round the year from KARGAR Field Trainers and Quality Managers, and tools, tackles and consumables can be managed as a support service. For one contract across these services, see [industrial facility management](/industrial-facility-management-pune).',
+    subsection: {
+      heading: 'Warehouses and distribution centres',
+      paragraphs: [
+        'Storage and distribution sites are run by the same industrial team, but the pressure points differ: vehicles at the dock, dispatch cut-offs, seals and gate passes, and floors that have to stay clear while goods move.',
+        'KARGAR can supply [pickers, packers, helpers and shift supervisors](/warehouse-manpower-services-in-pune), and [guards for gates, docks and night patrols](/warehouse-security-services-in-pune). Stock counts, warehouse systems and transport stay with your team.',
+      ],
+    },
   },
 ];
 

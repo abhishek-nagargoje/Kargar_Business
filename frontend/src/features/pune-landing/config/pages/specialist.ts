@@ -37,12 +37,10 @@ export const specialistPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Industrial Facility Management',
     summary: 'Housekeeping, gate security, utilities maintenance and support staff for plants and warehouses, under one site team.',
     seo: {
-      title: 'Industrial Facility Management',
       description:
         'Industrial facility management in Pune for plants and warehouses: shift housekeeping, gate security, utilities maintenance and technicians under one site team.',
       keywords: ['Industrial Facility Management Pune', 'Factory Facility Management Pune', 'Manufacturing Facility Management Pune'],
     },
-    eyebrow: 'Plants and Warehouses',
     h1: 'Industrial Facility Management in Pune',
     heroSubtitle:
       'For plant heads, admin and EHS managers who run a manufacturing unit or warehouse: the non-production services that keep the site working, combined under one contract and one site manager.',
@@ -117,7 +115,7 @@ export const specialistPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Warehouses and Logistics Facilities',
         paragraphs: [
-          'The same model applies to warehouses, with a different emphasis: floor cleaning and dust control around racking and loading areas, [warehouse security](/warehouse-security-services-in-pune) built around vehicle movement and material gate passes, and upkeep of power, lighting, water and fire systems. Warehouses often run longer hours than offices, so coverage is planned shift by shift in the same way as a plant.',
+          'The same model applies to warehouses, with a different emphasis: floor cleaning and dust control around racking and loading areas, [warehouse security](/warehouse-security-services-in-pune) built around vehicle movement and material gate passes, and upkeep of power, lighting, water and fire systems. Warehouses often run longer hours than offices, so coverage is planned shift by shift in the same way as a plant. Pickers, packers, helpers and shift supervisors can be added through [warehouse manpower services](/warehouse-manpower-services-in-pune).',
         ],
       },
       {
@@ -164,12 +162,10 @@ export const specialistPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Technical Manpower',
     summary: 'Electricians, plumbers, STP and multi-skilled technicians, fire and lift operators supplied on KARGAR’s payroll.',
     seo: {
-      title: 'Technical Manpower in Pune',
       description:
         'Technical manpower services in Pune: electricians, plumbers, STP operators, multi-skilled and fire technicians, police-verified and on KARGAR’s payroll.',
       keywords: ['Technical Manpower Services Pune', 'Multi Skilled Technician Pune', 'Technician Outsourcing Pune'],
     },
-    eyebrow: 'Technical Staffing',
     h1: 'Technical Manpower Services in Pune',
     heroSubtitle:
       'For facility, maintenance and admin managers who need resident technicians on site: the roles recruited, verified, employed and trained by KARGAR, working to your maintenance plan.',

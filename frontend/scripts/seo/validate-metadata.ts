@@ -1,11 +1,13 @@
 import { fileURLToPath } from 'node:url';
 import { buildRouteInventory } from './route-inventory';
 
-// SEO.tsx appends " | Kargar Facility Management" (29 chars) to every title, so the raw
-// title stored in the registry/service config must land in 21-31 chars for the rendered
-// <title> to hit the 50-60 char target. Keep this in sync with config.siteName.
+// SEO.tsx appends " | Kargar Facility Management" (29 chars) to static, category and guide titles,
+// so the raw title must land in 21-31 chars for the rendered <title> to hit the 50-60 char target.
+// Keep this in sync with config.siteName. Landing pages are different: their title is the exact
+// search phrase with no suffix (pinned in tests/seo-contract.test.ts), so only the maximum applies.
 const TITLE_MIN = 21;
 const TITLE_MAX = 31;
+const LANDING_TITLE_MAX = 60;
 const DESCRIPTION_MIN = 140;
 const DESCRIPTION_MAX = 160;
 
@@ -35,7 +37,9 @@ export function validateMetadata(): string[] {
     if (!page.title) errors.push(`${page.path}: missing title`);
     if (!page.description) errors.push(`${page.path}: missing description`);
 
-    if (page.title && (page.title.length < TITLE_MIN || page.title.length > TITLE_MAX)) {
+    if (page.type === 'landing') {
+      if (page.title.length > LANDING_TITLE_MAX) errors.push(`${page.path}: title length ${page.title.length} over ${LANDING_TITLE_MAX} — "${page.title}"`);
+    } else if (page.title && (page.title.length < TITLE_MIN || page.title.length > TITLE_MAX)) {
       errors.push(
         `${page.path}: title length ${page.title.length} outside ${TITLE_MIN}-${TITLE_MAX} char target (before brand suffix) — "${page.title}"`,
       );

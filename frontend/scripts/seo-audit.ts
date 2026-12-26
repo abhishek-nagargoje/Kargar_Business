@@ -21,8 +21,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { analyzeHtml, checkExternal, fetchRaw, parseSitemap, toAuditUrl, traceRedirects, type PageAnalysis, type RedirectTrace } from './seo/crawl-utils';
-import { SITE_URL } from './seo/seo.config';
+import { REDIRECTS, SITE_URL } from './seo/seo.config';
 import { startDistServer } from './seo/serve-dist';
+import { punePageList } from '../src/features/pune-landing/config/punePages';
 
 const MAX_PAGES = 400;
 
@@ -77,7 +78,15 @@ const PROBES: Probe[] = [
   { path: '/services/hard-services/does-not-exist', status: 404, note: 'was soft-404 200' },
   { path: '/this-page-does-not-exist', status: 404 },
   { path: '/HOUSEKEEPING-SERVICES-PUNE', status: 404, note: 'no case-variant duplicate' },
+  { path: '/housekeeping-services-in-pune?utm_source=x', status: 308, location: '/housekeeping-services-pune?utm_source=x', note: 'query string preserved' },
 ];
+// Every exact-path redirect in seo.config.ts must reach its page in one permanent hop.
+for (const { from, to } of REDIRECTS) {
+  if (!/[:(*]/.test(from) && !PROBES.some((p) => p.path === from)) PROBES.push({ path: from, status: 308, location: to });
+}
+
+/** Landing pages: the <title> is exactly the H1 (see tests/seo-contract.test.ts). */
+const landingPaths = new Set(punePageList.map((p) => p.path));
 
 /** Routes checked across scheme/host/slash variants when auditing production (`--url` = SITE_URL). */
 const CANONICALIZATION_ROUTES = ['/', '/services', '/sectors', '/privacy-policy', '/contact-us', '/company-profile', '/housekeeping-services-pune'];
@@ -234,6 +243,7 @@ async function main() {
         if (!record.title) record.issues.push('CRITICAL: missing <title>');
         if (!record.description) record.issues.push('CRITICAL: missing meta description');
         if (!record.canonical) record.issues.push('CRITICAL: missing canonical');
+        if (landingPaths.has(record.path) && record.title !== record.h1) record.issues.push(`CRITICAL: title "${record.title}" is not the H1 "${record.h1}"`);
         if (record.h1Count !== 1) record.issues.push(`CRITICAL: ${record.h1Count ?? 0} H1 elements`);
         if (page.titles.length > 1) record.issues.push('HIGH: multiple <title> tags');
         if (page.descriptions.length > 1) record.issues.push('HIGH: multiple meta descriptions');

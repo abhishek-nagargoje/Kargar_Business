@@ -6832,3 +6832,26 @@
     overflow: visible !important;
   }
 }
+
+/* One checklist on its own page: set by its print button only (printSection in ContentSections.tsx). */
+@media print {
+  body.kb-print-section header,
+  body.kb-print-section footer,
+  body.kb-print-section nav,
+  body.kb-print-section main section:not(.kb-print-target),
+  body.kb-print-section .print\:hidden {
+    display: none !important;
+  }
+  body.kb-print-section .kb-print-target {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  body.kb-print-section .kb-print-target * {
+    color: #000 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body.kb-print-section .kb-print-target li {
+    break-inside: avoid;
+  }
+}

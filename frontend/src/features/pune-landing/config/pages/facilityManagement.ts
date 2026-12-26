@@ -14,12 +14,10 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Facility Management Pune',
     summary: 'Integrated soft, hard and support services for societies, offices, institutes and plants, run on KARGAR’s PURNA protocol.',
     seo: {
-      title: 'Facility Management in Pune',
       description:
         'KARGAR is a facility management company in Pune providing integrated housekeeping, security, maintenance and support services for societies and businesses.',
       keywords: ['Facility Management Company Pune', 'Facility Management Services Pune', 'Integrated Facility Management Pune'],
     },
-    eyebrow: 'Facility Management in Pune',
     h1: 'Facility Management Company in Pune',
     heroSubtitle:
       'One accountable partner for the people and systems that keep a property running — housekeeping, security, technical maintenance and support services — organised under a single site structure.',
@@ -59,7 +57,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         heading: 'Facility Management by Property Type',
         columns: 2,
         items: [
-          { title: 'Housing societies', description: 'A complete site organisation plus co-operative society administration. See [facility management for housing societies](/facility-management-for-societies-pune).' },
+          { title: 'Housing societies', description: 'A complete site organisation plus co-operative society administration. See [facility management for housing societies](/facility-management-for-societies-pune), or prepare with our [society facility management checklist](/resources/housing-society-facility-management-checklist).' },
           { title: 'Offices', description: 'Housekeeping, front desk, mailroom, helpdesk and upkeep for a single occupier. See [office facility management](/office-facility-management-pune).' },
           { title: 'Commercial buildings', description: 'Common areas, building services and vendor consolidation for owners and associations. See [commercial facility management](/commercial-facility-management-pune).' },
           { title: 'Institutes, healthcare and plants', description: 'Sector-specific housekeeping, security and maintenance — for example [school housekeeping](/school-housekeeping-services-pune) and, for manufacturing units and warehouses, [industrial facility management](/industrial-facility-management-pune).' },
@@ -121,6 +119,20 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         note: 'Reporting is daily, weekly and monthly, and statutory documentation and registers are maintained as part of support services. See how each service works on the [housekeeping](/housekeeping-services-pune), [security](/security-services-pune) and [facility maintenance](/facility-maintenance-services-pune) pages.',
       },
       {
+        kind: 'table',
+        heading: 'What a Monthly Site Report Looks Like',
+        intro: 'Illustrative only, not a report from a client site. One report covers every service in the contract, so you see gaps between teams as well as within them.',
+        caption: 'Illustrative monthly facility management report by service',
+        columns: ['Part of the report', 'What it records', 'What you decide from it'],
+        rows: [
+          ['Staffing', 'Planned and actual attendance by role and shift, and how absences were covered', 'Whether a shift or role needs changing'],
+          ['Housekeeping', 'Checklists completed, inspection findings and repeat misses', 'Whether a frequency or area should change'],
+          ['Security', 'Incidents, visitor and vehicle exceptions, posts checked', 'Whether a post or gate rule needs review'],
+          ['Maintenance', 'Planned work done and overdue, breakdowns, OEM visits', 'Which repairs or replacements to approve'],
+          ['Open items', 'Requests not closed, with owner and target date', 'What to escalate'],
+        ],
+      },
+      {
         // Restored 2026-12-23: removed in the 24 Nov release; 'facility management companies in pune' fell from #5 to page 2 after it.
         kind: 'checklist',
         heading: 'How to Evaluate a Facility Management Company in Pune',
@@ -164,12 +176,10 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Society Facility Management',
     summary: 'Complete site organisation and co-operative society administration for Pune housing societies.',
     seo: {
-      title: 'Society Facility Management',
       description:
         'Facility management for housing societies in Pune — housekeeping, security, technicians and co-op society administration under one KARGAR site manager.',
       keywords: ['Facility Management for Housing Societies Pune', 'Society Management Services Pune', 'Society Maintenance Company Pune'],
     },
-    eyebrow: 'Housing Societies',
     h1: 'Facility Management for Societies in Pune',
     heroSubtitle:
       'The best-run residential societies in Pune are managed holistically, not in piecemeal. KARGAR sets up a complete organisation for your society — sized to its scale and complexity.',
@@ -205,10 +215,25 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         ],
       },
       {
+        kind: 'table',
+        heading: 'Example Monthly Report for the Managing Committee',
+        intro: 'Illustrative only, not a report from a client society. Building operations are reported separately from accounts and legal work, so each item reaches the committee member responsible for it.',
+        caption: 'Illustrative monthly report for a housing society managing committee',
+        columns: ['Section', 'What the committee sees', 'Decision it supports'],
+        rows: [
+          ['Complaints', 'Raised, closed and still open, by tower and type', 'Where to focus the next inspection'],
+          ['Water, STP and power', 'Daily log summary, tanker use if any, DG running hours', 'Repairs, or changes to the operating plan'],
+          ['Housekeeping and waste', 'Missed rounds, mixed-waste cases, deep cleaning done', 'Notices to residents, or a change in rounds'],
+          ['Gate and security', 'Incidents, visitor exceptions, posts left short and how they were covered', 'Changes to gate rules'],
+          ['Contracts due', 'AMC and vendor renewals in the next two months', 'Approvals and quotations needed'],
+          ['Accounts and legal (if in scope)', 'Status of audit, filings and conveyance work', 'Signatures and general body approvals'],
+        ],
+      },
+      {
         kind: 'prose',
         heading: 'Why Committees Choose One Partner',
         paragraphs: [
-          'When housekeeping, security and maintenance are separate contracts, every problem that sits between them becomes the committee’s problem. With one partner, the site manager owns those gaps. Committees still decide the budget and scope; KARGAR runs the day-to-day and reports back.',
+          'When housekeeping, security and maintenance are separate contracts, every problem that sits between them becomes the committee’s problem. With one partner, the site manager owns those gaps. Committees still decide the budget and scope; KARGAR runs the day-to-day and reports back. If your committee prefers to run the society itself and only needs people, such as a site manager or technicians, see [facility staffing](/facility-staffing-services-pune).',
           'Each part of this model also stands on its own: [society housekeeping](/society-housekeeping-services-pune), [society security](/society-security-services-pune), [STP operation and maintenance](/stp-operation-maintenance-pune), [building maintenance](/building-maintenance-services-pune) and [landscaping maintenance](/landscaping-services-pune). If the committee is comparing providers or changing vendor, our [society facility management checklist](/resources/housing-society-facility-management-checklist) covers scope, compliance, reporting and handover.',
         ],
       },
@@ -246,12 +271,10 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Office Facility Management',
     summary: 'Housekeeping, front desk, mailroom, helpdesk and upkeep for single-occupier offices under one contract.',
     seo: {
-      title: 'Office Facility Management Pune',
       description:
         'Office facility management in Pune — housekeeping, pantry, front desk, mailroom, helpdesk and maintenance coordinated by one KARGAR team for your office.',
       keywords: ['Office Facility Management Pune', 'Office Support Services Pune', 'Office Administration Services Pune'],
     },
-    eyebrow: 'Office Facility Management',
     h1: 'Office Facility Management in Pune',
     heroSubtitle:
       'For admin managers who want the office to simply work: cleaning, pantry, reception, mail, service requests and small repairs handled by one team with one point of contact.',
@@ -278,7 +301,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         columns: 3,
         items: [
           { title: 'Workplace upkeep', description: 'Housekeeping, washroom hygiene and pantry services. See [office housekeeping](/office-housekeeping-services-pune).' },
-          { title: 'Front of house', description: 'Front desk and reception support, visitor handling and mailroom operations.' },
+          { title: 'Front of house', description: 'Front desk and reception support, visitor handling and mailroom operations, with [access control and guarding](/corporate-security-services-pune) where the office needs it.' },
           { title: 'Technical upkeep', description: 'Electrical and plumbing work and [HVAC maintenance](/hvac-maintenance-services-pune), coordinated through [facility maintenance services](/facility-maintenance-services-pune).' },
           { title: 'Consumables', description: 'Tools, tackles and consumables managed so supplies never run out.' },
           { title: 'Statutory documentation', description: 'Records and documentation for outsourced staff maintained as part of the contract.' },
@@ -289,7 +312,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Is Office Facility Management Right for You?',
         paragraphs: [
-          'If you only need cleaning, a housekeeping contract is simpler. Office facility management makes sense when the admin team is spending real time coordinating several vendors, or when service requests regularly fall through the cracks. Large multi-floor campuses with heavy housekeeping needs may want to start with [corporate housekeeping](/corporate-housekeeping-services-pune) and add support services over time.',
+          'If you only need cleaning, a housekeeping contract is simpler. Office facility management makes sense when the admin team is spending real time coordinating several vendors, or when service requests regularly fall through the cracks. Large multi-floor campuses with heavy housekeeping needs may want to start with [corporate housekeeping](/corporate-housekeeping-services-pune) and add support services over time. If your admin team wants to stay in charge and only needs people, such as a facility manager or front-desk staff, [facility staffing](/facility-staffing-services-pune) is the closer fit.',
         ],
       },
     ],
@@ -318,12 +341,10 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Commercial Facility Management',
     summary: 'Common-area services and building systems for owners and associations of multi-tenant commercial buildings.',
     seo: {
-      title: 'Commercial Facility Management',
       description:
         'Commercial facility management in Pune for building owners and associations — common-area housekeeping, security and building systems run by one KARGAR team.',
       keywords: ['Commercial Facility Management Pune', 'Commercial Building Management Pune', 'Commercial Property Maintenance Pune'],
     },
-    eyebrow: 'Commercial Buildings',
     h1: 'Commercial Facility Management in Pune',
     heroSubtitle:
       'For owners, developers and associations of commercial buildings: the shared services tenants depend on — clean common areas, secure entry, working lifts, power and water — managed as one operation.',
@@ -353,7 +374,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         columns: 2,
         items: [
           { title: 'Common-area housekeeping', description: 'Zone-wise cleaning of shared spaces. See [commercial housekeeping services](/commercial-housekeeping-services-pune).' },
-          { title: 'Security', description: 'Guards, access control and CCTV monitoring of entrances and common areas. See [security services in Pune](/security-services-pune).' },
+          { title: 'Security', description: 'Guards, access control and CCTV monitoring of entrances and common areas. See [security services in Pune](/security-services-pune), or [corporate security](/corporate-security-services-pune) for reception, parking and after-hours cover.' },
           { title: 'Building systems', description: 'Electrical, DG, UPS, plumbing, fire systems and STP/WTP, plus [HVAC maintenance](/hvac-maintenance-services-pune) for common areas. See [building maintenance](/building-maintenance-services-pune).' },
           { title: 'Vendor consolidation', description: 'AMC management and breakdown coordination with OEMs, so the owner is not chasing multiple vendors.' },
         ],
@@ -394,12 +415,10 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Facility Staffing & Manpower',
     summary: 'Verified facility manpower across housekeeping, security, technical and front-office roles, on KARGAR’s payroll.',
     seo: {
-      title: 'Facility Staffing in Pune',
       description:
         'Facility staffing services in Pune — housekeeping, security, technician and front-office manpower, police-verified and on KARGAR’s compliant payroll.',
       keywords: ['Facility Staffing Services Pune', 'Manpower Services Pune', 'Facility Manpower Supply Pune'],
     },
-    eyebrow: 'Facility Staffing',
     h1: 'Facility Staffing Services in Pune',
     heroSubtitle:
       'Skilled, semi-skilled and white-collar facility roles, recruited, verified and employed by KARGAR — so your site has stable people without the administration.',
@@ -437,6 +456,23 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
         },
       },
       {
+        kind: 'table',
+        id: 'facility-manager',
+        heading: 'Hiring a Facility Manager Through KARGAR',
+        intro: 'A facility manager or site manager runs the people and vendors on a property. This sample role brief shows what to settle before anyone is deployed. It is an example, not a fixed job description.',
+        caption: 'Sample facility manager role brief for an office and a housing society',
+        columns: ['Point to agree', 'Example: office', 'Example: housing society'],
+        rows: [
+          ['Daily responsibilities', 'Service requests, housekeeping and pantry standards, vendor visits, meeting-room readiness', 'Staff rounds, water and STP logs, resident complaints, vendor visits'],
+          ['Reports to', 'Your admin or facilities head', 'The managing committee, through one named member'],
+          ['People coordinated', 'Housekeeping, front desk, technicians and guards on site', 'Housekeeping, gardeners, guards and technicians on site'],
+          ['Relief cover', 'Who acts for the manager on weekly offs and leave, written into the proposal', 'Same, with a contact number for the committee and the main gate'],
+          ['Escalation', 'KARGAR regional management for staffing matters, your admin head for spending', 'KARGAR regional management for staffing matters, the committee for spending'],
+          ['Stays with you', 'Budgets, vendor contracts and policy', 'Budgets, bye-laws and general body decisions'],
+        ],
+        note: 'If you want KARGAR to own the services and results as well, not only supply the manager, see [office facility management](/office-facility-management-pune) or [facility management for societies](/facility-management-for-societies-pune).',
+      },
+      {
         kind: 'callout',
         heading: 'Know what your staff are paid',
         text: 'Under KARGAR’s 100% financial transparency commitment, you have the right to ask for the compensation paid to the staff deployed at your site — a common concern with manpower contracts that we address up front.',
@@ -444,6 +480,8 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
     ],
     faqs: [
       { question: 'Is facility staffing the same as facility management?', answer: 'No. Staffing supplies people who work under your direction; [facility management](/facility-management-company-pune) means KARGAR also owns the scope, supervision and outcomes.' },
+      { question: 'Do you recruit people for our own payroll?', answer: 'This service is contract staffing, not placement. The people stay on KARGAR’s payroll, and we handle verification, PF and ESIC while they work at your site.' },
+      { question: 'I am looking for a job. Where do I apply?', answer: 'This page is for organisations that need staff. Job seekers can email their details to hrdesk@kargar.co.in instead of using the proposal form.' },
       { question: 'Can I hire different roles under one contract?', answer: 'Yes. Housekeeping, security, technical and front-office roles can all be part of one staffing agreement.' },
       { question: 'Who employs the deployed staff?', answer: 'KARGAR. The staff at your site are KARGAR employees, and under our 100% financial transparency commitment you can ask what they are paid.' },
     ],

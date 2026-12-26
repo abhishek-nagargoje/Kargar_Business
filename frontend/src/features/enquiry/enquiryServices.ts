@@ -203,10 +203,10 @@ export const enquiryServices: EnquiryService[] = [
   },
   {
     id: 'staffing',
-    label: 'Facility staffing (several roles)',
+    label: 'Facility, warehouse or loading staff',
     team: 'Facility management',
     fields: [
-      { name: 'roles_needed', label: 'Roles and numbers needed', type: 'text', placeholder: 'e.g. 4 guards, 3 housekeeping, 1 electrician' },
+      { name: 'roles_needed', label: 'Roles and numbers needed', type: 'text', placeholder: 'e.g. 3 housekeeping, 1 electrician, 6 loaders' },
       SHIFTS,
     ],
   },

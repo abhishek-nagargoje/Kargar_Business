@@ -4,7 +4,7 @@
  *   npx tsx --tsconfig scripts/tsconfig.seo.json scripts/qa-rendering.ts [outDir]
  *
  * Every sitemap URL at 390px and 1440px: no console or page errors, no horizontal overflow, and the
- * same title, canonical and H1 in the raw HTML and after the app renders.
+ * same title, canonical and H1 in the raw HTML and after the app renders, and no blank page in between.
  * Priority pages also at 320px, 360px, 768px and 1024px. Plus: /admin/login and an unknown URL, client navigation
  * with back, forward and refresh, and the two printable worksheets (totals, print, no requests sent).
  * Supabase and /api/ writes never leave the browser; third-party requests are aborted.
@@ -57,6 +57,8 @@ async function main() {
       const page = await context.newPage();
       const messages: string[] = [];
       page.on('console', (msg) => { if (msg.type() === 'error') messages.push(`${msg.type()}: ${msg.text().slice(0, 200)}`); });
+      // Set when an H1 that was on the page is gone in a later frame (prerendered HTML wiped before the app is ready).
+      await page.addInitScript(`(() => { let seen = false; const tick = () => { const has = !!document.querySelector('h1'); if (seen && !has) window.__wentBlank = true; seen = seen || has; requestAnimationFrame(tick); }; tick(); })();`);
       page.on('pageerror', (err) => { messages.push(`pageerror: ${err.message.slice(0, 200)}`); });
       await page.route('**/*', (route) => {
         const url = new URL(route.request().url());
@@ -77,6 +79,8 @@ async function main() {
         await page.goto(baseUrl + path, { waitUntil: 'load' });
         await page.waitForTimeout(600);
         const after = await headInfo(page);
+        const wentBlank = await page.evaluate(() => (window as unknown as { __wentBlank?: boolean }).__wentBlank === true);
+        record({ test: 'page never goes blank while loading', path, width, pass: !wentBlank, detail: wentBlank ? 'H1 disappeared after first paint' : 'H1 stayed' });
         const errors = messages.filter((m) => !/net::ERR_FAILED|Failed to load resource/.test(m));
         record({ test: 'no console/page errors', path, width, pass: errors.length === 0, detail: errors.join(' | ') || 'none' });
         const headOk = raw.title === after.title && raw.canonical === after.canonical && raw.h1 === after.h1 && after.h1Count === 1 && !/noindex/i.test(after.robots);

@@ -12,6 +12,7 @@ export type CustomEventNames =
   | 'download'
   | 'company_profile_preview'
   | 'company_profile_download'
+  | 'contact_form_start'
   | 'contact_form_submit'
   | 'call_click'
   | 'email_click'

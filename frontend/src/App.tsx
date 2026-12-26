@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ComponentType } from 'react';
 import { ServicesProvider } from '@/features/services/context/ServicesProvider';
 import { PuneLandingPage } from '@/features/pune-landing/pages/PuneLandingPage';
 import { punePageList } from '@/features/pune-landing/config/punePages';
@@ -7,16 +7,47 @@ import { GuidePage } from '@/features/resources/pages/GuidePage';
 import { guidePageList } from '@/features/resources/config/guides';
 
 /**
+ * A page in its own chunk. Once preload() has resolved it renders at once: lazy() always suspends on
+ * its first render, even when the chunk is already there, and React then waits up to 300 ms to retry.
+ */
+function lazyPage(load: () => Promise<{ default: ComponentType }>) {
+  let Loaded: ComponentType | undefined;
+  const Lazy = lazy(load);
+  const Page = () => (Loaded ? <Loaded /> : <Lazy />);
+  return Object.assign(Page, { preload: async () => { Loaded = (await load()).default; } });
+}
+
+/**
  * Public pages that are not Pune landing pages or guides load as their own chunks, so a landing
  * page does not download the home page's animation and carousel code (scripts/seo/prerender.ts
  * adds a modulepreload hint for the chunks each page needs, so they are not discovered late).
  */
-const KargarSinglePage = lazy(() => import('@/pages/KargarSinglePage').then((m) => ({ default: m.KargarSinglePage })));
+const KargarSinglePage = lazyPage(() => import('@/pages/KargarSinglePage').then((m) => ({ default: m.KargarSinglePage })));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
-const CategoryPage = lazy(() => import('@/features/services/pages/CategoryPage').then((m) => ({ default: m.CategoryPage })));
+const CategoryPage = lazyPage(() => import('@/features/services/pages/CategoryPage').then((m) => ({ default: m.CategoryPage })));
 const ServicePage = lazy(() => import('@/features/services/pages/ServicePage').then((m) => ({ default: m.ServicePage })));
-const ResourcesHubPage = lazy(() => import('@/features/resources/pages/ResourcesHubPage').then((m) => ({ default: m.ResourcesHubPage })));
-const PrivacyPolicyPage = lazy(() => import('@/pages/PrivacyPolicyPage'));
+const ResourcesHubPage = lazyPage(() => import('@/features/resources/pages/ResourcesHubPage').then((m) => ({ default: m.ResourcesHubPage })));
+const PrivacyPolicyPage = lazyPage(() => import('@/pages/PrivacyPolicyPage'));
+
+/** Prerendered pages that are not in the main bundle. */
+const PRELOADED_PAGES: Record<string, { preload: () => Promise<void> }> = {
+  '/': KargarSinglePage,
+  '/services': KargarSinglePage,
+  '/services/hard-services': CategoryPage,
+  '/services/soft-services': CategoryPage,
+  '/sectors': KargarSinglePage,
+  '/company-profile': KargarSinglePage,
+  '/support': KargarSinglePage,
+  '/contact-us': KargarSinglePage,
+  '/privacy-policy': PrivacyPolicyPage,
+  '/resources': ResourcesHubPage,
+};
+
+/** Loads the page code for the URL being opened. Never rejects: lazy() reports a failed chunk on render. */
+// eslint-disable-next-line react-refresh/only-export-components -- used once by main.tsx at start-up
+export async function preloadPage(pathname: string): Promise<void> {
+  await PRELOADED_PAGES[pathname]?.preload().catch(() => undefined);
+}
 
 /** Lazy-loaded admin routes for code splitting */
 const AdminShell = lazy(() => import('@/features/admin/components/AdminShell'));

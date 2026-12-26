@@ -143,6 +143,10 @@ async function rawHtmlCheck(base: string, path: string) {
   const words = main.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   const links = (main.match(/<a\b[^>]*href="\/[^"]*"/g) ?? []).length;
+  if (path === '/contact-us') {
+    const inert = /<form\b[^>]*id="contact-form"[^>]*\sinert/.test(html);
+    record('form is inert until the app starts', path, 'inert in raw HTML', inert ? 'inert' : 'active', inert);
+  }
   record('raw HTML (no JS)', path, 'title, main copy and internal links in initial HTML', `title "${title}", ${words} words in <main>, ${links} internal links`, Boolean(title) && words > 150 && (path === '/contact-us' || links > 3));
 }
 
@@ -263,6 +267,7 @@ async function main() {
       const cap: Captured = { leads: [], emails: [], gaEvents: [] };
       await instrument(page, cap);
       await page.goto(`${baseUrl}/contact-us`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#contact-form:not([inert])');
       await page.locator('#contact-form button[type="submit"]').click();
       await page.waitForTimeout(500);
       record('validation: empty submit', '/contact-us', 'blocked, no request', `${cap.leads.length} requests`, cap.leads.length === 0);
@@ -270,6 +275,7 @@ async function main() {
     }
     const fill = async (page: Page, phone = '+91 90000 00000') => {
       await page.goto(`${baseUrl}/contact-us`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#contact-form:not([inert])');
       await page.fill('#contact-form input[name="name"]', 'QA Test');
       await page.fill('#contact-form input[name="phone"]', phone);
       await page.fill('#contact-form input[name="email"]', 'qa-test@example.com');

@@ -1,10 +1,10 @@
-import { StrictMode } from 'react';
+import { startTransition, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter } from 'react-router';
-import App from './App';
+import App, { preloadPage } from './App';
 import { initGoogleTag } from '@/lib/analytics';
 import { exposeDataState, isPrerendering } from '@/lib/prerender';
 import '@/styles/index.css';
@@ -36,7 +36,7 @@ if (isPrerendering) exposeDataState(queryClient);
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Root element not found');
 
-createRoot(rootElement).render(
+const app = (
   <StrictMode>
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
@@ -65,5 +65,14 @@ createRoot(rootElement).render(
         </BrowserRouter>
       </QueryClientProvider>
     </HelmetProvider>
-  </StrictMode>,
+  </StrictMode>
 );
+
+// The first render removes the prerendered HTML. Wait for this page's code, or the visitor sees a
+// blank page until the lazy chunk has loaded. Not a top-level await: page chunks import from this
+// module, so that would deadlock. The transition lets React render in slices, so a slow phone can
+// still scroll while the page is prepared.
+void preloadPage(window.location.pathname).then(() => {
+  const root = createRoot(rootElement);
+  startTransition(() => { root.render(app); });
+});

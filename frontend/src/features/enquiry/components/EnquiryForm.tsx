@@ -3,7 +3,8 @@ import { useSearchParams } from 'react-router';
 import toast from 'react-hot-toast';
 import { Loader2, Lock, Send } from 'lucide-react';
 import { submitContactMessage } from '@/services/contact.service';
-import { trackFormSubmission } from '@/lib/analytics';
+import { trackFormStart, trackFormSubmission } from '@/lib/analytics';
+import { isPrerendering } from '@/lib/prerender';
 import { getLandingAttribution } from '@/lib/landingAttribution';
 import { contactDetails } from '@/config/contact';
 import { punePagesByPath } from '@/features/pune-landing/config/punePages';
@@ -111,6 +112,7 @@ export function EnquiryForm() {
   /** One id per enquiry, kept across retries so the server never emails the same lead twice. */
   const submissionIdRef = useRef('');
   const startedAtRef = useRef(0);
+  const formStartSentRef = useRef(false);
   /** Form contents whose lead is already in Supabase after an email failure; a retry skips the insert. */
   const storedFingerprintRef = useRef<string | null>(null);
 
@@ -143,6 +145,17 @@ export function EnquiryForm() {
   }, [serviceParam]);
 
   const service = selected ? enquiryServicesById[selected] : null;
+
+  const onFirstChange = () => {
+    if (formStartSentRef.current) return;
+    formStartSentRef.current = true;
+    trackFormStart({
+      service: serviceParam,
+      source: sourceParam,
+      cta_position: ctaPosition,
+      ...(initialLocality ? { locality: initialLocality } : {}),
+    });
+  };
 
   const onSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -252,8 +265,10 @@ export function EnquiryForm() {
     };
   };
 
+  // Inert in the prerendered HTML until the app starts. Before that, typed text would be lost when
+  // React takes over, and Send would submit by GET and put the visitor's details in the URL.
   return (
-    <form className="kb-contact-form" id="contact-form" onSubmit={onSubmit} aria-describedby={`${idPrefix}-intro`}>
+    <form className="kb-contact-form" id="contact-form" inert={isPrerendering} onSubmit={onSubmit} onChange={onFirstChange} aria-describedby={`${idPrefix}-intro`}>
       <input type="hidden" name="category" value={categoryParam} />
       <input type="hidden" name="service" value={serviceParam} />
       <input type="hidden" name="source" value={sourceParam} />

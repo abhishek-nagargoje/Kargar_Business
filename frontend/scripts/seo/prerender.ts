@@ -267,6 +267,21 @@ async function prerenderRoute(
       link.href = src;
       document.head.appendChild(link);
     }
+    // Load order for slow phones: page styles and the main image download ahead of the scripts, because
+    // the saved page is readable without them. Before this, about 20 script preloads shared the connection.
+    document.querySelectorAll('script[type="module"], link[rel="modulepreload"]').forEach((el) => el.setAttribute('fetchpriority', 'low'));
+    const first: Element[] = Array.from(document.querySelectorAll('link[rel="stylesheet"][href^="/assets/"]'));
+    const hero = document.querySelector<HTMLImageElement>('img[fetchpriority="high"][srcset]');
+    if (hero) {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.setAttribute('fetchpriority', 'high');
+      link.setAttribute('imagesrcset', hero.srcset);
+      link.setAttribute('imagesizes', hero.sizes);
+      first.push(link);
+    }
+    document.querySelector('meta[charset]')?.after(...first);
   }, Array.from(loadedScripts));
   const html = await page.content();
   mkdirSync(dirname(outFile), { recursive: true });

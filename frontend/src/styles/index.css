@@ -3260,11 +3260,17 @@
   line-height: var(--lh-body);
 }
 
+/* The image component's wrapper is position: relative with overflow hidden. With an absolute image inside
+   it has no height, so it clipped the photo away. Static lets the photo anchor to the card. */
+.kb-info-card__copy > div {
+  position: static;
+}
+
 .kb-info-card img {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 44%;
+  width: 40%;
   height: 208px;
   object-fit: cover;
 }

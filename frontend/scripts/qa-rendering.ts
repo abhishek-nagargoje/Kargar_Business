@@ -75,7 +75,10 @@ async function main() {
       const { context, page, messages } = await open(width);
       for (const path of width === 390 || width === 1440 ? paths : PRIORITY) {
         messages.length = 0;
-        const raw = rawInfo(await (await fetch(baseUrl + path)).text());
+        const html = await (await fetch(baseUrl + path)).text();
+        const raw = rawInfo(html);
+        const stylesFirst = html.lastIndexOf('<link rel="stylesheet" crossorigin') < html.indexOf('<script type="module"') && !/<link rel="modulepreload"(?![^>]*fetchpriority="low")/.test(html);
+        record({ test: 'styles load before scripts', path, width, pass: stylesFirst, detail: stylesFirst ? 'ok' : 'a page stylesheet follows the app script, or a script preload is not low priority' });
         await page.goto(baseUrl + path, { waitUntil: 'load' });
         await page.waitForTimeout(600);
         const after = await headInfo(page);

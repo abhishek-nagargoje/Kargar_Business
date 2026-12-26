@@ -43,3 +43,29 @@ The blank page is gone. **The difference in LCP is within normal variation, so t
 - **Screen reader and real phones:** not tested.
 - **Email delivery:** not tested against the live inbox.
 - **Private tools:** Business Profile, backlink data, manual actions and the URL Inspection tool were not available.
+
+## Second round, after the push
+
+Page styles and the main image now load before the scripts (`scripts/seo/prerender.ts`). Tested on a new local build:
+
+| Check | Result |
+|---|---|
+| Unit and contract tests, type check, lint | 27 of 27, passed, 0 errors |
+| Strict crawl | 119 URLs, 54 indexable, 0 critical, 0 high |
+| Enquiry journey with mocks | 126 of 126 |
+| Rendering, with a new load-order check | 864 of 864 |
+
+Simulated slow phone, four loads each, medians, before and after the new load order:
+
+| Page | First paint | Largest content (LCP) |
+|---|---|---|
+| Homepage | 2.8 s, 2.6 s | 3.6 s, 2.7 s |
+| `/housekeeping-services-pune` | 2.1 s, 1.9 s | 2.1 s, 1.9 s |
+
+These figures are lower than in the first round because the computer was less busy. Compare within a table only. The homepage is still above the 2.5 s target.
+
+Lighthouse, live site, mobile, analytics blocked, median of three: homepage score 51, LCP 6.3 s; `/housekeeping-services-pune` score 62, LCP 4.7 s. The Baner run crashed. Lighthouse has not been run on the new build.
+
+**Contact card photo:** fixed after this build. Checked by adding the style to the built page at 390 to 1920 px. The full test set has not been repeated with it.
+
+**Preview:** every address tested redirects to the Vercel login with `X-Robots-Tag: noindex`, also for a Googlebot user agent. `POST /api/enquiry` returns 401. No page of the preview was tested behind the login.

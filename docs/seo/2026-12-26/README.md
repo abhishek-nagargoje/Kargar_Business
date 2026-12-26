@@ -1,6 +1,6 @@
 # Pune SEO recovery, 26 December 2026
 
-**Status: committed on the local branch `seo/pune-recovery-2026-12-26`. Not pushed, not deployed.** The live site is unchanged.
+**Status: branch `seo/pune-recovery-2026-12-26` is pushed and Vercel builds a preview from it. Not merged, not in production.** The live site is unchanged. The preview needs a Vercel login, so its pages have not been tested yet: see the last section of `TEST_RESULTS.md`.
 
 | File | Contents |
 |---|---|

@@ -7,7 +7,7 @@ import { trackFormStart, trackFormSubmission } from '@/lib/analytics';
 import { isPrerendering } from '@/lib/prerender';
 import { getLandingAttribution } from '@/lib/landingAttribution';
 import { contactDetails } from '@/config/contact';
-import { punePagesByPath } from '@/features/pune-landing/config/punePages';
+import { punePagesByPath } from '@/features/pune-landing/config/pageIndex';
 import {
   LOCALITY_FIELD,
   enquiryServices,

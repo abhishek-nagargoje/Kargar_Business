@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { Container } from '@/components/ui/Container';
 import { ArrowRight } from 'lucide-react';
-import { useScrollReveal } from '@/hooks/animations';
+import { useScrollReveal } from '@/hooks/animations/useScrollReveal';
 import { sectorProfiles } from '@/features/sectors/config/sectors';
 
 /**
@@ -22,21 +22,20 @@ export function IndustriesSection() {
   return (
     <section id="sectors" ref={containerRef} className="py-24 bg-[#FFFFFF] relative overflow-hidden">
       <Container className="relative z-10">
-        <div className="text-center mb-16" data-gsap-reveal="fade-up">
+        <div className="text-center mb-16" data-reveal="fade-up">
           <h2 className="text-[#06183a] text-4xl md:text-5xl font-[800] tracking-tight">
             Diverse sectors. Tailored solutions.
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mx-auto">
-          {sectors.map((sector, index) => {
+          {sectors.map((sector) => {
             const Icon = sector.icon;
             return (
               <Link
                 to={sector.href}
                 key={sector.name}
-                data-gsap-reveal="zoom-in"
-                data-gsap-delay={index * 0.1}
+                data-reveal="zoom-in"
                 className="group relative flex flex-col justify-end h-[320px] rounded-[16px] overflow-hidden bg-[#06183a] transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
               >
                 {/*

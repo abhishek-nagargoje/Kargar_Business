@@ -69,3 +69,77 @@ Lighthouse, live site, mobile, analytics blocked, median of three: homepage scor
 **Contact card photo:** fixed after this build. Checked by adding the style to the built page at 390 to 1920 px. The full test set has not been repeated with it.
 
 **Preview:** every address tested redirects to the Vercel login with `X-Robots-Tag: noindex`, also for a Googlebot user agent. `POST /api/enquiry` returns 401. No page of the preview was tested behind the login.
+
+## Third round, speed, 28 December 2026
+
+Local production build. "Before" is the code that is live now, built and served in the same way. Three Lighthouse 12 runs per page and build, taken in turn on the same computer over HTTP/2, analytics blocked. Medians. This is lab data: it shows the difference between the builds, not what Google measures from real visitors.
+
+### Mobile
+
+| Page | Score before | Score after | LCP before | LCP after | CLS before | CLS after | Blocked before | Blocked after |
+|---|---|---|---|---|---|---|---|---|
+| Homepage | 59 | 86 | 5.7 s | 2.9 s | 0 | 0 | 424 ms | 402 ms |
+| `/housekeeping-services-pune` | 68 | 85 | 3.3 s | 2.7 s | 0 | 0 | 684 ms | 434 ms |
+| `/housekeeping-services-baner` | 78 | 93 | 3.5 s | 2.6 s | 0 | 0 | 376 ms | 225 ms |
+| `/security-services-pune` | 87 | 96 | 3.0 s | 2.4 s | 0 | 0.017 | 266 ms | 154 ms |
+| `/facility-management-company-pune` | 90 | 96 | 3.0 s | 2.4 s | 0 | 0 | 167 ms | 168 ms |
+| `/contact-us` | 76 | 98 | 4.4 s | 2.3 s | 0 | 0 | 66 ms | 28 ms |
+
+### Desktop
+
+| Page | Score before | Score after | LCP before | LCP after | CLS before | CLS after |
+|---|---|---|---|---|---|---|
+| Homepage | 86 | 99 | 1.3 s | 0.8 s | 0.192 | 0 |
+| `/housekeeping-services-pune` | 99 | 100 | 0.9 s | 0.7 s | 0 | 0 |
+| `/housekeeping-services-baner` | 99 | 100 | 0.8 s | 0.7 s | 0 | 0 |
+| `/security-services-pune` | 99 | 100 | 0.8 s | 0.7 s | 0.001 | 0 |
+| `/facility-management-company-pune` | 98 | 100 | 1.0 s | 0.8 s | 0.001 | 0 |
+| `/contact-us` | 98 | 100 | 1.0 s | 0.6 s | 0.019 | 0.013 |
+
+**Targets not met in this simulation:** a mobile score of 90 on the homepage and `/housekeeping-services-pune`, and LCP under 2.5 s on those two and `/housekeeping-services-baner`. With the slow network and processor really applied (next table), LCP is under 2.5 s on all three pages measured.
+
+### Does the page respond sooner?
+
+Phone 390 px wide, processor slowed four times, slow 4G, `scripts/perf-interaction.ts`. Two rounds, each a median of three. Enquiries were answered by a mock.
+
+| Page | Menu or form usable, before | After | Slowest interaction, before | After | Next page opens, before | After |
+|---|---|---|---|---|---|---|
+| Homepage | 4.6 s, 4.8 s | 3.4 s, 3.3 s | 72, 64 ms | 72, 64 ms | 1.0 s, 1.2 s | 0.7 s, 0.6 s |
+| `/housekeeping-services-pune` | 2.6 s, 2.6 s | 2.4 s, 2.4 s | 64, 64 ms | 64, 72 ms | 0.3 s, 0.3 s | 0.3 s, 0.3 s |
+| `/contact-us` | 4.2 s, 4.2 s | 2.1 s, 2.7 s | 80, 88 ms | 88, 160 ms | 0.7 s, 0.7 s | 0.6 s, 1.4 s |
+
+LCP after, in the same test: homepage 2.1 s, `/housekeeping-services-pune` 1.7 s, `/contact-us` 1.6 s and 2.1 s. INP is a field measure. These lab figures cannot prove an INP pass.
+
+### Problems found and fixed on the way
+
+- A main image preload placed before the viewport tag made phones download the image twice. Introduced in `ca43029`.
+- Skipping the layout of sections further down made 9 of 54 taps on a footer link miss, because the page moved under the finger. It now applies only until the app starts: 0 of 54 missed.
+- Headlines wrapped again when the web font arrived (homepage CLS 0.192 on desktop). Bold text now has its own matched stand-in font.
+- "Explore our services" on the homepage scrolled 220 px too far on phones, also in production. The logo placeholder was taller than the logos.
+- If the review code failed to load, Retry did nothing. The button now reloads the page.
+- Most phones downloaded the full 211 KB homepage image. They now get 107 KB or 47 KB.
+
+### Checks on the final build
+
+| Check | Result |
+|---|---|
+| Unit and contract tests, type check, lint | 31 of 31, passed, 0 errors and the same 21 warnings as before |
+| Rendering, with new checks for taps, focus, in-page links and failed files | 1,015 of 1,015 |
+| Enquiry journey with mocks. No email was sent | 126 of 126 |
+| Strict crawl | 119 URLs, 54 indexable, 0 critical, 0 high |
+| Sitemap pages: status 200, own canonical, indexable, one H1 | 54 of 54 |
+| Alias redirects, one hop, tracking parameter kept | 36 of 36 |
+| Requested links | 32 of 32 |
+| Titles unchanged since 26 December | 54 of 54 |
+| Structured data parses, and its page addresses exist | All 54 pages |
+| Proposed location pages | All 28 still answer 404 |
+| Contact card photo | Visible and not overlapping at seven widths, 390 to 1920 px |
+| Page layout compared with the old styles | No difference on 16 pages at three widths, before the font and placeholder changes above |
+
+### Still open
+
+- **Preview:** its pages have not been tested. Access was requested in Vercel and waits for a team owner.
+- **Two homepage photos** (housekeeping and security cards) are PNG files of about 2 MB each. Upload them again in the Media Library, which makes small versions.
+- **Contact page headline** can move slightly when the font arrives on screens of 1280 to 1440 px (CLS up to 0.058, limit 0.1).
+- **Reviews:** the moving reviews have no pause button, and the camera window in the review form needs keyboard and screen reader work. Both are older than this branch.
+- **Real phones, screen readers and field data:** not tested.

@@ -1,4 +1,4 @@
-import { Link, Navigate, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import { Header, Footer } from '@/components/layout/SiteChrome';
 import { SEO } from '@/components/seo/SEO';
@@ -6,29 +6,34 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ManagedImage } from '@/features/media/components/ManagedImage';
 import { buttonVariants } from '@/components/ui/Button';
-import { Breadcrumb } from '@/features/services/components/Breadcrumb';
+import { Breadcrumb, type BreadcrumbItem } from '@/features/services/components/Breadcrumb';
 import { useContactNavigation } from '@/features/services/hooks/useContactNavigation';
 import { useServices } from '@/features/services/hooks/useServices';
 import { serviceSlugForLandingPath } from '@/features/services/config/landingPaths';
 import { config } from '@/config';
 import { buildCanonicalUrl } from '@/lib/seo/canonical';
 import { buildFAQSchema } from '@/lib/seo/schema';
-import { buildPuneBreadcrumbs, clusterPages, punePagesByPath } from '../config/punePages';
+import { clusterPages } from '../config/pageIndex';
+import type { PuneLandingPageContent } from '../domain/types';
 import { ContentSections, FaqList, Inline } from '../components/ContentSections';
 import { stripInline } from '../utils/inlineText';
+
+/** Home › Services › [pillar] › page — the same trail feeds the visible breadcrumb and BreadcrumbList. */
+function buildPuneBreadcrumbs(content: PuneLandingPageContent): BreadcrumbItem[] {
+  const items: BreadcrumbItem[] = [{ label: 'Services', href: '/services' }];
+  if (content.parent) items.push({ label: content.parent.label, href: content.parent.href });
+  items.push({ label: content.breadcrumbLabel, href: '#' });
+  return items;
+}
 
 /**
  * Single reusable renderer for every Pune local-commercial landing page. The page body is
  * driven by each entry's own `sections` list in `config/pages/*`, so pages share chrome
  * (hero, breadcrumb, FAQ, CTA) but not structure.
  */
-export function PuneLandingPage() {
-  const location = useLocation();
-  const content = punePagesByPath[location.pathname];
+export function PuneLandingPage({ content }: { content: PuneLandingPageContent }) {
   const { navigateToContact, contactHref } = useContactNavigation();
   const { getService } = useServices();
-
-  if (!content) return <Navigate to="/404" replace />;
 
   // Media is tagged with the Supabase catalog slug of the service this page replaced
   // (e.g. "/housekeeping-services-pune" -> "housekeeping"), which can differ from the URL slug.

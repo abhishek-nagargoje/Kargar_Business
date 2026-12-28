@@ -1,6 +1,6 @@
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { useStaggerReveal } from '@/hooks/animations';
+import { useScrollReveal } from '@/hooks/animations/useScrollReveal';
 import { useServices } from '@/features/services/hooks/useServices';
 import { ServiceCard } from '@/features/services/components/ServiceCard';
 
@@ -11,7 +11,7 @@ import { ServiceCard } from '@/features/services/components/ServiceCard';
  * presentation, so a visitor can go straight from the homepage to a specific service page.
  */
 export function ServicesSection() {
-  const containerRef = useStaggerReveal();
+  const containerRef = useScrollReveal<HTMLDivElement>();
   const { categories, getServicesByCategory } = useServices();
 
   const displayServices = categories
@@ -42,7 +42,7 @@ export function ServicesSection() {
           className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4"
         >
           {displayServices.map(({ service, category }) => (
-            <div key={service.id} data-gsap-stagger-item className="h-full">
+            <div key={service.id} data-reveal="fade-up" className="h-full">
               <ServiceCard service={service} category={category} headingLevel="h3" />
             </div>
           ))}

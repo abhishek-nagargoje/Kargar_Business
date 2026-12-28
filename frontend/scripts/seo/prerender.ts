@@ -238,20 +238,11 @@ async function prerenderRoute(
   }
   await waitForHydration(page);
   await waitForData(page, routePath, lastAttempt);
-  // The font stylesheet swaps itself from rel=preload to rel=stylesheet on load (index.html).
+  // The font stylesheet switches itself from media=print to media=all on load (index.html).
   // Undo that in the saved HTML so visitors get the non-blocking form, not a baked blocking one.
   await page.evaluate((scripts) => {
-    document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('rel', 'preload'));
-    // GSAP scroll reveals set their hidden start state inline (opacity: 0) before the snapshot.
-    // Saved as-is, that content stays invisible until JS runs; the app re-applies it when it renders.
-    document.querySelectorAll<HTMLElement>('[data-gsap-reveal], [data-gsap-stagger-item]').forEach((el) => {
-      el.style.removeProperty('opacity');
-      el.style.removeProperty('transform');
-      el.style.removeProperty('translate');
-      el.style.removeProperty('rotate');
-      el.style.removeProperty('scale');
-      if (!el.getAttribute('style')?.trim()) el.removeAttribute('style');
-    });
+    document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('media', 'print'));
+    document.querySelector('main')?.setAttribute('data-prerendered', ''); // see index.css
     // Admin and recorder chunks are never needed to show a public page; Supabase loads after first paint.
     // Vite also adds preload links to the live page when it lazy-loads a chunk (e.g. the managed-image lookup
     // pulling in Supabase). Saved, they would make every visitor download those chunks up front.
@@ -281,7 +272,8 @@ async function prerenderRoute(
       link.setAttribute('imagesizes', hero.sizes);
       first.push(link);
     }
-    document.querySelector('meta[charset]')?.after(...first);
+    // After the viewport tag: before it, a phone sizes the image for a 980 px page and downloads the large file as well.
+    document.querySelector('meta[name="viewport"]')?.after(...first);
   }, Array.from(loadedScripts));
   const html = await page.content();
   mkdirSync(dirname(outFile), { recursive: true });

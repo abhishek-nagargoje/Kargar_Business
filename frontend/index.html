@@ -24,15 +24,16 @@
     <!-- Preload critical font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Non-render-blocking: preload + swap on load. scripts/seo/prerender.ts resets rel back to
-         "preload" before saving each page, so the static HTML never ships a blocking stylesheet.
+    <!-- Non-render-blocking, lowest priority: a print stylesheet that switches to "all" once loaded.
+         scripts/seo/prerender.ts switches it back before saving each page, so the static HTML never
+         ships a blocking stylesheet.
          Until Inter arrives, text uses "Inter Fallback" (metric-matched local Arial, index.css). -->
     <link
-      rel="preload"
-      as="style"
+      rel="stylesheet"
+      media="print"
       data-async-style
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
+      onload="this.onload=null;this.media='all'"
     />
     <noscript>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />

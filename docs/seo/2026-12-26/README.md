@@ -1,6 +1,6 @@
 # Pune SEO recovery, 26 December 2026
 
-**Status: branch `seo/pune-recovery-2026-12-26` is pushed and Vercel builds a preview from it. Not merged, not in production.** The live site is unchanged. The preview needs a Vercel login, so its pages have not been tested yet: see the last section of `TEST_RESULTS.md`.
+**Status: branch `seo/pune-recovery-2026-12-26` is pushed and Vercel builds a preview from it. Not merged, not in production.** The live site is unchanged. The preview needs a Vercel login with access to the team, so its pages have not been tested yet. Everything else was tested on the same code, built locally: see the last section of `TEST_RESULTS.md`.
 
 | File | Contents |
 |---|---|
@@ -35,6 +35,7 @@ H1s, descriptions, canonicals and page URLs did not change.
 - **Enquiry form:** one option renamed so warehouse and loading enquiries fit. The option ids, email routing and validation did not change.
 - **Page loading:** the homepage, main site pages, service hubs and `/resources` no longer go blank for a moment while the app starts.
 - **Privacy:** the enquiry form can be used only once the app has started. Before, a very early click on Send could have put the visitor's details in the page address, and early typing was lost.
+- **Speed, 28 December:** each page loads only its own text and code, phones get a smaller main image, unused styles are gone, and headlines no longer move when the font arrives. Mobile Lighthouse went from 59–90 to 85–98 on the six main pages.
 - **Analytics:** one new event, `contact_form_start`. It carries site paths only.
 - **Guards against regression:** a contract test pins all 33 titles, H1s and 36 aliases. The crawl fails if a title and H1 differ or an alias stops working.
 
@@ -62,7 +63,7 @@ H1s, descriptions, canonicals and page URLs did not change.
 - **Fastest:** promote the previous production deployment in Vercel.
 - **In Git:** revert the merge commit and push. `npm run build` regenerates `vercel.json` and the sitemap.
 - **Titles only:** revert `SEO.tsx`, `PuneLandingPage.tsx`, `route-inventory.ts`, `validate-metadata.ts` and the contract test together.
-- **Start-up change only:** revert `main.tsx` and `App.tsx` together.
+- **Start-up and speed changes:** revert the speed commit of 28 December as a whole. Its parts depend on each other.
 - Keep the 36 redirects in any partial rollback. They do no harm, and visitors may have used them.
 - There is no database change and no new environment variable.
 

@@ -9,7 +9,7 @@ import 'swiper/css/navigation';
 
 import { ReviewCard } from './ReviewCard';
 import { usePublicReviews } from '@/features/reviews/hooks';
-import { ReviewSkeleton } from './ui/ReviewSkeleton';
+import { ReviewsLoading } from './ui/ReviewSkeleton';
 import { ReviewDetailsModal } from './ReviewDetailsModal';
 import { useReviewModal } from '@/features/reviews/hooks/useReviewModal';
 import type { ReviewListParams } from '@/services/reviews.service';
@@ -36,13 +36,12 @@ function ReviewEmptyState({ onOpenForm }: { onOpenForm: () => void }) {
 // --- Main Carousel Component ---
 
 interface ReviewsCarouselProps {
-  inView: boolean;
   onOpenForm: () => void;
   params?: ReviewListParams;
 }
 
-export function ReviewsCarousel({ inView, onOpenForm, params }: ReviewsCarouselProps) {
-  const reviewsQuery = usePublicReviews(params ?? { sortBy: 'featured', fetchAll: true }, { enabled: inView });
+export function ReviewsCarousel({ onOpenForm, params }: ReviewsCarouselProps) {
+  const reviewsQuery = usePublicReviews(params ?? { sortBy: 'featured', fetchAll: true });
   const [swiper, setSwiper] = useState<SwiperCore | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -66,28 +65,18 @@ export function ReviewsCarousel({ inView, onOpenForm, params }: ReviewsCarouselP
     setActiveIndex(s.realIndex);
   }, []);
 
-  if (reviewsQuery.isLoading || !inView) {
-    return (
-      <div className="w-full max-w-[1440px] mx-auto px-[clamp(24px,4vw,80px)] py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[520px]">
-          <ReviewSkeleton />
-          <ReviewSkeleton />
-          <ReviewSkeleton />
-        </div>
-      </div>
-    );
-  }
+  if (reviewsQuery.isLoading) return <ReviewsLoading />;
 
   if (reviewsQuery.isError) {
     return (
       <div className="w-full max-w-[1440px] mx-auto px-6 py-8">
         <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-2xl border border-gray-100 shadow-sm min-h-[520px]">
-          <p className="text-red-500 mb-4">Failed to load reviews. Please try again.</p>
+          <p role="alert" className="text-red-500 mb-4">Failed to load reviews. Please try again.</p>
           <button
-            onClick={() => { void reviewsQuery.refetch(); }}
+            onClick={() => { window.location.reload(); }} // refetch cannot recover a file that failed to load
             className="flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md transition-colors"
           >
-            <RefreshCw size={16} /> Retry
+            <RefreshCw size={16} aria-hidden="true" /> Reload page
           </button>
         </div>
       </div>

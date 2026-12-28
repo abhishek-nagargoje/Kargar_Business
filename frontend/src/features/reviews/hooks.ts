@@ -1,13 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import {
-  fetchClientLogos,
-  fetchPublicReviews,
-  fetchReviewStats,
-  fetchServiceOptions,
-  submitPublicReview,
-  type ReviewListParams,
-} from '@/services/reviews.service';
+import type { ReviewListParams } from '@/services/reviews.service';
 import type { ReviewSubmissionPayload } from '@/types';
+
+// Brings in the 53 KB database library, so it is fetched with the first request and not before the page shows.
+const service = () => import('@/services/reviews.service');
 
 interface QueryStateOptions {
   enabled?: boolean;
@@ -24,7 +20,7 @@ export const reviewQueryKeys = {
 export function usePublicReviews(params: ReviewListParams = {}, options: QueryStateOptions = {}) {
   return useQuery({
     queryKey: reviewQueryKeys.list(params),
-    queryFn: () => fetchPublicReviews(params),
+    queryFn: async () => (await service()).fetchPublicReviews(params),
     enabled: options.enabled,
   });
 }
@@ -32,7 +28,7 @@ export function usePublicReviews(params: ReviewListParams = {}, options: QuerySt
 export function useReviewStats(options: QueryStateOptions = {}) {
   return useQuery({
     queryKey: reviewQueryKeys.stats,
-    queryFn: fetchReviewStats,
+    queryFn: async () => (await service()).fetchReviewStats(),
     enabled: options.enabled,
   });
 }
@@ -40,7 +36,7 @@ export function useReviewStats(options: QueryStateOptions = {}) {
 export function useServiceOptions(options: QueryStateOptions = {}) {
   return useQuery({
     queryKey: reviewQueryKeys.services,
-    queryFn: fetchServiceOptions,
+    queryFn: async () => (await service()).fetchServiceOptions(),
     enabled: options.enabled,
   });
 }
@@ -48,7 +44,7 @@ export function useServiceOptions(options: QueryStateOptions = {}) {
 export function useClientLogos(options: QueryStateOptions = {}) {
   return useQuery({
     queryKey: reviewQueryKeys.clientLogos,
-    queryFn: fetchClientLogos,
+    queryFn: async () => (await service()).fetchClientLogos(),
     enabled: options.enabled,
   });
 }
@@ -57,7 +53,7 @@ export function useSubmitReview() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: ReviewSubmissionPayload) => submitPublicReview(payload),
+    mutationFn: async (payload: ReviewSubmissionPayload) => (await service()).submitPublicReview(payload),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: reviewQueryKeys.all });
     },

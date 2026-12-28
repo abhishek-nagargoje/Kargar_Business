@@ -79,6 +79,9 @@ async function main() {
         const raw = rawInfo(html);
         const stylesFirst = html.lastIndexOf('<link rel="stylesheet" crossorigin') < html.indexOf('<script type="module"') && !/<link rel="modulepreload"(?![^>]*fetchpriority="low")/.test(html);
         record({ test: 'styles load before scripts', path, width, pass: stylesFirst, detail: stylesFirst ? 'ok' : 'a page stylesheet follows the app script, or a script preload is not low priority' });
+        const imagePreload = html.indexOf('imagesrcset=');
+        const sizedForPhone = imagePreload < 0 || html.indexOf('name="viewport"') < imagePreload;
+        record({ test: 'main image preload follows the viewport tag', path, width, pass: sizedForPhone, detail: sizedForPhone ? 'ok' : 'phones would download the image twice' });
         await page.goto(baseUrl + path, { waitUntil: 'load' });
         await page.waitForTimeout(600);
         const after = await headInfo(page);
@@ -88,6 +91,8 @@ async function main() {
         record({ test: 'no console/page errors', path, width, pass: errors.length === 0, detail: errors.join(' | ') || 'none' });
         const headOk = raw.title === after.title && raw.canonical === after.canonical && raw.h1 === after.h1 && after.h1Count === 1 && !/noindex/i.test(after.robots);
         record({ test: 'raw = rendered (title, canonical, h1, indexable)', path, width, pass: headOk, detail: headOk ? 'match' : `raw ${JSON.stringify(raw)} vs after ${JSON.stringify(after)}` });
+        // Lay out the skipped sections too (content-visibility in index.css), or their overflow stays hidden.
+        await page.addStyleTag({ content: '* { content-visibility: visible !important; }' });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         record({ test: 'no horizontal overflow', path, width, pass: overflow <= 0, detail: `${overflow}px` });
         // body clips horizontally, so a too-wide button never shows up as page overflow.
@@ -121,6 +126,8 @@ async function main() {
       await page.waitForTimeout(600);
       const security = await headInfo(page);
       record({ test: 'client navigation updates head', path: '/ -> /security-services-pune', width: 1440, pass: security.canonical.endsWith('/security-services-pune') && security.h1 !== home.h1 && security.title !== home.title, detail: JSON.stringify(security) });
+      const focus = await page.evaluate(() => document.activeElement?.tagName ?? '');
+      record({ test: 'client navigation moves focus to the new heading', path: '/security-services-pune', width: 1440, pass: focus === 'H1', detail: focus });
       await page.goBack();
       await page.waitForTimeout(600);
       const back = await headInfo(page);
@@ -133,6 +140,51 @@ async function main() {
       await page.waitForTimeout(600);
       const reloaded = await headInfo(page);
       record({ test: 'refresh keeps page', path: '/security-services-pune', width: 1440, pass: reloaded.canonical === security.canonical && reloaded.h1 === security.h1, detail: JSON.stringify(reloaded) });
+      await context.close();
+    }
+
+    // In-page links must land on their section although the sections above it may not be laid out yet.
+    for (const width of [390, 1440]) {
+      for (const [path, hash] of [['/', '#recognition'], ['/', '#services'], ['/housekeeping-services-pune', '#compare-staffing'], ['/sectors', '#manufacturing']] as const) {
+        const { context, page } = await open(width);
+        await page.goto(baseUrl + path, { waitUntil: 'load' });
+        await page.waitForTimeout(1500);
+        await page.locator(`main a[href="${hash}"]`).first().click();
+        await page.waitForTimeout(1500);
+        const top = await page.evaluate((id) => Math.round(document.getElementById(id)?.getBoundingClientRect().top ?? NaN), hash.slice(1));
+        record({ test: 'in-page link lands on its section', path: path + hash, width, pass: top >= -5 && top <= 200, detail: `${top}px from the top` });
+        await context.close();
+      }
+    }
+
+    // Sections skipped at first (index.css) must have their real height once the app runs, or taps miss.
+    {
+      const { context, page } = await open(390);
+      await page.goto(`${baseUrl}/`, { waitUntil: 'commit' });
+      await page.waitForSelector('main[data-prerendered]');
+      await page.waitForSelector('main:not([data-prerendered])');
+      const skipped = await page.evaluate(() => Array.from(document.querySelectorAll('main > *, footer')).filter((el) => getComputedStyle(el).contentVisibility !== 'visible').length);
+      record({ test: 'no skipped sections once the app runs', path: '/', width: 390, pass: skipped === 0, detail: `${skipped} skipped` });
+      await context.close();
+    }
+
+    // The review code loads late. If that fails once, the visitor sees a message and can recover.
+    {
+      const { context, page } = await open(1440);
+      let blocked = true;
+      await page.route(/reviews\.service-/, (route) => (blocked ? route.abort() : route.continue()));
+      await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
+      await page.waitForSelector('main:not([data-prerendered])');
+      await page.locator('#trusted-clients-heading').scrollIntoViewIfNeeded();
+      const alert = page.getByText('Client logos could not be loaded.');
+      const shown = await alert.waitFor({ timeout: 15_000 }).then(() => true, () => false);
+      blocked = false;
+      if (shown) await Promise.all([page.waitForEvent('load'), page.locator('[aria-labelledby="trusted-clients-heading"] button').click()]);
+      await page.waitForSelector('main:not([data-prerendered])');
+      await page.locator('#trusted-clients-heading').scrollIntoViewIfNeeded();
+      await page.waitForTimeout(2500);
+      const recovered = !(await alert.isVisible());
+      record({ test: 'failed review file: message, then recovery', path: '/', width: 1440, pass: shown && recovered, detail: `shown ${shown}, recovered ${recovered}` });
       await context.close();
     }
 

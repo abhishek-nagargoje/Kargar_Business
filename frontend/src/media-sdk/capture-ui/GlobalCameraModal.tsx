@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { SharedCameraModal } from './SharedCameraModal';
+import React, { lazy, Suspense, useEffect, useState } from 'react';
 import { ImageAcquisitionService, type ImageAcquisitionOptions } from '../capture-core/services/ImageAcquisitionService';
+
+/** Loaded on the first camera request: this component is on every page, the camera code is not needed there. */
+const SharedCameraModal = lazy(() => import('./SharedCameraModal').then((m) => ({ default: m.SharedCameraModal })));
 
 export const GlobalCameraModal: React.FC = () => {
   const [request, setRequest] = useState<{ options: ImageAcquisitionOptions; resolve: (file: File | null) => void } | null>(null);
@@ -29,10 +31,12 @@ export const GlobalCameraModal: React.FC = () => {
   };
 
   return (
-    <SharedCameraModal 
-      isOpen={true}
-      onPhotoTaken={handlePhotoTaken}
-      onClose={handleClose}
-    />
+    <Suspense>
+      <SharedCameraModal
+        isOpen={true}
+        onPhotoTaken={handlePhotoTaken}
+        onClose={handleClose}
+      />
+    </Suspense>
   );
 };

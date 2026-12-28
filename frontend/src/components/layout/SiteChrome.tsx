@@ -6,7 +6,7 @@ import { SocialLinks } from '@/components/ui/SocialLinks';
 import { useBusinessPhone } from '@/hooks/useBusinessPhone';
 import { contactDetails, telHref } from '@/config/contact';
 import { useContactNavigation } from '@/features/services/hooks/useContactNavigation';
-import { clusters, footerClusterPages, punePagesByPath } from '@/features/pune-landing/config/punePages';
+import { clusters, footerClusterPages, punePagesByPath } from '@/features/pune-landing/config/pageIndex';
 import { serviceCategories } from '@/features/services/config';
 
 /**

@@ -69,7 +69,7 @@ function currentTimestamp(): number {
 }
 
 export function ReviewSubmissionForm() {
-  const { data: services, isLoading: servicesLoading } = useServiceOptions();
+  const { data: services, isLoading: servicesLoading, isError: servicesFailed } = useServiceOptions();
   const submitReview = useSubmitReview();
   const { upload, cancelUpload, progress, isUploading, isRetrying, error: uploadError } = useUploadProgress();
   const [fileError, setFileError] = useState<string | null>(null);
@@ -294,7 +294,7 @@ export function ReviewSubmissionForm() {
         <Select 
           label="Service Used" 
           required 
-          error={errors.serviceId?.message} 
+          error={errors.serviceId?.message ?? (servicesFailed ? 'Services could not be loaded. Please reload the page.' : undefined)} 
           disabled={servicesLoading}
           options={serviceOptions.map(s => ({ label: s.name, value: s.id }))}
           placeholder="Select service"

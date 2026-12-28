@@ -3,11 +3,11 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { clusterPages, clusters } from '../config/punePages';
+import { clusterPages, clusters } from '../config/pageIndex';
 
 /**
  * Hub link block into the Pune topic clusters: one column per cluster, pillar page first with
- * its summary, then every supporting page. Generated from `config/punePages.ts`, so a new page
+ * its summary, then every supporting page. Generated from the page configs, so a new page
  * is linked from the homepage and /services automatically — no separate link list to maintain.
  */
 export function PuneServicesLinksSection({ heading = 'Facility Services Across Pune', note }: { heading?: string; note?: ReactNode }) {

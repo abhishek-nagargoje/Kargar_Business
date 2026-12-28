@@ -4,7 +4,7 @@ import { HelmetProvider } from 'react-helmet-async';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'react-hot-toast';
 import { BrowserRouter } from 'react-router';
-import App, { preloadPage } from './App';
+import App, { preloadOtherPages, preloadPage } from './App';
 import { initGoogleTag } from '@/lib/analytics';
 import { exposeDataState, isPrerendering } from '@/lib/prerender';
 import '@/styles/index.css';
@@ -76,3 +76,10 @@ void preloadPage(window.location.pathname).then(() => {
   const root = createRoot(rootElement);
   startTransition(() => { root.render(app); });
 });
+
+// Not while prerendering: the saved page would then preload every other page's code.
+if (!isPrerendering) {
+  const preload = () => { void preloadOtherPages(); };
+  if (document.readyState === 'complete') preload();
+  else window.addEventListener('load', preload, { once: true });
+}

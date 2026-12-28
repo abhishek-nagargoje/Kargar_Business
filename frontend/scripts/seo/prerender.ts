@@ -215,11 +215,11 @@ async function prerenderRoute(
   // vite preview falls back to dist/index.html, which this script overwrites with the first prerendered
   // route. Always answer the document request with the original shell so no route starts from another
   // route's HTML (its markup and preload hints).
+  // Never page.unroute() here: it can drop a code chunk that is still downloading, and the page stays blank.
   await page.route(url, (route) => route.request().resourceType() === 'document'
     ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: shellHtml })
     : route.continue());
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
-  await page.unroute(url);
   const reachedIdle = await page
     .waitForLoadState('networkidle', { timeout: 30000 })
     .then(() => true)

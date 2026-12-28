@@ -175,3 +175,4 @@ Mobile Lighthouse, same method as the third round, median of three:
 - When camera permission was refused, the photo window had no working Close button.
 - Space on a focused button in the video window could start a recording.
 - The automatic build check failed on `main` because the site could not be built without database settings. This branch builds without them.
+- The build could save no page at random, because request interception was switched off while page code was still downloading. Forced timing: 8 of 64 loads stayed blank before the fix, 0 of 69 after. It affected builds only, never visitors.

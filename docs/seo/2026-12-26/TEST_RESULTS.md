@@ -217,3 +217,34 @@ The first four are also in production.
 
 - **Brand orange `#ff5a0a` on white, and white on it:** contrast 3.12 to 1, the standard asks for 4.5 to 1. It is the same in production. A change of the brand colour is the owner's decision.
 - **Preview pages, real phones, screen readers and field data:** not tested.
+
+## Sixth round, validation library and indexability, 28 December 2026
+
+Zod went from 3.25.76 to 4.6.7 and `@hookform/resolvers` from 3.10.0 to 5.9.2. No other package changed. Enquiries were answered by mocks. No enquiry or review was sent.
+
+| Check | Result |
+|---|---|
+| `npm audit --omit=dev` | 0 advisories. The last one was in Zod |
+| 2,651 inputs judged by both Zod versions, the six forms that use it and the enquiry address | 2 differ: a malformed enquiry ID and an impossibly large start time are now refused. The site cannot send either |
+| Unit and contract tests, type check, lint | 32 of 32, passed, 0 errors |
+| Rendering | 1,021 of 1,021 |
+| Enquiry journey with mocks | 157 of 157 |
+| Reviews | 35 of 35. New: the review text has a label and its own error, and faulty input gets plain messages |
+| Strict crawl | 119 URLs, 54 indexable, 0 critical, 0 high |
+| Built pages compared with the fifth round | 56 of 56 the same, apart from script file names. Sitemap and robots.txt are the same |
+| Form library | 13 KB larger when compressed. Only the review form and the admin pages load it |
+
+### Can noindex reach production?
+
+| Check | Result |
+|---|---|
+| Live site, 54 sitemap pages | 54 say index, none sends `X-Robots-Tag` |
+| Preview address | Sends `X-Robots-Tag: noindex`. Vercel adds it there, the website does not |
+| Sources of noindex in the code | The 404 page, the admin area and the sitemap file itself. None depends on the environment |
+| Planted faults: noindex in a page, noindex as a header for all pages, a foreign canonical | `validate-sitemap` stopped each one. It is part of `npm run build`, so Vercel would not release such a build |
+
+After a release, run `npm run seo:validate-sitemap -- --url https://www.kargarbusinessservices.com`. It takes a few seconds.
+
+### Problem found and fixed
+
+- In the review form, the review text box was not linked to its label or its error message. Screen readers read only the placeholder. This is also in production.

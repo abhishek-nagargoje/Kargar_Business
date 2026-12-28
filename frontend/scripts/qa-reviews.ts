@@ -138,6 +138,16 @@ try {
       await page.getByRole('button', { name: 'Close recorder' }).click();
       await page.waitForTimeout(700);
       check('camera refused: the review form is still open', (await dialogState(page)).count === 1, `${(await dialogState(page)).count} dialog(s) left`);
+
+      // Faulty input: every message is ours, not the validation library's, and belongs to its field.
+      await page.getByLabel('Full Name').fill('x'.repeat(121));
+      await page.getByRole('button', { name: /submit/i }).click();
+      const text = page.getByRole('textbox', { name: 'Your Review' });
+      await page.locator('[role="dialog"] [aria-invalid="true"]').first().waitFor();
+      const errors = await page.locator('[role="dialog"] .text-red-500').allTextContents();
+      const described = await text.evaluate((el) => document.getElementById(el.getAttribute('aria-describedby') ?? '')?.textContent ?? 'none');
+      check('review form: the review text has a label and its own error', described === 'Review must be at least 40 characters', described);
+      check('review form: too long and empty fields get plain messages', errors.includes('Use 120 characters or fewer') && !errors.some((e) => /expected|invalid input|too big/i.test(e)), errors.filter((e) => e !== '*').join(' | '));
     })(),
     (async () => {
       const page = await open(browser, baseUrl);

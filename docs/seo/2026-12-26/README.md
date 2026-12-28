@@ -38,7 +38,7 @@ H1s, descriptions, canonicals and page URLs did not change.
 - **Speed, 28 December:** each page loads only its own text and code, phones get a smaller main image, unused styles are gone, and headlines no longer move when the font arrives. Mobile Lighthouse went from 59–90 to 85–98 on the six main pages.
 - **Buyer questions, 28 December:** ten service pages gained a short table, card or answer where a buyer question had none, such as who handles what at an STP plant, or what happens when a guard is absent. They use only facts the site already stated. Seven checklists in five guides can be printed on their own.
 - **Reviews, 28 December:** the camera windows open in front of the review form, keep keyboard focus and close without losing the review. The moving reviews and client logos have a pause button.
-- **Keyboard use, 28 December:** the small-screen menu, the review arrows and the review windows work fully by keyboard, and the sticky header no longer hides focused links.
+- **Keyboard use, 28 December:** the small-screen menu, the review arrows and the review windows work fully by keyboard, and the sticky header no longer hides focused links. The review text box is linked to its label and error message.
 - **Automatic checks:** GitHub now also runs the unit tests, and runs all checks on `seo/` branches.
 - **Analytics:** one new event, `contact_form_start`. It carries site paths only.
 - **Guards against regression:** a contract test pins all 33 titles, H1s and 36 aliases. The crawl fails if a title and H1 differ or an alias stops working.

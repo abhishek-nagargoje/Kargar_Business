@@ -157,6 +157,54 @@ async function main() {
       }
     }
 
+    // Tabbing backwards must not hide the focused item under the sticky header.
+    for (const path of ['/contact-us', '/housekeeping-services-pune']) {
+      const { context, page } = await open(1280);
+      await page.emulateMedia({ reducedMotion: 'reduce' }); // else positions are read while the page still scrolls
+      await page.goto(baseUrl + path, { waitUntil: 'load' });
+      await page.waitForSelector('main:not([data-prerendered])');
+      await page.locator('footer a').first().focus();
+      const hidden: string[] = [];
+      for (let i = 0; i < 60; i++) {
+        await page.keyboard.press('Shift+Tab');
+        const covered = await page.evaluate(() => {
+          const el = document.activeElement;
+          const header = document.querySelector('.kb-header');
+          if (!el || !header || !el.closest('main')) return '';
+          return el.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom ? (el.textContent || el.tagName).slice(0, 30) : '';
+        });
+        if (covered) hidden.push(covered);
+      }
+      record({ test: 'focused items stay below the header', path, width: 1280, pass: hidden.length === 0, detail: hidden.join(' | ') || 'none hidden' });
+      await context.close();
+    }
+
+    // Small-screen menu: usable by keyboard, and a tap on a link still opens the page.
+    {
+      const { context, page } = await open(390);
+      await page.goto(`${baseUrl}/housekeeping-services-pune`, { waitUntil: 'load' });
+      await page.waitForSelector('main:not([data-prerendered])');
+      const toggle = page.getByRole('button', { name: 'Toggle navigation' });
+      const state = () => page.evaluate(() => ({ open: document.querySelector('.kb-mobile')?.getAttribute('aria-expanded'), focus: document.activeElement?.textContent || document.activeElement?.getAttribute('aria-label'), header: !!document.activeElement?.closest('header') }));
+      const menu = (test: string, pass: boolean, detail: unknown) => { record({ test: `menu: ${test}`, path: '/housekeeping-services-pune', width: 390, pass, detail: JSON.stringify(detail) }); };
+      await toggle.focus();
+      await page.keyboard.press('Enter');
+      let now = await state();
+      menu('opening moves focus to the first link', now.open === 'true' && now.focus === 'Home', now);
+      await page.keyboard.press('Escape');
+      now = await state();
+      menu('Escape closes it and returns to the button', now.open === 'false' && now.focus === 'Toggle navigation', now);
+      await page.keyboard.press('Enter');
+      for (let i = 0; i < 12 && (await state()).header; i++) await page.keyboard.press('Tab');
+      now = await state();
+      menu('tabbing out of the header closes it', now.open === 'false' && !now.header, now);
+      await toggle.click();
+      await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Contact Us' }).click();
+      await page.waitForURL('**/contact-us');
+      menu('a link opens its page', (await state()).open === 'false', page.url());
+      await context.close();
+    }
+
     // Sections skipped at first (index.css) must have their real height once the app runs, or taps miss.
     {
       const { context, page } = await open(390);

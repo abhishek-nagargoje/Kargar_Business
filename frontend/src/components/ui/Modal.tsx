@@ -40,7 +40,6 @@ export function Modal({
 }: ModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   // Handle escape key + Tab-cycle focus trap
   useEffect(() => {
@@ -62,20 +61,16 @@ export function Modal({
 
   // Lock body scroll when open; move focus into the dialog on open and back to the
   // triggering element on close, so keyboard/screen-reader users never lose their place.
+  // In the cleanup, because some callers remove the whole dialog instead of setting isOpen to false.
   useEffect(() => {
-    if (isOpen) {
-      lastFocusedRef.current = document.activeElement as HTMLElement | null;
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => {
-        contentRef.current?.focus();
-      }, 100);
-    } else {
-      document.body.style.overflow = '';
-      lastFocusedRef.current?.focus();
-      lastFocusedRef.current = null;
-    }
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    const timer = setTimeout(() => { contentRef.current?.focus(); }, 100);
     return () => {
+      clearTimeout(timer);
       document.body.style.overflow = '';
+      opener?.focus();
     };
   }, [isOpen]);
 

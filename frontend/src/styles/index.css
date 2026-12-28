@@ -356,6 +356,11 @@
   scroll-margin-top: 132px;
 }
 
+/* Tabbing backwards must not leave the focused item hidden under the sticky header. */
+main :where(a, button, input, select, textarea, summary, [tabindex]) {
+  scroll-margin-top: 132px;
+}
+
 .kargar-site * {
   letter-spacing: 0;
 }

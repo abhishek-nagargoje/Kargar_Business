@@ -9,6 +9,9 @@ export interface SharedCameraCaptureProps {
   className?: string;
 }
 
+/** The pressed button is about to disappear: hand its focus to the dialog, not to the page behind it. */
+const focusDialog = () => { document.activeElement?.closest<HTMLElement>('[role="dialog"]')?.focus(); };
+
 export const SharedCameraCapture: React.FC<SharedCameraCaptureProps> = ({
   onCapture,
   onClose,
@@ -56,6 +59,7 @@ export const SharedCameraCapture: React.FC<SharedCameraCaptureProps> = ({
     try {
       const blob = await capturePhoto(videoRef.current);
       const url = URL.createObjectURL(blob);
+      focusDialog();
       setCapturedBlob(blob);
       setCapturedPreviewUrl(url);
     } catch (e) {
@@ -64,6 +68,7 @@ export const SharedCameraCapture: React.FC<SharedCameraCaptureProps> = ({
   }, [state, capturePhoto]);
 
   const handleRetake = useCallback(() => {
+    focusDialog();
     if (capturedPreviewUrl) {
       URL.revokeObjectURL(capturedPreviewUrl);
     }

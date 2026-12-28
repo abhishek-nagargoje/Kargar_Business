@@ -16,6 +16,8 @@ const EMAILJS_ENDPOINT = 'https://api.emailjs.com/api/v1.0/email/send';
 const EMAILJS_TIMEOUT_MS = 10_000;
 /** A human needs at least this long to fill the form; faster submissions are treated as bots. */
 const MIN_FILL_MS = 3_000;
+/** The largest enquiry the form can send is about 13,000 characters. Bigger bodies are never parsed. */
+const MAX_BODY_CHARS = 50_000;
 
 // ---------------------------------------------------------------------------
 // Validation
@@ -243,7 +245,9 @@ export async function handleEnquiry(request: Request, env: Env = process.env, fe
   let body: unknown;
   try {
     if (!(request.headers.get('content-type') ?? '').includes('application/json')) throw new Error('content-type');
-    body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_CHARS) throw new Error('too large');
+    body = JSON.parse(raw);
   } catch {
     return json({ ok: false, error: 'invalid' }, 400);
   }

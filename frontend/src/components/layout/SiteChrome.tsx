@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { ArrowRight, Clock, Mail, Menu, Phone, X } from 'lucide-react';
 import { BrandLogo } from '@/components/ui/BrandLogo';
@@ -41,13 +41,22 @@ function isActiveRoute(currentPath: string, href: string) {
 
 export function Header({ activePath }: { activePath: string }) {
   const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  // The menu sits before its button in the page, so without this Tab would go to the page under the open menu.
+  useEffect(() => { if (isOpen) menuRef.current?.querySelector('a')?.focus(); }, [isOpen]);
   const contactPage = activePath === '/contact' || activePath === '/contact-us';
   const { navigateToContact, contactHref } = useContactNavigation();
   const topbarPhone = useBusinessPhone(contactPage ? '+91 78218 44591' : '+91-7821844591');
   const navPhone = useBusinessPhone('+91-7821844591');
 
   return (
-    <header className="kb-header">
+    <header
+      className="kb-header"
+      onKeyDown={(e) => { if (isOpen && e.key === 'Escape') { setIsOpen(false); toggleRef.current?.focus(); } }}
+      // No relatedTarget means a tap or a window switch, not Tab: closing then would lose the tap in Safari.
+      onBlur={(e) => { if (isOpen && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setIsOpen(false); }}
+    >
       <a href="#main-content" className="kb-skip-link">Skip to main content</a>
       <div className="kb-topbar">
         <div className="kb-container kb-topbar__inner">
@@ -71,11 +80,12 @@ export function Header({ activePath }: { activePath: string }) {
             <BrandLogo />
           </a>
 
-          <nav className={`kb-menu ${isOpen ? 'is-open' : ''}`} aria-label="Main navigation">
+          <nav ref={menuRef} className={`kb-menu ${isOpen ? 'is-open' : ''}`} aria-label="Main navigation">
             {navItems.map((item) => (
               <div className="kb-menu__item" key={item.label}>
                 <Link
                   className={isActiveRoute(activePath, item.href) ? 'is-active' : undefined}
+                  aria-current={activePath === item.href ? 'page' : undefined}
                   to={item.href}
                   onClick={() => { setIsOpen(false); }}
                 >
@@ -100,6 +110,7 @@ export function Header({ activePath }: { activePath: string }) {
               <ArrowRight size={18} />
             </Link>
             <button
+              ref={toggleRef}
               className="kb-mobile"
               type="button"
               aria-label="Toggle navigation"
@@ -172,7 +183,6 @@ export function Footer() {
             <div
               onDoubleClick={() => navigate('/admin/login')}
               className="cursor-pointer select-none max-w-[220px] sm:max-w-[250px] w-full bg-white p-2.5 rounded-lg shadow-sm"
-              aria-label="KARGAR Admin Portal Trigger"
             >
               <BrandLogo className="w-full h-auto" />
             </div>

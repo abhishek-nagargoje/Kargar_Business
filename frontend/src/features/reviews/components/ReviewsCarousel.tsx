@@ -118,7 +118,6 @@ export function ReviewsCarousel({ onOpenForm, params }: ReviewsCarouselProps) {
             type="button"
             className="kb-swiper-prev absolute left-[2%] lg:left-0 top-1/2 -translate-y-1/2 z-(--z-controls) w-14 h-14 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-md shadow-(--shadow-float) border border-gray-100 text-gray-700 hover:scale-110 hover:text-(--text-accent) transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
             aria-label="Previous review"
-            onClick={() => swiper?.slidePrev()}
           >
             <ChevronLeft size={24} />
           </button>
@@ -127,7 +126,6 @@ export function ReviewsCarousel({ onOpenForm, params }: ReviewsCarouselProps) {
             type="button"
             className="kb-swiper-next absolute right-[2%] lg:right-0 top-1/2 -translate-y-1/2 z-(--z-controls) w-14 h-14 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-md shadow-(--shadow-float) border border-gray-100 text-gray-700 hover:scale-110 hover:text-(--text-accent) transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
             aria-label="Next review"
-            onClick={() => swiper?.slideNext()}
           >
             <ChevronRight size={24} />
           </button>
@@ -143,6 +141,7 @@ export function ReviewsCarousel({ onOpenForm, params }: ReviewsCarouselProps) {
             centeredSlides={true}
             loop={reviews.length >= 6}
             grabCursor
+            a11y={{ prevSlideMessage: 'Previous review', nextSlideMessage: 'Next review' }}
             navigation={{
               prevEl: '.kb-swiper-prev',
               nextEl: '.kb-swiper-next',

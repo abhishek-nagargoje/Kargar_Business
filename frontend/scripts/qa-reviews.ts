@@ -18,7 +18,7 @@ function check(name: string, pass: boolean, actual: unknown) {
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}  — ${String(actual)}`);
 }
 
-async function open(browser: Browser, baseUrl: string, options: BrowserContextOptions = {}): Promise<Page> {
+async function open(browser: Browser, baseUrl: string, options: BrowserContextOptions = {}, maxReviews?: number): Promise<Page> {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options })).newPage();
   page.setDefaultTimeout(10_000);
   await page.addInitScript('globalThis.__name = (fn) => fn'); // tsx adds this helper to functions sent to the page
@@ -28,6 +28,14 @@ async function open(browser: Browser, baseUrl: string, options: BrowserContextOp
     const data = request.url().includes('supabase.co');
     return request.method() === 'GET' && (local || data) ? route.continue() : request.method() === 'OPTIONS' ? route.continue() : route.abort();
   });
+  if (maxReviews) {
+    await page.route(/supabase\.co\/rest\/v1\/.*review/, async (route) => {
+      if (route.request().method() !== 'GET') return route.fallback();
+      const response = await route.fetch();
+      const rows: unknown = await response.json();
+      return route.fulfill({ response, json: Array.isArray(rows) ? rows.slice(0, maxReviews) : rows });
+    });
+  }
   await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
   await page.waitForSelector('main:not([data-prerendered])');
   for (let i = 0; i < 20 && !(await page.locator('.kb-swiper-next').count()); i++) {
@@ -49,6 +57,31 @@ const dialogState = (page: Page) =>
     };
     return { focus: name(document.activeElement), visible: name(document.elementFromPoint(innerWidth / 2, innerHeight / 2)), count: document.querySelectorAll('[role="dialog"]').length };
   });
+
+/** One press moves one review, and every review opens without a mouse. */
+async function carouselByKeyboard(page: Page, label: string) {
+  const position = () => page.evaluate(() => [...document.querySelectorAll('.kb-swiper-pagination .swiper-pagination-bullet')].findIndex((b) => b.classList.contains('swiper-pagination-bullet-active')));
+  const names = await page.evaluate(() => ['.kb-swiper-prev', '.kb-swiper-next'].map((s) => document.querySelector(s)?.getAttribute('aria-label')));
+  check(`${label}: arrow names`, names.join() === 'Previous review,Next review', names.join(', '));
+  const icons = await page.locator('.kb-swiper-next svg').count();
+  check(`${label}: one icon in the arrow`, icons === 1, icons);
+  const before = await position();
+  await page.locator('.kb-swiper-next').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(900);
+  check(`${label}: one press moves one review`, (await position()) === before + 1, `${before} to ${await position()}`);
+  const cards = await page.locator('.swiper-slide article').count();
+  const buttons = page.getByRole('button', { name: /^Read more from / });
+  check(`${label}: every review has a button`, cards > 0 && (await buttons.count()) === cards, `${await buttons.count()} of ${cards}`);
+  await page.locator('.swiper-slide-active').getByRole('button', { name: /^Read more/ }).focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(700);
+  check(`${label}: Enter opens the review`, /^Review by /.test((await dialogState(page)).focus), (await dialogState(page)).focus);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(700);
+  const focused = await page.evaluate(() => document.activeElement?.textContent ?? '');
+  check(`${label}: Escape returns to the button`, focused.startsWith('Read more'), `"${focused.slice(0, 40)}"`);
+}
 
 /** Opens a camera dialog from the review form and checks that it behaves as the top dialog. */
 async function cameraDialog(page: Page, label: string, openerName: RegExp, dialogName: RegExp) {
@@ -130,7 +163,9 @@ try {
     (async () => {
       const page = await open(browser, baseUrl, { reducedMotion: 'reduce' });
       check('reduced motion: nothing moves, so no pause buttons', (await page.getByRole('button', { name: /^(Pause|Play) (reviews|client logos)$/ }).count()) === 0, `${await page.getByRole('button', { name: /^(Pause|Play) / }).count()} buttons`);
+      await carouselByKeyboard(page, 'reviews, all');
     })(),
+    carouselByKeyboard(await open(browser, baseUrl, { reducedMotion: 'reduce' }, 4), 'reviews, only 4'),
   ]);
 } finally {
   await Promise.all([browser.close(), denied.close()]);

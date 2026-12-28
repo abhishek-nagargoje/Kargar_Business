@@ -35,13 +35,6 @@ export function ReviewDetailsModal({
 }: ReviewDetailsModalProps) {
   if (!review) return null;
 
-  console.log('--- DEBUG REVIEW DETAILS MODAL ---', {
-    profileImage: review.profileImage,
-    companyLogo: review.companyLogo,
-    galleryImages: review.images,
-    videoUrl: review.videoUrl
-  });
-
   const images = review.images ?? [];
   const companyName = review.companyName.trim() ? review.companyName : 'Unknown Company';
   const customerName = review.customerName.trim() ? review.customerName : 'Anonymous';

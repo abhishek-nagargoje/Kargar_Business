@@ -176,3 +176,44 @@ Mobile Lighthouse, same method as the third round, median of three:
 - Space on a focused button in the video window could start a recording.
 - The automatic build check failed on `main` because the site could not be built without database settings. This branch builds without them.
 - The build could save no page at random, because request interception was switched off while page code was still downloading. Forced timing: 8 of 64 loads stayed blank before the fix, 0 of 69 after. It affected builds only, never visitors.
+
+## Fifth round, final readiness check, 28 December 2026
+
+Local production build. Enquiries were answered by mocks and the camera was simulated. No enquiry or review was sent.
+
+| Check | Result |
+|---|---|
+| Unit and contract tests, type check, lint | 32 of 32, passed, 0 errors |
+| Rendering | 1,021 of 1,021. New: small-screen menu by keyboard, and focused items never hidden under the sticky header |
+| Enquiry journey with mocks | 157 of 157 |
+| Reviews, `scripts/qa-reviews.ts` | 33 of 33. New: one press moves one review, and every review opens and closes by keyboard |
+| Strict crawl | 119 URLs, 54 indexable, 0 critical, 0 high |
+| Automatic accessibility scan (axe), 54 pages at 390 and 1280 px | No critical issue. One serious: contrast of the brand orange, see below |
+| Old addresses from Search Console exports, earlier sitemaps and earlier redirects | 103 of 103 end on a working page. On the live site 36 answer 404 |
+| Build compared with the live site, 54 pages | No page is shorter. No lost link, image or structured data type. H1s and descriptions are the same |
+| Overlap between pages | 54 different titles, H1s and descriptions. The closest pair shares about half of its wording: `/facility-maintenance-services-pune` and `/services/hard-services` |
+
+Mobile Lighthouse, same method as before, median of three:
+
+| Page | Score | LCP | CLS |
+|---|---|---|---|
+| Homepage, two sets | 77 and 78 (70 to 81) | 2.9 s | 0 |
+| `/housekeeping-services-pune` | 88 | 2.7 s | 0 |
+| `/contact-us` | 96 | 2.4 s | 0 |
+
+The homepage score was 87 in the fourth round. LCP and code size are the same. The computer was slower this time (its own speed index was 1,125 to 1,870, earlier 2,310 to 2,450), and that raises the blocked time in the score. The two builds were not measured in turn, so this is the likely reason, not a proven one.
+
+### Problems found and fixed
+
+- On desktop, tabbing backwards left focused links hidden under the sticky header.
+- The small-screen menu did not take keyboard focus, and Escape did not close it.
+- One press on a review arrow could move two reviews. Short reviews had no button to open them by keyboard.
+- Closing a review window lost the keyboard position. The same applied to two admin windows.
+- `react-router` and `swiper` were updated to versions without known advisories. The enquiry address now refuses a body over 50,000 characters before it reads it.
+
+The first four are also in production.
+
+### Still open
+
+- **Brand orange `#ff5a0a` on white, and white on it:** contrast 3.12 to 1, the standard asks for 4.5 to 1. It is the same in production. A change of the brand colour is the owner's decision.
+- **Preview pages, real phones, screen readers and field data:** not tested.

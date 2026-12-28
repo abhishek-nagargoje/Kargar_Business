@@ -1,4 +1,3 @@
-import { useState, useRef, useEffect } from 'react';
 import { clsx } from 'clsx';
 import type { PublicReview } from '@/types';
 import { Avatar } from '@/components/ui/Avatar';
@@ -36,9 +35,6 @@ export interface ReviewCardProps {
 }
 
 export function ReviewCard({ review, isActive, onReadMore }: ReviewCardProps) {
-  const [isClamped, setIsClamped] = useState(false);
-  const textRef = useRef<HTMLParagraphElement>(null);
-
   // Normalize data for fallbacks
   const companyName = review.companyName.trim() ? review.companyName : 'Unknown Company';
   const customerName = review.customerName.trim() ? review.customerName : 'Anonymous';
@@ -46,24 +42,6 @@ export function ReviewCard({ review, isActive, onReadMore }: ReviewCardProps) {
   
   // Safe rating normalization
   const safeRating = Math.max(1, Math.min(5, review.rating));
-
-  useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-
-    // Use ResizeObserver for robust layout measurement
-    const observer = new ResizeObserver(() => {
-      // scrollHeight strictly greater than clientHeight means visual truncation
-      if (el.scrollHeight > el.clientHeight) {
-        setIsClamped(true);
-      } else {
-        setIsClamped(false);
-      }
-    });
-
-    observer.observe(el);
-    return () => { observer.disconnect(); };
-  }, [reviewText]);
 
   return (
     <article
@@ -121,7 +99,7 @@ export function ReviewCard({ review, isActive, onReadMore }: ReviewCardProps) {
 
       {/* Body: Review Text */}
       <div className="relative z-10 flex-grow flex flex-col min-h-0 overflow-hidden">
-        <div ref={textRef} className="overflow-hidden flex-grow relative">
+        <div className="overflow-hidden flex-grow relative">
           <p
             className={clsx(
               'text-(--text-primary) font-medium leading-[1.6] tracking-tight break-words',
@@ -133,13 +111,14 @@ export function ReviewCard({ review, isActive, onReadMore }: ReviewCardProps) {
           </p>
         </div>
         
-        {isClamped && (
+        {/* Always shown: a click on the card is not reachable by keyboard, and photos or video open only from here. */}
+        {onReadMore && (
           <button
             type="button"
-            onClick={(e) => { e.stopPropagation(); onReadMore?.(review); }}
-            className="mt-3 text-left text-[14px] font-semibold text-blue-600 hover:text-blue-700 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/20 rounded-sm w-max shrink-0 inline-flex items-center gap-1"
+            onClick={(e) => { e.stopPropagation(); onReadMore(review); }}
+            className="mt-3 text-left text-[14px] font-semibold text-blue-600 hover:text-blue-700 transition-colors focus-ring rounded-sm w-max shrink-0 inline-flex items-center gap-1"
           >
-            Read more
+            Read more<span className="sr-only"> from {customerName}</span>
           </button>
         )}
       </div>

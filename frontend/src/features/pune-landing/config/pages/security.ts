@@ -449,6 +449,8 @@ export const securityPages: PuneLandingPageContent[] = [
       { question: 'Can you work with our visitor-management app?', answer: 'Yes. Guards are trained on the society’s visitor-management procedure, whether app-based or register-based.' },
       { question: 'Can we get valets for society events?', answer: 'Valets and bouncers are part of our security roles and can be arranged as needed.' },
       { question: 'Who does the committee contact about security issues?', answer: 'The security supervisor first, then the site manager and KARGAR management through the agreed escalation path.' },
+      { question: 'What happens when a guard is absent or on a weekly off?', answer: 'Relief for weekly offs is part of the post plan, and KARGAR replaces a guard who is absent. Ask to see the relief cover written into your proposal.' },
+      { question: 'What records does the committee receive?', answer: 'Visitor records, guard attendance and incident reports. How often they are shared, and with which committee member, is agreed in the proposal.' },
     ],
     relatedLinks: [
       { label: 'Security Services in Pune', href: '/security-services-pune' },

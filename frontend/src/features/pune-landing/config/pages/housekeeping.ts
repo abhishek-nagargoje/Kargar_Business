@@ -445,6 +445,7 @@ export const housekeepingPages: PuneLandingPageContent[] = [
       { question: 'Do your staff also handle the pantry?', answer: 'They can. Pantry services and office-boy duties can be combined with housekeeping or provided as a separate role.' },
       { question: 'Who buys cleaning supplies?', answer: 'Either you or KARGAR — consumables management can be included in the scope so supplies never run out.' },
       { question: 'How quickly can staff start?', answer: 'After the site visit and agreement on scope, we deploy verified staff. Timelines depend on the role and are confirmed in the proposal.' },
+      { question: 'Do you take one-time office cleaning?', answer: 'This service is a regular contract, with periodic jobs such as machine scrubbing planned inside it. If you need only a single deep clean, say so in your enquiry and we will confirm whether we can take it up.' },
     ],
     relatedLinks: [
       { label: 'Housekeeping Services in Pune', href: '/housekeeping-services-pune' },
@@ -787,6 +788,8 @@ export const housekeepingPages: PuneLandingPageContent[] = [
           { title: 'Behavioural training', description: 'KARGAR’s year-round training includes a behavioural track alongside skill and safety, which matters on a school campus.' },
           { title: 'Supervised deployment', description: 'A supervisor oversees the team and coordinates with the school administration.' },
           { title: 'Washroom hygiene', description: 'Washroom hygiene management is part of our soft-services scope — the area parents notice most.' },
+          { title: 'Campus access', description: 'Agreed with the school before the first day: which gate staff use, how they are identified, and which areas they stay out of during class hours.' },
+          { title: 'Joint inspections', description: 'The supervisor and the school walk a few classrooms and washroom blocks on a fixed day, then compare them with the signed checklist.' },
         ],
       },
       {

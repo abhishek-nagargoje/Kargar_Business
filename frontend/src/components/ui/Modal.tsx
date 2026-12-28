@@ -3,12 +3,15 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion } from 'framer-motion';
+import { trapTab } from '@/shared/hooks/useDialogFocus';
 import { Button } from './Button';
 
 export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
+  /** Accessible name for a dialog that shows no title. */
+  label?: string;
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
@@ -27,6 +30,7 @@ export function Modal({
   isOpen,
   onClose,
   title,
+  label,
   description,
   children,
   footer,
@@ -49,20 +53,7 @@ export function Modal({
       }
 
       if (e.key === 'Tab' && contentRef.current) {
-        const focusable = contentRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])',
-        );
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (!first || !last) return;
-
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        trapTab(e, contentRef.current);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -126,6 +117,7 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             aria-labelledby={title ? 'modal-title' : undefined}
+            aria-label={title ? undefined : label}
             aria-describedby={description ? 'modal-description' : undefined}
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

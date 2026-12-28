@@ -7,8 +7,8 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 async function run() {
   console.log("Attempting to sign up new admin user via Supabase API...");
   const { data, error } = await supabase.auth.signUp({
-    email: 'kargaradmin@kargarfm.com',
-    password: 'Abhishek@2005',
+    email: process.env.ADMIN_EMAIL,
+    password: process.env.ADMIN_PASSWORD,
   });
   if (error) {
     console.error("Error creating user:", error.message);

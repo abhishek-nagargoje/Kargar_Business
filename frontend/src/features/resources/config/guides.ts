@@ -40,6 +40,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Questions to Ask Every Vendor',
+        printLabel: 'Print vendor questions',
         groups: [
           {
             title: 'Staff',
@@ -141,6 +142,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Daily Tasks',
+        printLabel: 'Print daily tasks',
         groups: [
           { title: 'Work areas', items: ['Sweep and mop floors; vacuum carpets', 'Dust desks, cabinets and window sills', 'Empty bins and replace liners', 'Segregate wet and dry waste'] },
           { title: 'Washrooms', items: ['Clean and disinfect toilets, urinals and basins', 'Clean mirrors and wipe fixtures', 'Refill soap, tissue and hand towels', 'Mop floors and check for odour; repeat on a fixed round'] },
@@ -150,6 +152,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Weekly Tasks',
+        printLabel: 'Print weekly tasks',
         groups: [
           { title: 'Surfaces', items: ['Clean glass partitions and doors', 'Wipe chairs and furniture in detail', 'Dust phones, keyboards and shared equipment (as permitted)'] },
           { title: 'Washrooms and pantry', items: ['Descale taps, basins and tiles', 'Clean refrigerator and microwave interiors', 'Deep-clean waste bins'] },
@@ -159,6 +162,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Monthly and Periodic Tasks',
+        printLabel: 'Print monthly tasks',
         groups: [
           { title: 'Floors', items: ['Machine scrubbing of hard floors', 'Shampooing or deep vacuuming of carpets (periodic)'] },
           { title: 'High and hidden areas', items: ['High-level dusting of ducts, vents and light fittings', 'Cleaning behind and under furniture', 'Fan and fixture cleaning'] },
@@ -373,6 +377,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Documents to Ask Every Security Agency For',
+        printLabel: 'Print document list',
         intro: 'Ask for these in writing. An agency that hesitates over any of them is telling you something.',
         groups: [
           { title: 'Licence', items: ['A current licence under the Private Security Agencies (Regulation) Act, 2005 (PSARA), issued by the state’s Controlling Authority', 'Confirmation that the licence covers the area where your site is located'] },
@@ -605,6 +610,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: '4. Hand Over From the Outgoing Vendor',
+        printLabel: 'Print handover checklist',
         intro: 'Most problems in a vendor change come from things nobody listed. Collect these before the outgoing vendor leaves.',
         groups: [
           { title: 'Assets and keys', items: ['An asset list with the condition of each item', 'Keys, access cards and passwords for panels, CCTV and access control', 'Tools, machines and stock that belong to the society'] },
@@ -826,6 +832,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Warehouse Cleaning Checklist',
+        printLabel: 'Print cleaning checklist',
         groups: [
           { title: 'Daily', items: ['Clear shrink-wrap, straps and carton waste from aisles', 'Sweep picking aisles and dock areas', 'Clean up spills at once and mark the wet area', 'Empty bins at packing benches', 'Clean washrooms, pantry and rest areas', 'Check that exits and fire equipment are not blocked'] },
           { title: 'Weekly', items: ['Clean under the lowest rack level', 'Remove broken pallets', 'Wipe packing benches, handrails and switch areas', 'Clean dock doors and the area around dock plates', 'Clear the yard, drains and entrance'] },

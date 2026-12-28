@@ -141,5 +141,37 @@ LCP after, in the same test: homepage 2.1 s, `/housekeeping-services-pune` 1.7 s
 - **Preview:** its pages have not been tested. Access was requested in Vercel and waits for a team owner.
 - **Two homepage photos** (housekeeping and security cards) are PNG files of about 2 MB each. Upload them again in the Media Library, which makes small versions.
 - **Contact page headline** can move slightly when the font arrives on screens of 1280 to 1440 px (CLS up to 0.058, limit 0.1).
-- **Reviews:** the moving reviews have no pause button, and the camera window in the review form needs keyboard and screen reader work. Both are older than this branch.
+- **Reviews:** fixed in the fourth round, below.
 - **Real phones, screen readers and field data:** not tested.
+
+## Fourth round, buyer content and reviews, 28 December 2026
+
+Local production build. Enquiries were answered by mocks, and Chrome's simulated camera replaced the real one. No enquiry or review was sent.
+
+| Check | Result |
+|---|---|
+| Unit and contract tests, type check, lint | 31 of 31, passed, 0 errors and the same 21 warnings as before |
+| Rendering | 1,015 of 1,015 |
+| Enquiry journey with mocks | 157 of 157. 31 new checks follow six fictional small or mixed requirements, such as one housekeeper in Aundh or two warehouse shifts in Chakan |
+| Review form, camera windows and moving content, `scripts/qa-reviews.ts` | 21 of 21, new |
+| Strict crawl | 119 URLs, 54 indexable, 0 critical, 0 high |
+| Sitemap pages, alias redirects, requested links, titles unchanged | 54 of 54, 36 of 36, 32 of 32, 54 of 54 |
+| Links on the pages after the app starts | 3,333 links on 54 pages. All are also in the first HTML. No broken in-page target, no link without a name |
+| Clicks from the homepage | 40 pages at one click, 13 at two, none deeper, no orphan |
+| Structured data after the app starts | Same blocks as in the first HTML. One business name, address and phone on all pages |
+| Outside links | All 7 answer 200 (four social profiles, EPFO, ESIC, Ministry of Home Affairs) |
+
+Mobile Lighthouse, same method as the third round, median of three:
+
+| Page | Score | LCP | CLS |
+|---|---|---|---|
+| Homepage | 87 (76 to 89) | 2.9 s | 0 |
+| `/housekeeping-services-pune` | 94 (89 to 95) | 2.6 s | 0 |
+| `/facility-management-company-pune` | 91 (90 to 94) | 2.6 s | 0 |
+
+### Problems found and fixed
+
+- "Record Video" and "Take photo" turned the camera on, but their window opened behind the review form. Escape then closed the form and lost the review. This is also in production.
+- When camera permission was refused, the photo window had no working Close button.
+- Space on a focused button in the video window could start a recording.
+- The automatic build check failed on `main` because the site could not be built without database settings. This branch builds without them.

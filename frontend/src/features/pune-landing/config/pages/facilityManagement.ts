@@ -320,6 +320,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
       { question: 'Do you provide receptionists and front-desk staff?', answer: 'Yes. Front desk and reception support can be part of an office facility management contract.' },
       { question: 'Can you manage our existing AMC vendors?', answer: 'Yes. Breakdown maintenance coordination and AMC management are part of how we run hard services.' },
       { question: 'Is there a minimum office size?', answer: 'No fixed minimum. We scope the roles to the office; smaller offices usually start with housekeeping and pantry and add services later.' },
+      { question: 'Can you manage facilities for an IT company?', answer: 'Yes. For an IT office, the plan also covers helpdesk hours for each shift, who may enter server rooms and client areas, and which work waits until desks are empty. For a campus with several floors, start with [corporate housekeeping](/corporate-housekeeping-services-pune).' },
     ],
     relatedLinks: [
       { label: 'Office Housekeeping in Pune', href: '/office-housekeeping-services-pune' },
@@ -378,6 +379,16 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
           { title: 'Building systems', description: 'Electrical, DG, UPS, plumbing, fire systems and STP/WTP, plus [HVAC maintenance](/hvac-maintenance-services-pune) for common areas. See [building maintenance](/building-maintenance-services-pune).' },
           { title: 'Vendor consolidation', description: 'AMC management and breakdown coordination with OEMs, so the owner is not chasing multiple vendors.' },
         ],
+      },
+      {
+        kind: 'cards',
+        heading: 'Shared Assets, Inspections and Tenant Complaints',
+        items: [
+          { title: 'One list of common assets', description: 'Lifts, pumps, DG sets, fire systems and common lighting sit on one list, with the AMC, the next service date and who is responsible.' },
+          { title: 'Shared-area inspections', description: 'The site supervisor and your property manager walk lobbies, washrooms, parking and service areas on an agreed day, and record what needs attention.' },
+          { title: 'Complaints across tenants', description: 'Each complaint is logged with the tenant, floor and time. A fault that affects several tenants is handled as one building issue and reported to the owner.' },
+        ],
+        columns: 3,
       },
       {
         kind: 'steps',

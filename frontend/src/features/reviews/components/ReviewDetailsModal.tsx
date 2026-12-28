@@ -67,6 +67,7 @@ export function ReviewDetailsModal({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
+      label={`Review by ${customerName}`}
       maxWidth="2xl"
       className="!p-0 overflow-hidden bg-(--surface-primary) rounded-2xl"
     >
@@ -99,6 +100,7 @@ export function ReviewDetailsModal({
              <button
               onClick={onPrev}
               disabled={!hasPrev}
+              aria-label="Previous review"
               className="p-2 rounded-full text-gray-500 disabled:opacity-30"
             >
               <ChevronLeft size={20} />
@@ -106,12 +108,13 @@ export function ReviewDetailsModal({
             <button
               onClick={onNext}
               disabled={!hasNext}
+              aria-label="Next review"
               className="p-2 rounded-full text-gray-500 disabled:opacity-30"
             >
               <ChevronRight size={20} />
             </button>
           </div>
-          <button onClick={onClose} className="p-2 rounded-full bg-gray-100 text-gray-600">
+          <button onClick={onClose} aria-label="Close review" className="p-2 rounded-full bg-gray-100 text-gray-600">
             <X size={20} />
           </button>
         </div>
@@ -205,7 +208,7 @@ export function ReviewDetailsModal({
 
             {/* Right Column: Sidebar (Company Info) */}
             <div className="w-full lg:w-[320px] xl:w-[360px] shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-gray-100 p-8 lg:p-12 flex flex-col items-center lg:items-start relative">
-              <button onClick={onClose} className="absolute right-6 top-6 p-2 rounded-full bg-gray-50 text-gray-600 hover:bg-gray-100 transition-colors hidden lg:flex">
+              <button onClick={onClose} aria-label="Close review" className="absolute right-6 top-6 p-2 rounded-full bg-gray-50 text-gray-600 hover:bg-gray-100 transition-colors hidden lg:flex">
                 <X size={20} />
               </button>
               

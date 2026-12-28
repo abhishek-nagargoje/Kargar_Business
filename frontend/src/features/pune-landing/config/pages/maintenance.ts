@@ -317,6 +317,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do you offer an HVAC annual maintenance contract (AMC)?', answer: 'Yes. HVAC can be covered by an annual maintenance contract with a planned visit calendar, or supported on an on-call basis.' },
       { question: 'What happens when an HVAC unit breaks down?', answer: 'The fault is raised through the agreed escalation path. Our technicians attend, and where the repair needs the OEM or a specialist, we coordinate it and record the outcome against the asset.' },
       { question: 'Can HVAC maintenance be combined with other building maintenance?', answer: 'Yes. HVAC can sit in one contract with electrical, DG, UPS, plumbing and STP maintenance. See [facility maintenance services in Pune](/facility-maintenance-services-pune).' },
+      { question: 'Do you sell or install air-conditioning systems?', answer: 'This service maintains systems that are already installed in a building. New installation, equipment sales and home AC repair are outside it.' },
     ],
     relatedLinks: [
       { label: 'Electrical Maintenance in Pune', href: '/electrical-maintenance-services-pune' },
@@ -393,6 +394,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do you do plumbing work inside individual flats?', answer: 'Our service is focused on building and common-area plumbing for societies and businesses. Work inside individual flats is agreed separately with the society.' },
       { question: 'Can a plumber be deployed at our society full time?', answer: 'Yes. Plumbers can be deployed on site as part of a technician team.' },
       { question: 'Do you look after STPs too?', answer: 'Yes — see [STP and WTP operation and maintenance](/stp-operation-maintenance-pune).' },
+      { question: 'What happens when a pump or a main line fails?', answer: 'The fault goes to the site supervisor and is logged. Where there is a standby pump, it is put into use while the repair is arranged. Work that needs the pump maker or a specialist is coordinated with them, in the order agreed in your contract.' },
     ],
     relatedLinks: [
       { label: 'Building Maintenance Services', href: '/building-maintenance-services-pune' },
@@ -455,6 +457,19 @@ export const maintenancePages: PuneLandingPageContent[] = [
         ],
       },
       {
+        kind: 'table',
+        heading: 'Example Building Maintenance Checklist',
+        intro: 'Use this to see what a building-wide round covers. It is illustrative. The checklist for your building follows its equipment, the OEM schedules and your AMC terms.',
+        caption: 'Illustrative building maintenance checks by day, week, month and season',
+        columns: ['When', 'Example checks', 'What is recorded'],
+        rows: [
+          ['Every day', 'Water pumps and tank levels, DG and panel indications, lifts in service, common lighting, fire panel status', 'Readings and any fault, with the time'],
+          ['Every week', 'DG test run, change to the standby pump, walk through shafts and basements for leaks', 'Run time, standby pump result and leaks found'],
+          ['Every month', 'DB and panel inspection, plumbing valves, open complaints, AMC visits due', 'Work done, parts needed and overdue AMC visits'],
+          ['Before the monsoon', 'Terrace outlets, rainwater lines, basement drainage pumps, outdoor lights and panels', 'Points cleared and points needing repair'],
+        ],
+      },
+      {
         kind: 'prose',
         heading: 'Building Maintenance as Part of Society or Commercial FM',
         paragraphs: [
@@ -466,6 +481,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do we still need AMCs for lifts and other equipment?', answer: 'Usually yes — OEM or specialist AMCs remain for work only they can do. Our team operates the equipment day to day and coordinates those vendors.' },
       { question: 'Can you maintain rooftop solar systems?', answer: 'Yes. Solar system maintenance is one of the technician roles in our building teams.' },
       { question: 'Do you operate mechanised car parking?', answer: 'Yes. MLCP operators can be part of the building team where the building has a multi-level car parking system.' },
+      { question: 'Do you take up civil repairs or construction?', answer: 'This service is for running and maintaining building systems. Construction, structural repair and waterproofing are outside it. If our team sees seepage or damage on a round, it is recorded and reported so that you can bring in a civil contractor.' },
     ],
     relatedLinks: [
       { label: 'Facility Management for Societies', href: '/facility-management-for-societies-pune' },
@@ -510,6 +526,20 @@ export const maintenancePages: PuneLandingPageContent[] = [
         ],
       },
       {
+        kind: 'table',
+        heading: 'Who Handles What at Your Plant',
+        intro: 'Agree this split before an operator starts. Your contract states the final version.',
+        caption: 'Usual split of STP responsibilities between the property and KARGAR',
+        columns: ['Topic', 'Society or campus', 'KARGAR'],
+        rows: [
+          ['Daily running', 'Reviews the plant log', 'Runs the plant and records readings every day'],
+          ['Operator handover', 'Approves who may enter the plant room', 'Passes readings, plant condition and open faults to the next operator'],
+          ['Water quality testing', 'Chooses the laboratory and keeps the reports', 'Coordinates the test as agreed and notes it in the plant log'],
+          ['Pollution-control consent', 'Holds the consent as owner of the plant', 'Shares plant records when you ask for them'],
+          ['Major repairs', 'Approves the work and its cost', 'Reports the fault and coordinates with the AMC vendor or OEM'],
+        ],
+      },
+      {
         kind: 'cards',
         heading: 'Why Societies Outsource STP Operation',
         columns: 3,
@@ -531,6 +561,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do you design or build STPs?', answer: 'No. We provide operation and maintenance of existing STP and WTP plants. Design, upgrades and major repairs are coordinated with the plant’s OEM or AMC vendor.' },
       { question: 'Can you provide an STP operator for our society?', answer: 'Yes. Trained STP operators are part of our society org structure and can be deployed on their own or with a wider technician team.' },
       { question: 'Will the operator keep records?', answer: 'Yes. Daily readings and activities are recorded in the plant log for the committee or management.' },
+      { question: 'Is WTP operation included with the STP?', answer: 'Only if your scope names it. If the property also has a water treatment plant, tell us in the enquiry. It needs its own checks and its own log.' },
     ],
     relatedLinks: [
       { label: 'Building Maintenance Services', href: '/building-maintenance-services-pune' },
@@ -576,6 +607,19 @@ export const maintenancePages: PuneLandingPageContent[] = [
           ['Monsoon (June–September)', 'Drainage of beds and lawns, weed control, pruning of fast growth, checking for waterlogging'],
           ['Post-monsoon and winter', 'Lawn renovation, replanting, manuring, seasonal flowering beds'],
           ['Year-round', 'Mowing, hedge trimming, sweeping of garden paths, green-waste removal'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Upkeep by Type of Green Area',
+        intro: 'Tell us which of these you have. The mix decides how many gardeners you need and on which days.',
+        caption: 'Garden maintenance tasks by type of green area',
+        columns: ['Green area', 'Regular work', 'What to watch'],
+        rows: [
+          ['Lawns', 'Mowing, watering, weeding and manuring', 'Heat stress in summer, waterlogging in the monsoon'],
+          ['Podium and terrace gardens', 'Watering, pruning and clearing of drain outlets', 'Blocked outlets that send water into the floor below'],
+          ['Hedges and shrubs', 'Trimming, weeding and replacing gaps', 'Fast growth in the monsoon that blocks paths and lights'],
+          ['Flower beds', 'Seasonal planting, manuring and watering', 'Beds left empty between seasons'],
         ],
       },
       {

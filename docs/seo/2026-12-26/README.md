@@ -36,6 +36,9 @@ H1s, descriptions, canonicals and page URLs did not change.
 - **Page loading:** the homepage, main site pages, service hubs and `/resources` no longer go blank for a moment while the app starts.
 - **Privacy:** the enquiry form can be used only once the app has started. Before, a very early click on Send could have put the visitor's details in the page address, and early typing was lost.
 - **Speed, 28 December:** each page loads only its own text and code, phones get a smaller main image, unused styles are gone, and headlines no longer move when the font arrives. Mobile Lighthouse went from 59–90 to 85–98 on the six main pages.
+- **Buyer questions, 28 December:** ten service pages gained a short table, card or answer where a buyer question had none, such as who handles what at an STP plant, or what happens when a guard is absent. They use only facts the site already stated. Seven checklists in five guides can be printed on their own.
+- **Reviews, 28 December:** the camera windows open in front of the review form, keep keyboard focus and close without losing the review. The moving reviews and client logos have a pause button.
+- **Automatic checks:** GitHub now also runs the unit tests, and runs all checks on `seo/` branches.
 - **Analytics:** one new event, `contact_form_start`. It carries site paths only.
 - **Guards against regression:** a contract test pins all 33 titles, H1s and 36 aliases. The crawl fails if a title and H1 differ or an alias stops working.
 
@@ -65,7 +68,7 @@ H1s, descriptions, canonicals and page URLs did not change.
 - **Titles only:** revert `SEO.tsx`, `PuneLandingPage.tsx`, `route-inventory.ts`, `validate-metadata.ts` and the contract test together.
 - **Start-up and speed changes:** revert the speed commit of 28 December as a whole. Its parts depend on each other.
 - Keep the 36 redirects in any partial rollback. They do no harm, and visitors may have used them.
-- There is no database change and no new environment variable.
+- There is no database change and no new environment variable for the website.
 
 ## Needed from the business
 

@@ -48,6 +48,12 @@
   will-change: transform;
 }
 
+/* Pause button (LogoMarquee.tsx) */
+[data-paused] .logo-marquee-track,
+[data-paused] .logo-marquee-track-reverse {
+  animation-play-state: paused;
+}
+
 /* Desktop Hover Pause */
 @media (hover: hover) and (pointer: fine) {
   .logo-marquee-container:hover .logo-marquee-track,

@@ -21,7 +21,6 @@ export const CameraControls: React.FC<CameraControlsProps> = ({
       <button
         type="button"
         onClick={onClose}
-        disabled={disabled}
         aria-label="Close camera"
         className="p-3 rounded-full bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm transition-colors disabled:opacity-50"
       >

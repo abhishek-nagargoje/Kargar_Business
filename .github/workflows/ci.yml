@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'seo/**']
   pull_request:
     branches: [main]
 
@@ -39,6 +39,9 @@ jobs:
 
       - name: Lint Code
         run: npm run lint
+
+      - name: Unit Tests
+        run: npm test
 
       - name: Build Application
         run: npm run build

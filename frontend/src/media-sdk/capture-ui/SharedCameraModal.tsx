@@ -1,5 +1,6 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useDialogFocus } from "@/shared/hooks/useDialogFocus";
 import { CameraProvider } from "../capture-react";
 import { SharedCameraCapture } from "./SharedCameraCapture";
 
@@ -18,15 +19,16 @@ export const SharedCameraModal: React.FC<SharedCameraModalProps> = ({
 }) => {
   // Prevent scrolling when modal is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "auto";
-    }
+    if (!isOpen) return;
+    const previous = document.body.style.overflow; // the review form underneath locks it too
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "auto";
+      document.body.style.overflow = previous;
     };
   }, [isOpen]);
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -37,7 +39,14 @@ export const SharedCameraModal: React.FC<SharedCameraModalProps> = ({
   };
 
   const modalContent = (
-    <div className="fixed inset-0 z-50 flex flex-col bg-black">
+    <div
+      ref={dialogRef}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label={title ?? "Camera"}
+      className="fixed inset-0 z-[210] flex flex-col bg-black outline-none"
+    >
       {/* Optional Top Bar */}
       {title && (
         <div className="absolute top-0 left-0 right-0 p-4 z-10 bg-gradient-to-b from-black/80 to-transparent pointer-events-none">

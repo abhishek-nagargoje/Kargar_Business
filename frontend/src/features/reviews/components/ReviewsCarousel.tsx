@@ -1,12 +1,13 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import type SwiperCore from 'swiper';
-import { A11y, Autoplay, Keyboard, Pagination, Navigation } from 'swiper/modules';
+import { A11y, Autoplay, Pagination, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { ChevronLeft, ChevronRight, PenLine, RefreshCw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, PenLine, Play, RefreshCw } from 'lucide-react';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
+import { usePrefersReducedMotion } from '@/components/ui/logos/hooks/usePrefersReducedMotion';
 import { ReviewCard } from './ReviewCard';
 import { usePublicReviews } from '@/features/reviews/hooks';
 import { ReviewsLoading } from './ui/ReviewSkeleton';
@@ -44,6 +45,12 @@ export function ReviewsCarousel({ onOpenForm, params }: ReviewsCarouselProps) {
   const reviewsQuery = usePublicReviews(params ?? { sortBy: 'featured', fetchAll: true });
   const [swiper, setSwiper] = useState<SwiperCore | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion) swiper?.autoplay.stop();
+  }, [reducedMotion, swiper]);
 
   const reviews = useMemo(() => reviewsQuery.data?.items ?? [], [reviewsQuery.data]);
   const hasReviews = reviews.length > 0;
@@ -94,75 +101,89 @@ export function ReviewsCarousel({ onOpenForm, params }: ReviewsCarouselProps) {
   return (
     <>
       <div className="relative w-full max-w-[1440px] mx-auto px-[clamp(24px,4vw,80px)] py-8 group">
-        {/* Custom Navigation Arrows */}
-        <button
-          type="button"
-          className="kb-swiper-prev absolute left-[2%] lg:left-0 top-1/2 -translate-y-1/2 z-(--z-controls) w-14 h-14 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-md shadow-(--shadow-float) border border-gray-100 text-gray-700 hover:scale-110 hover:text-(--text-accent) transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
-          aria-label="Previous review"
-          onClick={() => swiper?.slidePrev()}
-        >
-          <ChevronLeft size={24} />
-        </button>
+        {/* Outside the wrapper below: focus in there stops the movement, focus here must not */}
+        {!reducedMotion && (
+          <button
+            type="button"
+            onClick={() => { if (playing) swiper?.autoplay.stop(); else swiper?.autoplay.start(); }}
+            className="absolute bottom-8 right-[clamp(24px,4vw,80px)] z-(--z-controls) inline-flex min-h-11 items-center gap-2 rounded-full border border-gray-300 bg-white px-4 text-sm font-semibold text-(--text-primary) hover:bg-gray-50 focus-ring"
+          >
+            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+            <span>{playing ? 'Pause' : 'Play'}<span className="sr-only"> reviews</span></span>
+          </button>
+        )}
+        <div onFocus={() => swiper?.autoplay.stop()}>
+          {/* Custom Navigation Arrows */}
+          <button
+            type="button"
+            className="kb-swiper-prev absolute left-[2%] lg:left-0 top-1/2 -translate-y-1/2 z-(--z-controls) w-14 h-14 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-md shadow-(--shadow-float) border border-gray-100 text-gray-700 hover:scale-110 hover:text-(--text-accent) transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
+            aria-label="Previous review"
+            onClick={() => swiper?.slidePrev()}
+          >
+            <ChevronLeft size={24} />
+          </button>
 
-        <button
-          type="button"
-          className="kb-swiper-next absolute right-[2%] lg:right-0 top-1/2 -translate-y-1/2 z-(--z-controls) w-14 h-14 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-md shadow-(--shadow-float) border border-gray-100 text-gray-700 hover:scale-110 hover:text-(--text-accent) transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
-          aria-label="Next review"
-          onClick={() => swiper?.slideNext()}
-        >
-          <ChevronRight size={24} />
-        </button>
+          <button
+            type="button"
+            className="kb-swiper-next absolute right-[2%] lg:right-0 top-1/2 -translate-y-1/2 z-(--z-controls) w-14 h-14 flex items-center justify-center rounded-full bg-white/90 backdrop-blur-md shadow-(--shadow-float) border border-gray-100 text-gray-700 hover:scale-110 hover:text-(--text-accent) transition-all duration-300 disabled:opacity-0 disabled:pointer-events-none"
+            aria-label="Next review"
+            onClick={() => swiper?.slideNext()}
+          >
+            <ChevronRight size={24} />
+          </button>
 
-        <Swiper
-          modules={[A11y, Autoplay, Keyboard, Pagination, Navigation]}
-          onSwiper={setSwiper}
-          onSlideChange={handleSlideChange}
-          slidesPerView={1}
-          spaceBetween={32}
-          centeredSlides={true}
-          loop={reviews.length >= 6}
-          grabCursor
-          keyboard={{ enabled: true }}
-          navigation={{
-            prevEl: '.kb-swiper-prev',
-            nextEl: '.kb-swiper-next',
-          }}
-          pagination={{
-            clickable: true,
-            dynamicBullets: true,
-            el: '.kb-swiper-pagination',
-          }}
-          autoplay={{
-            delay: 8000,
-            disableOnInteraction: true,
-            pauseOnMouseEnter: true,
-          }}
-          breakpoints={{
-            768: {
-              slidesPerView: 2,
-              centeredSlides: false,
-            },
-            1180: {
-              slidesPerView: 3,
-              centeredSlides: true,
-            },
-          }}
-          // Enable auto height behavior to false so that slide items stretch to match the tallest one naturally
-          autoHeight={false}
-          className="!pb-16 h-full flex items-stretch"
-        >
-          {reviews.map((review, index) => (
-            <SwiperSlide key={review.id} className="!h-auto flex">
-              <ReviewCard 
-                review={review} 
-                isActive={activeIndex === index} 
-                onReadMore={openModal} 
-              />
-            </SwiperSlide>
-          ))}
+          <Swiper
+            modules={[A11y, Autoplay, Pagination, Navigation]}
+            onSwiper={(s) => { setSwiper(s); setPlaying(s.autoplay.running); }}
+            onAutoplayStart={() => { setPlaying(true); }}
+            onAutoplayStop={() => { setPlaying(false); }}
+            onSlideChange={handleSlideChange}
+            slidesPerView={1}
+            spaceBetween={32}
+            centeredSlides={true}
+            loop={reviews.length >= 6}
+            grabCursor
+            navigation={{
+              prevEl: '.kb-swiper-prev',
+              nextEl: '.kb-swiper-next',
+            }}
+            pagination={{
+              clickable: true,
+              dynamicBullets: true,
+              el: '.kb-swiper-pagination',
+            }}
+            autoplay={reducedMotion ? false : {
+              delay: 8000,
+              disableOnInteraction: true,
+              pauseOnMouseEnter: true,
+            }}
+            breakpoints={{
+              768: {
+                slidesPerView: 2,
+                centeredSlides: false,
+              },
+              1180: {
+                slidesPerView: 3,
+                centeredSlides: true,
+              },
+            }}
+            // Enable auto height behavior to false so that slide items stretch to match the tallest one naturally
+            autoHeight={false}
+            className="!pb-16 h-full flex items-stretch"
+          >
+            {reviews.map((review, index) => (
+              <SwiperSlide key={review.id} className="!h-auto flex">
+                <ReviewCard 
+                  review={review} 
+                  isActive={activeIndex === index} 
+                  onReadMore={openModal} 
+                />
+              </SwiperSlide>
+            ))}
           
-          <div className="kb-swiper-pagination absolute bottom-0 left-0 w-full flex justify-center gap-2 z-10" />
-        </Swiper>
+            <div className="kb-swiper-pagination absolute bottom-0 left-0 w-full flex justify-center gap-2 z-10" />
+          </Swiper>
+        </div>
       </div>
 
       {/* Single Details Modal Instance */}

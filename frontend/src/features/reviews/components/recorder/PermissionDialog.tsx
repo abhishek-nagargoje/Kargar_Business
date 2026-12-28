@@ -55,7 +55,7 @@ export function PermissionDialog({ errorType, message, onRetry, onFallbackUpload
       <h3 className="text-lg font-semibold text-white mb-2">{title}</h3>
 
       {/* Description */}
-      <p className="text-sm text-gray-400 max-w-sm mb-6 leading-relaxed">{description}</p>
+      <p role="alert" className="text-sm text-gray-400 max-w-sm mb-6 leading-relaxed">{description}</p>
 
       {/* Browser-specific instructions */}
       {isDenied && instructions && (

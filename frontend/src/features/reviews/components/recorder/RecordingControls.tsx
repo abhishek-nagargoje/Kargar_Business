@@ -31,11 +31,8 @@ export function RecordingControls({
   /* ---- Keyboard shortcuts ---- */
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      // Don't capture when focus is in an input/textarea
-      if (
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      ) {
+      // Leave Space and Enter to the control that has focus, such as Close or Settings
+      if (e.target instanceof Element && e.target.closest('button, a, select, input, textarea, [role="button"]')) {
         return;
       }
 

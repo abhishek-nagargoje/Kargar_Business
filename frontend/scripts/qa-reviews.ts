@@ -4,8 +4,8 @@
  *
  *   npx tsx --tsconfig scripts/tsconfig.seo.json scripts/qa-reviews.ts
  *
- * Safety: Chrome's fake device replaces the real camera, only GET requests leave the page, and
- * no review is submitted.
+ * Safety: Chrome's fake device replaces the real camera, database answers are invented here, nothing
+ * leaves the computer and no review is submitted.
  */
 import { chromium, type Browser, type BrowserContextOptions, type Page } from 'playwright-core';
 import { startDistServer } from './seo/serve-dist';
@@ -18,24 +18,24 @@ function check(name: string, pass: boolean, actual: unknown) {
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}  — ${String(actual)}`);
 }
 
-async function open(browser: Browser, baseUrl: string, options: BrowserContextOptions = {}, maxReviews?: number): Promise<Page> {
+/** Invented reviews, short and long. The live database is not read, so its state and quota do not matter. */
+const REVIEWS = Array.from({ length: 8 }, (_, i) => ({
+  id: `00000000-0000-4000-8000-00000000000${i}`, customer_name: `Test Customer ${i + 1}`, company_name: `Test Company ${i + 1}`, service_name: 'Housekeeping',
+  location: 'Pune', rating: 5, review_title: `Test review ${i + 1}`, review_text: 'The team arrives on time. '.repeat(i % 2 ? 2 : 14), recommend: true, is_featured: false, created_at: '2026-01-01T00:00:00Z',
+}));
+
+async function open(browser: Browser, baseUrl: string, options: BrowserContextOptions = {}, maxReviews = REVIEWS.length): Promise<Page> {
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 }, ...options })).newPage();
   page.setDefaultTimeout(10_000);
   await page.addInitScript('globalThis.__name = (fn) => fn'); // tsx adds this helper to functions sent to the page
   await page.route('**/*', (route) => {
-    const request = route.request();
-    const local = new URL(request.url()).hostname === '127.0.0.1';
-    const data = request.url().includes('supabase.co');
-    return request.method() === 'GET' && (local || data) ? route.continue() : request.method() === 'OPTIONS' ? route.continue() : route.abort();
+    const url = new URL(route.request().url());
+    if (route.request().method() !== 'GET') return route.abort();
+    if (url.hostname === '127.0.0.1') return route.continue();
+    if (!url.pathname.startsWith('/rest/v1/')) return route.abort();
+    const rows = url.pathname.endsWith('/v_active_reviews') ? REVIEWS.slice(0, maxReviews) : [];
+    return route.fulfill({ json: rows, headers: { 'content-range': `0-${rows.length}/${rows.length}` } });
   });
-  if (maxReviews) {
-    await page.route(/supabase\.co\/rest\/v1\/.*review/, async (route) => {
-      if (route.request().method() !== 'GET') return route.fallback();
-      const response = await route.fetch();
-      const rows: unknown = await response.json();
-      return route.fulfill({ response, json: Array.isArray(rows) ? rows.slice(0, maxReviews) : rows });
-    });
-  }
   await page.goto(`${baseUrl}/`, { waitUntil: 'load' });
   await page.waitForSelector('main:not([data-prerendered])');
   for (let i = 0; i < 20 && !(await page.locator('.kb-swiper-next').count()); i++) {

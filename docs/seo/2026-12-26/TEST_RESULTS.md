@@ -234,6 +234,30 @@ Zod went from 3.25.76 to 4.6.7 and `@hookform/resolvers` from 3.10.0 to 5.9.2. N
 | Built pages compared with the fifth round | 56 of 56 the same, apart from script file names. Sitemap and robots.txt are the same |
 | Form library | 13 KB larger when compressed. Only the review form and the admin pages load it |
 
+### Security follow-up, 29 December 2026
+
+| Check | Result |
+|---|---|
+| `npm audit`, build and test tools included | 0 advisories, was 17. Only the lock file changed, all within the version ranges already in use |
+| Header `X-Content-Type-Options: nosniff` | Added for all addresses in `vercel.json`. The live site sends the right file type for all 53 files of the start page, so the header blocks nothing |
+| Unit tests, types, lint, rendering, enquiry with mocks, reviews, strict crawl | Repeated on this build with the same results as above. The review test now uses invented reviews and reads nothing from the live database |
+| Built pages compared with the build before | 54 of 56 the same, all scripts and styles the same size. The start page and `/services` differ in their photos, see the next section |
+| Not added | A content security policy. It needs a trial in report-only mode on the live site first |
+
+### Database refused all requests, found on 29 December 2026
+
+Since 28 December, about 17:20 IST, Supabase answers every read with HTTP 402 `exceed_cached_egress_quota`. The live site uses the same database.
+
+| Part | Effect |
+|---|---|
+| Reviews | "Failed to load reviews" instead of the review cards |
+| Stored photos | The site shows its own fallback photos. No broken image on the live start page |
+| Enquiry form | The email is still sent and the visitor sees success (test "DB failure, email ok", with mocks). The lead is not saved in the database |
+| Review form, admin area | Do not work |
+| A build made now | Passes, but saves fallback photos on the start page and `/services`: 8 stored photos fewer than the live site. The preview of `d24f7a8` was built in this state too |
+
+Before a release the database must answer again, followed by a new build. Its log must not contain `saved with fallback content`.
+
 ### Can noindex reach production?
 
 | Check | Result |

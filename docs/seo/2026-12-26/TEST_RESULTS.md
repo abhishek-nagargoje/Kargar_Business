@@ -258,6 +258,24 @@ Since 28 December, about 17:20 IST, Supabase answers every read with HTTP 402 `e
 
 Before a release the database must answer again, followed by a new build. Its log must not contain `saved with fallback content`.
 
+### Warehouses sector and page, 29 December 2026
+
+The owner asked for a warehouse sector with its own page, and for housekeeping to leave the Healthcare sector.
+
+| Check | Result |
+|---|---|
+| New page `/warehouse-facility-management-services-in-pune` | URL, title and H1 are the same phrase. Indexable, canonical to itself, in the sitemap, linked from 14 pages |
+| Sitemap | 55 pages, was 54. All 200, self-canonical, one H1 |
+| Pages still held | 27 of 27 answer 404 |
+| Links lost against the live site | One, on purpose: `/sectors` to `/healthcare-housekeeping-services-pune`. That page still has 11 pages linking to it |
+| Unit tests, types, lint | 32 of 32, no errors |
+| Rendering, enquiry with mocks, reviews | 1,035 of 1,035, 157 of 157, 35 of 35 |
+| Strict crawl | 120 addresses, 0 critical, 0 high |
+| axe on the six changed pages, phone and desktop | Nothing critical. The brand orange contrast (3.12) stays open |
+| Sector photos | Three were loaded at full camera size, 6.9 MB together. Now 137 KB at card width |
+
+The page uses only facts already published on the site. It does not name a client, a licence, a price or a headcount.
+
 ### Can noindex reach production?
 
 | Check | Result |

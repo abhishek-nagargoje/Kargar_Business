@@ -5,8 +5,8 @@ import { useScrollReveal } from '@/hooks/animations/useScrollReveal';
 import { sectorProfiles } from '@/features/sectors/config/sectors';
 
 /**
- * Homepage sector grid. Sectors come from the shared, source-verified list in
- * features/sectors/config/sectors.ts (Company Brochure p.2) — the same list /sectors expands on.
+ * Homepage sector grid. Sectors come from the shared list in
+ * features/sectors/config/sectors.ts — the same list /sectors expands on.
  */
 const sectors = sectorProfiles.map((sector) => ({
   name: sector.name,
@@ -29,6 +29,7 @@ export function IndustriesSection() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mx-auto">
+          {/* The `last:` classes centre the seventh card on its own row. Remove them when the count changes. */}
           {sectors.map((sector) => {
             const Icon = sector.icon;
             return (
@@ -36,7 +37,7 @@ export function IndustriesSection() {
                 to={sector.href}
                 key={sector.name}
                 data-reveal="zoom-in"
-                className="group relative flex flex-col justify-end h-[320px] rounded-[16px] overflow-hidden bg-[#06183a] transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
+                className="group relative flex flex-col justify-end h-[320px] rounded-[16px] overflow-hidden bg-[#06183a] transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl sm:last:col-span-2 sm:last:w-[calc(50%-0.75rem)] sm:last:justify-self-center lg:last:col-span-1 lg:last:col-start-2 lg:last:w-auto lg:last:justify-self-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2"
               >
                 {/*
                   Whole photo, never cropped: object-contain letterboxes against the card's own

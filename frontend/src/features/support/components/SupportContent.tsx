@@ -38,7 +38,7 @@ const requestRoutes: { need: string; route: InlineText }[] = [
 ];
 
 const enquiryChecklist = [
-  'Property type: housing society, office, commercial complex, institute, healthcare facility or plant',
+  'Property type: housing society, office, commercial complex, institute, healthcare facility, plant or warehouse',
   'Location in Pune or PCMC, and approximate built-up area',
   'Services you need: housekeeping, security, technical maintenance, or a combination',
   'Working hours or shifts the site needs covered',

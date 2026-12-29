@@ -32,15 +32,15 @@ export function SectorsContent() {
           <p className="text-slate-700 text-lg leading-relaxed mb-5">
             The tasks in a facility contract look similar on paper: cleaning, security, electrical and HVAC upkeep. What
             differs is who you answer to, when the work can happen and which failures hurt most. A housing society
-            reports to a committee; a plant works around production shifts; a clinic follows its own infection-control
-            rules. KARGAR scopes each site with that in mind before deploying a team.
+            reports to a committee; a plant works around production shifts; a warehouse works to its dispatch cut-offs.
+            KARGAR scopes each site with that in mind before deploying a team.
           </p>
           <p className="text-slate-700 text-lg leading-relaxed mb-8">
-            From our office in Baner, we serve six sectors across Pune and PCMC. Below, each one is described with its
-            common challenges and how our{' '}
+            From our office in Baner, we serve seven sectors across Pune and PCMC. Below, each one is described with its
+            common challenges and the services planned for it, from{' '}
             <Link to="/housekeeping-services-pune" className={LINK_CLASS}>housekeeping services in Pune</Link>,{' '}
             <Link to="/security-services-pune" className={LINK_CLASS}>security services</Link> and{' '}
-            <Link to="/building-maintenance-services-pune" className={LINK_CLASS}>building maintenance</Link> apply to it.
+            <Link to="/building-maintenance-services-pune" className={LINK_CLASS}>building maintenance</Link>.
           </p>
           <nav aria-label="Sectors on this page">
             <ul role="list" className="flex flex-wrap gap-3">
@@ -91,23 +91,13 @@ export function SectorsContent() {
                   <p className="text-slate-700 leading-relaxed">
                     <Inline text={sector.approach} />
                   </p>
-                  {sector.subsection && (
-                    <>
-                      <h3 className="mt-6 text-lg font-bold text-navy-900 mb-3">{sector.subsection.heading}</h3>
-                      {sector.subsection.paragraphs.map((paragraph) => (
-                        <p key={paragraph} className="text-slate-700 leading-relaxed mb-4 last:mb-0">
-                          <Inline text={paragraph} />
-                        </p>
-                      ))}
-                    </>
-                  )}
                 </div>
                 <dl className="lg:col-span-2 space-y-4">
                   {[
                     { label: 'Housekeeping', icon: Brush, text: sector.housekeeping },
                     { label: 'Security', icon: ShieldCheck, text: sector.security },
                     { label: 'Technical maintenance', icon: Wrench, text: sector.technical },
-                  ].map(({ label, icon: RowIcon, text }) => (
+                  ].map(({ label, icon: RowIcon, text }) => text && (
                     <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                       <dt className="flex items-center gap-2 font-bold text-navy-900 mb-2">
                         <RowIcon className="h-5 w-5 text-orange-600" aria-hidden="true" />
@@ -136,7 +126,7 @@ export function SectorsContent() {
           </p>
           <div className="overflow-x-auto rounded-2xl border border-slate-200" tabIndex={0} role="region" aria-labelledby="sector-compare-heading">
             <table className="w-full min-w-[640px] text-left text-sm">
-              <caption className="sr-only">How facility management requirements differ across the six sectors KARGAR serves</caption>
+              <caption className="sr-only">How facility management requirements differ across the seven sectors KARGAR serves</caption>
               <thead className="bg-navy-950 text-white">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">Sector</th>

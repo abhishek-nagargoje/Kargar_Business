@@ -30,6 +30,7 @@ const KEYWORD_PAGES: Record<string, string> = {
   '/industrial-security-services-pune': 'Industrial Security Services in Pune',
   '/society-security-services-pune': 'Society Security Services in Pune',
   '/industrial-facility-management-pune': 'Industrial Facility Management in Pune',
+  '/warehouse-facility-management-services-in-pune': 'Warehouse Facility Management Services in Pune',
   '/warehouse-security-services-in-pune': 'Warehouse Security Services in Pune',
   '/warehouse-manpower-services-in-pune': 'Warehouse Manpower Services in Pune',
   '/loading-unloading-labour-contractor-in-pune': 'Loading Unloading Labour Contractor in Pune',

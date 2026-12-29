@@ -60,7 +60,7 @@ export const facilityManagementPages: PuneLandingPageContent[] = [
           { title: 'Housing societies', description: 'A complete site organisation plus co-operative society administration. See [facility management for housing societies](/facility-management-for-societies-pune), or prepare with our [society facility management checklist](/resources/housing-society-facility-management-checklist).' },
           { title: 'Offices', description: 'Housekeeping, front desk, mailroom, helpdesk and upkeep for a single occupier. See [office facility management](/office-facility-management-pune).' },
           { title: 'Commercial buildings', description: 'Common areas, building services and vendor consolidation for owners and associations. See [commercial facility management](/commercial-facility-management-pune).' },
-          { title: 'Institutes, healthcare and plants', description: 'Sector-specific housekeeping, security and maintenance — for example [school housekeeping](/school-housekeeping-services-pune) and, for manufacturing units and warehouses, [industrial facility management](/industrial-facility-management-pune).' },
+          { title: 'Institutes, healthcare, plants and warehouses', description: 'Services planned for the sector, for example [school housekeeping](/school-housekeeping-services-pune), [industrial facility management](/industrial-facility-management-pune) for manufacturing units and [warehouse facility management](/warehouse-facility-management-services-in-pune) for storage and distribution sites.' },
         ],
       },
       {

@@ -296,6 +296,15 @@
     "enquiryService": "building-technicians"
   },
   {
+    "path": "/warehouse-facility-management-services-in-pune",
+    "file": "warehouse",
+    "cluster": "facility-management",
+    "breadcrumbLabel": "Warehouse Facility Management",
+    "summary": "Housekeeping, security, manpower and building upkeep for warehouses in Pune, under one contract.",
+    "h1": "Warehouse Facility Management Services in Pune",
+    "enquiryService": "facility-management"
+  },
+  {
     "path": "/warehouse-security-services-in-pune",
     "file": "warehouse",
     "cluster": "security",

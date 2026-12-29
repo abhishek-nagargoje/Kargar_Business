@@ -65,14 +65,14 @@ const heroStats: StatItem[] = [
   { value: '98%', countTo: 98, suffix: '%', label: 'Client Retention', icon: Smile },
   { value: '95%', countTo: 95, suffix: '%', label: 'Employee Retention', icon: Users },
   { value: '100%', countTo: 100, suffix: '%', label: 'Financial Transparency', icon: ShieldCheck },
-  { value: '6', countTo: 6, label: 'Sectors Served', icon: Building2 },
+  { value: '7', countTo: 7, label: 'Sectors Served', icon: Building2 },
 ];
 
 const serviceStats: StatItem[] = [
   { value: '98%', label: 'Client Retention', note: 'Long-term relationships with the properties we serve.', icon: Smile },
   { value: '95%', label: 'Employee Retention', note: 'Stable site teams, trained round the year.', icon: Users },
   { value: '100%', label: 'Financial Transparency', note: 'Ask what the staff at your site are paid.', icon: ShieldCheck },
-  { value: '6', label: 'Sectors Served', note: 'Residential, corporate, commercial, education, healthcare, manufacturing.', icon: Building2 },
+  { value: '7', label: 'Sectors Served', note: 'Residential, corporate, commercial, education, healthcare, manufacturing, warehouses.', icon: Building2 },
   { value: 'Pune', label: 'Head Office in Baner', note: 'Serving societies and businesses across Pune.', icon: MapPin, accent: true },
 ];
 
@@ -437,9 +437,9 @@ function SectorsPage() {
           <>
             KARGAR provides{' '}
             <Link to="/facility-management-company-pune" style={{ color: "#A74423", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px" }}>facility management services in Pune</Link>{' '}
-            for six sectors: housing societies, corporate offices, commercial complexes, educational institutes, healthcare
-            facilities and manufacturing plants. Each runs differently, so we plan housekeeping, security and technical
-            maintenance around the way your property is used.
+            for seven sectors: housing societies, corporate offices, commercial complexes, educational institutes,
+            healthcare facilities, manufacturing plants and warehouses. Each runs differently, so we plan the services
+            around the way your property is used.
           </>
         }
         image="/images/page/services-hero.webp"

@@ -12,14 +12,15 @@ const VERIFIED_COMPANY_STATISTICS = [
   { value: '100%', label: 'Financial Transparency' },
 ];
 
-/** Sectors listed in the Company Brochure ("Sectors We Work In"). */
-const BROCHURE_SECTORS = [
+/** Same sectors as features/sectors/config/sectors.ts. */
+const SECTORS = [
   { title: 'Housing Societies', iconKey: 'home' },
   { title: 'Corporate Offices', iconKey: 'building' },
   { title: 'Commercial Complexes', iconKey: 'store' },
   { title: 'Educational Institutes', iconKey: 'graduation-cap' },
   { title: 'Healthcare', iconKey: 'plus-square' },
   { title: 'Manufacturing', iconKey: 'factory' },
+  { title: 'Warehouses', iconKey: 'package' },
 ];
 
 export const serviceCategories: Record<string, Category> = {
@@ -63,7 +64,7 @@ export const serviceCategories: Record<string, Category> = {
       { title: 'Breakdown Coordination', description: 'Faults outside the PPM schedule escalated and coordinated, with OEMs or specialist vendors brought in where needed.', iconKey: 'phone-call' },
       { title: 'Resident Technicians', description: 'Electricians, plumbers, STP operators or fire technicians deployed on site.', iconKey: 'hard-hat' },
     ],
-    industries: BROCHURE_SECTORS,
+    industries: SECTORS,
     process: [
       { title: 'Asset Survey', description: 'We list your systems and equipment, their condition, and any existing AMCs or OEM warranties.' },
       { title: 'PPM Calendar', description: 'A preventive maintenance schedule is drawn up from OEM recommendations and how the site is used.' },
@@ -121,7 +122,7 @@ export const serviceCategories: Record<string, Category> = {
       { title: 'Trained, Stable Staff', description: 'Skill, safety and behavioural training round the year by Field Trainers and Quality Managers, so staff stay longer and know the site.', iconKey: 'graduation-cap' },
       { title: '100% Financial Transparency', description: 'You have the right to ask what compensation is paid to the staff deployed at your site.', iconKey: 'badge-check' },
     ],
-    industries: BROCHURE_SECTORS,
+    industries: SECTORS,
     process: [
       { title: 'Site Walk-Through', description: 'We visit the property with the committee or admin team to see the areas, footfall, timings and how services are run today.' },
       { title: 'Roles, Shifts & Checklists', description: 'We propose the team for each service, their shifts, and the checklists and SOPs they will work to.' },

@@ -24,8 +24,8 @@ const contactHighlights: FeatureItem[] = [
   { title: 'Trusted Partner', text: 'Reliable solutions for your business', icon: BadgeCheck },
 ];
 
-// Property types from the Company Profile (p.3-4). KARGAR's documented footprint is Pune only.
-const servedPropertyTypes = ['Residential Societies', 'Corporate Offices', 'Commercial Complexes', 'Educational Institutes', 'Manufacturing Plants'];
+// Property types from the Company Profile (p.3-4), plus warehouses (owner, 2026-12-29). KARGAR's documented footprint is Pune only.
+const servedPropertyTypes = ['Residential Societies', 'Corporate Offices', 'Commercial Complexes', 'Educational Institutes', 'Plants and Warehouses'];
 
 function ContactSection() {
   const phone = useBusinessPhone();

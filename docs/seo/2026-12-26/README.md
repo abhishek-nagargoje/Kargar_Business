@@ -10,7 +10,7 @@
 | [`query_map.csv`](query_map.csv) | 540 researched searches, each with one owner page |
 | [`redirect_manifest.csv`](redirect_manifest.csv) | 36 alias redirects and their result |
 | [`internal_link_pairs.csv`](internal_link_pairs.csv) | The 32 requested links, before and after |
-| [`held_pages.csv`](held_pages.csv) | 28 pages not published, with the evidence each needs |
+| [`held_pages.csv`](held_pages.csv) | 27 pages not published, with the evidence each needs |
 | [`LOCAL_SEO_ACTIONS.md`](LOCAL_SEO_ACTIONS.md) | Business Profile, listings, reviews and link prospects |
 | [`REPORTING_PLAN.md`](REPORTING_PLAN.md) | Keyword set and checks for days 0, 7, 28, 56 and 90 |
 | [`before/`](before/), [`after/`](after/) | Crawl of production, and crawl of the new local build |
@@ -30,7 +30,7 @@ H1s, descriptions, canonicals and page URLs did not change.
 - **Pune housekeeping:** new opening, the managed or staff-only comparison near the top, a second button that jumps to it, and an example inspection record marked as illustrative.
 - **Baner housekeeping:** new opening, office and housing society comparison, and a survey checklist that prints on one page.
 - **Other service pages:** shift handover, monthly report and asset register examples (marked as illustrative), a facility manager role brief, and answers that send job seekers to HR.
-- **Sectors:** a warehouse and distribution subsection inside Manufacturing. There are still six sectors.
+- **Sectors, 29 December:** Warehouses is the seventh sector, on the owner's request, with its own page `/warehouse-facility-management-services-in-pune`. It replaces the warehouse subsection inside Manufacturing. Housekeeping is no longer offered in the Healthcare sector on the start page and `/sectors`. The page `/healthcare-housekeeping-services-pune` is unchanged.
 - **Guides:** links to the official EPFO and ESIC employer searches and the Ministry of Home Affairs licence FAQ. They explain what a buyer can check and do not say that KARGAR is endorsed.
 - **Enquiry form:** one option renamed so warehouse and loading enquiries fit. The option ids, email routing and validation did not change.
 - **Page loading:** the homepage, main site pages, service hubs and `/resources` no longer go blank for a moment while the app starts.

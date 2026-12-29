@@ -1,7 +1,8 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
 
 export interface ReviewLightboxProps {
   images: string[];
@@ -21,14 +22,14 @@ export function ReviewLightbox({ images, initialIndex, isOpen, onClose }: Review
     setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
   }, [images.length]);
 
-  // Keyboard navigation & ESC
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, isOpen, onClose);
+
+  // Arrow keys change the image
   useEffect(() => {
     if (!isOpen) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
       if (e.key === 'ArrowRight') {
         handleNext();
       }
@@ -39,7 +40,7 @@ export function ReviewLightbox({ images, initialIndex, isOpen, onClose }: Review
 
     window.addEventListener('keydown', handleKeyDown);
     return () => { window.removeEventListener('keydown', handleKeyDown); };
-  }, [isOpen, handleNext, handlePrev, onClose]);
+  }, [isOpen, handleNext, handlePrev]);
 
   if (!isOpen) return null;
 
@@ -53,7 +54,9 @@ export function ReviewLightbox({ images, initialIndex, isOpen, onClose }: Review
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 backdrop-blur-md"
+        ref={dialogRef}
+        tabIndex={-1}
+        className="fixed inset-0 z-[210] outline-none flex items-center justify-center bg-black/95 backdrop-blur-md"
         role="dialog"
         aria-modal="true"
         aria-label="Image Lightbox"

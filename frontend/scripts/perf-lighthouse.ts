@@ -6,7 +6,7 @@
  *   npx tsx --tsconfig scripts/tsconfig.seo.json scripts/perf-lighthouse.ts <label> <outDir>
  *
  * Needs a Chromium: set CHROME_PATH, or it uses the newest Playwright Chromium. Lighthouse itself
- * is fetched with npx (not a project dependency).
+ * is fetched with npx (not a project dependency). PERF_URL=<origin> measures a running site instead of dist/.
  */
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -27,6 +27,9 @@ const ALL_PAGES = [
 const PAGES = process.env.PERF_PAGES ? process.env.PERF_PAGES.split(',') : ALL_PAGES;
 const FORMS = (process.env.PERF_FORMS ?? 'mobile,desktop').split(',') as ('mobile' | 'desktop')[];
 const RUNS = 3;
+// Lighthouse's Chrome does not report navigator.webdriver, so the app would record these loads as visits.
+// gtag.js itself still loads, because its script cost is part of what a visitor gets.
+const BLOCKED = ['*google-analytics.com*', '*analytics.google.com*', '*doubleclick.net*', '*googleadservices.com*', '*//www.google.*', '*//google.com*', '*ahrefs.com*'];
 // Async on purpose: a sync child process would block this process's dist server.
 const run = promisify(execFile);
 
@@ -75,7 +78,8 @@ function parse(file: string): Run {
 async function main() {
   const [label = 'run', outDir = 'perf-output'] = process.argv.slice(2);
   mkdirSync(outDir, { recursive: true });
-  const { server, baseUrl } = await startDistServer(4183);
+  const local = process.env.PERF_URL ? undefined : await startDistServer(4183);
+  const baseUrl = process.env.PERF_URL ?? local?.baseUrl ?? '';
   const chrome = chromePath();
   const rows: string[] = ['label,page,form_factor,median_lcp_ms,median_cls,median_tbt_ms,median_fcp_ms,median_si_ms,median_score,lcp_element,transfer_kb,js_kb,image_kb,css_kb,font_kb,runs_lcp_ms,runs_cls'];
   try {
@@ -85,7 +89,7 @@ async function main() {
         for (let i = 0; i < RUNS; i++) {
           const file = join(outDir, `${label}-${formFactor}-${page.replace(/\W+/g, '_') || 'home'}-${i}.json`);
           // Reports already on disk are reused, so an interrupted session can resume. Use a new label to re-measure.
-          if (!existsSync(file)) await run('npx', ['-y', 'lighthouse@12', baseUrl + page, '--quiet', '--only-categories=performance', '--output=json', `--output-path=${file}`, `--chrome-path=${chrome}`, '--chrome-flags=--headless=new --no-first-run', ...(formFactor === 'desktop' ? ['--preset=desktop'] : [])], { shell: true, maxBuffer: 64 * 1024 * 1024 });
+          if (!existsSync(file)) await run('npx', ['-y', 'lighthouse@12', baseUrl + page, '--quiet', '--only-categories=performance', '--output=json', `--output-path=${file}`, `--chrome-path=${chrome}`, '"--chrome-flags=--headless=new --no-first-run --ignore-certificate-errors"', ...BLOCKED.map((pattern) => `--blocked-url-patterns=${pattern}`), ...(formFactor === 'desktop' ? ['--preset=desktop'] : [])], { shell: true, maxBuffer: 64 * 1024 * 1024 }).catch((error: unknown) => { if (!existsSync(file)) throw error; /* Windows: Chrome's temp folder is sometimes still locked after the report is written. */ });
           runs.push(parse(file));
         }
         const m = (k: keyof Run) => median(runs.map((r) => r[k] as number));
@@ -95,7 +99,7 @@ async function main() {
       }
     }
   } finally {
-    server.close();
+    local?.server.close();
   }
   writeFileSync(join(outDir, `${label}-summary.csv`), `${rows.join('\n')}\n`);
 }

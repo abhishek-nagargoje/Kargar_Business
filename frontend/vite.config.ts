@@ -43,7 +43,7 @@ export default defineConfig({
         // page's code-split chunks actually import — no behavior change, smaller initial payload.
         manualChunks: {
           'vendor-react': ['react', 'react-dom', 'react-router'],
-          'vendor-animation': ['gsap', '@gsap/react', 'framer-motion'],
+          'vendor-animation': ['framer-motion'],
           'vendor-swiper': ['swiper'],
           'vendor-data': ['@tanstack/react-query'],
           // Separate from react-query: loaded on first database use (see src/supabase/lazy.ts), not with every page.

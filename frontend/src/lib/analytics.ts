@@ -140,6 +140,12 @@ export function trackCtaClick(params: GtagEventParams): void {
   trackEvent('cta_click', params);
 }
 
+/** First edit of the enquiry form in a visit. Ids and site paths only, never what was typed. */
+export function trackFormStart(params: GtagEventParams): void {
+  if (!isTrackingEnabled()) return;
+  trackEvent('contact_form_start', params);
+}
+
 /** Call only after the backend has confirmed the lead was saved. */
 export function trackFormSubmission(params: GtagEventParams): void {
   if (!isTrackingEnabled()) return;

@@ -40,6 +40,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Questions to Ask Every Vendor',
+        printLabel: 'Print vendor questions',
         groups: [
           {
             title: 'Staff',
@@ -141,6 +142,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Daily Tasks',
+        printLabel: 'Print daily tasks',
         groups: [
           { title: 'Work areas', items: ['Sweep and mop floors; vacuum carpets', 'Dust desks, cabinets and window sills', 'Empty bins and replace liners', 'Segregate wet and dry waste'] },
           { title: 'Washrooms', items: ['Clean and disinfect toilets, urinals and basins', 'Clean mirrors and wipe fixtures', 'Refill soap, tissue and hand towels', 'Mop floors and check for odour; repeat on a fixed round'] },
@@ -150,6 +152,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Weekly Tasks',
+        printLabel: 'Print weekly tasks',
         groups: [
           { title: 'Surfaces', items: ['Clean glass partitions and doors', 'Wipe chairs and furniture in detail', 'Dust phones, keyboards and shared equipment (as permitted)'] },
           { title: 'Washrooms and pantry', items: ['Descale taps, basins and tiles', 'Clean refrigerator and microwave interiors', 'Deep-clean waste bins'] },
@@ -159,6 +162,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Monthly and Periodic Tasks',
+        printLabel: 'Print monthly tasks',
         groups: [
           { title: 'Floors', items: ['Machine scrubbing of hard floors', 'Shampooing or deep vacuuming of carpets (periodic)'] },
           { title: 'High and hidden areas', items: ['High-level dusting of ducts, vents and light fittings', 'Cleaning behind and under furniture', 'Fan and fixture cleaning'] },
@@ -354,7 +358,7 @@ export const guidePageList: GuidePageContent[] = [
     h1: 'How to Choose a Security Agency in Pune',
     standfirst: 'A practical checklist for admin managers, plant heads and society committees comparing security agencies.',
     datePublished: '2026-11-17',
-    dateModified: '2026-11-17',
+    dateModified: '2026-12-26',
     intro: [
       'Choosing a security agency is mostly about checking things that are easy to promise and hard to see: whether the agency is licensed, whether guards are verified and paid properly, and whether anyone actually supervises the posts. A low monthly rate means little if a post is empty at 2 a.m. or the agency stops paying PF. This guide lists what to check, what to ask for in writing, and the warning signs, whichever agency you choose.',
     ],
@@ -373,6 +377,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Documents to Ask Every Security Agency For',
+        printLabel: 'Print document list',
         intro: 'Ask for these in writing. An agency that hesitates over any of them is telling you something.',
         groups: [
           { title: 'Licence', items: ['A current licence under the Private Security Agencies (Regulation) Act, 2005 (PSARA), issued by the state’s Controlling Authority', 'Confirmation that the licence covers the area where your site is located'] },
@@ -423,6 +428,7 @@ export const guidePageList: GuidePageContent[] = [
         heading: 'Why Compliance Is Your Problem Too',
         paragraphs: [
           'When you outsource security, your organisation or society is generally treated as the principal employer for the deployed guards. If an agency fails to pay PF or ESIC contributions, the principal employer can end up liable for them. That is why proof of payment matters more than a registration number on a letterhead.',
+          'Read the licence itself, not only the claim. The Ministry of Home Affairs [FAQ on PSARA licences](https://www.mha.gov.in/files/documents/FAQ_10012023.pdf), dated January 2023, says the licence is granted by the state’s Controlling Authority, can cover one district, several districts or the whole state, and is valid for five years. Check that your district is listed and that the date has not passed.',
           'Under-pricing is the usual cause. A rate that cannot cover the legal wage, contributions and relief staff means something is being cut, and it is usually the guards’ pay or the relief cover. Our [housekeeping cost guide](/resources/housekeeping-cost-pune) explains the same cost structure for housekeeping contracts, and it applies to security in the same way.',
         ],
       },
@@ -604,6 +610,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: '4. Hand Over From the Outgoing Vendor',
+        printLabel: 'Print handover checklist',
         intro: 'Most problems in a vendor change come from things nobody listed. Collect these before the outgoing vendor leaves.',
         groups: [
           { title: 'Assets and keys', items: ['An asset list with the condition of each item', 'Keys, access cards and passwords for panels, CCTV and access control', 'Tools, machines and stock that belong to the society'] },
@@ -726,7 +733,7 @@ export const guidePageList: GuidePageContent[] = [
     h1: 'How to Compare Housekeeping Quotations in Pune',
     standfirst: 'For admin managers, procurement teams and society committees holding two or three housekeeping quotations that do not quite match.',
     datePublished: '2026-12-17',
-    dateModified: '2026-12-17',
+    dateModified: '2026-12-26',
     intro: [
       'Two housekeeping quotations for the same building can differ because they cover different things: one includes consumables and a supervisor, another leaves them out. Comparing the monthly totals alone hides that. This guide gives you one sheet to line the quotations up item by item, and a way to make their totals comparable.',
     ],
@@ -770,9 +777,17 @@ export const guidePageList: GuidePageContent[] = [
       },
       {
         kind: 'prose',
+        heading: 'Checking the PF and ESIC Lines',
+        paragraphs: [
+          'If a quotation lists PF and ESIC, look the company up yourself. The [EPFO establishment search](https://unifiedportal-emp.epfindia.gov.in/publicPortal/no-auth/misReport/home/loadEstSearchHome) and the [ESIC employer search](https://portal.esic.gov.in/EmployerSearch) are both public. Search by the exact legal name on the quotation, because trading names are often not listed.',
+          'A listing shows that an employer is registered. It does not show that contributions are being paid for the people who will work at your site, so still ask each company for recent challans and how you can check them during the contract.',
+        ],
+      },
+      {
+        kind: 'prose',
         heading: 'Managed Contract and Manpower Quotations',
         paragraphs: [
-          'A managed housekeeping contract and a manpower supply quotation are not the same product, so their totals are not directly comparable. In a managed contract the provider owns the scope, supervision and quality checks; with manpower supply your own team directs the staff. The [comparison of the two models](/housekeeping-services-pune) on our housekeeping page shows who provides what. If you want staff only, see [housekeeping staff in Pune](/housekeeping-staff-pune).',
+          'A managed housekeeping contract and a manpower supply quotation are not the same product, so their totals are not directly comparable. In a managed contract the provider owns the scope, supervision and quality checks; with manpower supply your own team directs the staff. The [comparison of the two models](/housekeeping-services-pune#compare-staffing) on our housekeeping page shows who provides what. If you want staff only, see [housekeeping staff in Pune](/housekeeping-staff-pune).',
         ],
       },
     ],
@@ -808,7 +823,7 @@ export const guidePageList: GuidePageContent[] = [
     h1: 'Warehouse Housekeeping Checklist',
     standfirst: 'A working list for warehouse managers and supervisors. Adjust the areas and frequencies to your own site.',
     datePublished: '2026-12-23',
-    dateModified: '2026-12-23',
+    dateModified: '2026-12-26',
     intro: [
       'Warehouse housekeeping means keeping floors, aisles, docks, storage areas and staff facilities clean, clear and in order. It matters because loose wrap, broken pallets, spills and dust can cause falls, damage stock and slow down picking.',
       'Use the checklist below as a starting point. Busy docks need attention more often than a reserve storage aisle, so set the frequency from traffic and not from floor area alone.',
@@ -817,6 +832,7 @@ export const guidePageList: GuidePageContent[] = [
       {
         kind: 'checklist',
         heading: 'Warehouse Cleaning Checklist',
+        printLabel: 'Print cleaning checklist',
         groups: [
           { title: 'Daily', items: ['Clear shrink-wrap, straps and carton waste from aisles', 'Sweep picking aisles and dock areas', 'Clean up spills at once and mark the wet area', 'Empty bins at packing benches', 'Clean washrooms, pantry and rest areas', 'Check that exits and fire equipment are not blocked'] },
           { title: 'Weekly', items: ['Clean under the lowest rack level', 'Remove broken pallets', 'Wipe packing benches, handrails and switch areas', 'Clean dock doors and the area around dock plates', 'Clear the yard, drains and entrance'] },
@@ -858,6 +874,13 @@ export const guidePageList: GuidePageContent[] = [
           { title: 'If something is wrong', items: ['Whom to tell about spills, leaks or rack damage', 'When to close an aisle', 'How the fault is recorded'] },
         ],
       },
+      {
+        kind: 'prose',
+        heading: 'Who Should Own Each Task',
+        paragraphs: [
+          'Cleaning slips when it is an extra job for people who already have one. Decide which tasks belong to a cleaner, which to the floor team and which to the gate. Helpers can clear wrap and pallets as they work, if it is written into the [warehouse manpower](/warehouse-manpower-services-in-pune) plan for the shift. Guards can report blocked exits, poor lighting and open dock doors on their rounds, which is part of [warehouse security](/warehouse-security-services-in-pune). Neither replaces a named person who cleans and signs the sheet.',
+        ],
+      },
     ],
     faqs: [
       { question: 'What is warehouse housekeeping?', answer: 'It is the routine work of keeping a warehouse clean, clear and in order, including floors, aisles, docks, waste, washrooms and staff areas.' },
@@ -891,7 +914,7 @@ export const guidePageList: GuidePageContent[] = [
     h1: 'Warehouse Manpower Planning',
     standfirst: 'A simple method for working out how many people each warehouse shift needs.',
     datePublished: '2026-12-23',
-    dateModified: '2026-12-23',
+    dateModified: '2026-12-26',
     intro: [
       'Warehouse manpower planning starts with the work, not the floor area. Two warehouses of the same size can need very different teams if one ships full pallets and the other packs single orders.',
       'The method is to measure the work in one shift, divide it by what one person can do, and then add cover for absence and weekly offs. Use figures measured at your own site.',
@@ -936,7 +959,7 @@ export const guidePageList: GuidePageContent[] = [
           ['Pickers', 'Collecting the right item and quantity'],
           ['Packers', 'Packing, labelling and passing parcels to dispatch'],
           ['Dispatch staff', 'Sorting, staging and vehicle handover'],
-          ['Support staff', 'Housekeeping, security and maintenance'],
+          ['Support staff', 'Housekeeping, [gate and dock security](/warehouse-security-services-in-pune) and maintenance. Plan these posts by hours to be covered, not by volume'],
         ],
       },
       {

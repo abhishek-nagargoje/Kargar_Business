@@ -18,6 +18,151 @@ const SECURITY_PILLAR = { label: 'Security Services Pune', href: '/security-serv
  * prices, deployment times, forklift operators, or how the Mathadi Act applies to a site.
  */
 export const warehousePages: PuneLandingPageContent[] = [
+  // ───────────────────────────── WAREHOUSE FACILITY MANAGEMENT ─────────────────────────────
+  {
+    path: '/warehouse-facility-management-services-in-pune',
+    cluster: 'facility-management',
+    parent: FM_PILLAR,
+    breadcrumbLabel: 'Warehouse Facility Management',
+    summary: 'Housekeeping, security, manpower and building upkeep for warehouses in Pune, under one contract.',
+    seo: {
+      description:
+        'Warehouse facility management services in Pune: housekeeping, dock and gate security, floor staff and building upkeep under one contract and one site manager.',
+      keywords: ['Warehouse Facility Management Services in Pune', 'Facility Management for Warehouses in Pune', 'Warehouse Facility Management Company in Pune'],
+    },
+    h1: 'Warehouse Facility Management Services in Pune',
+    heroSubtitle:
+      'For warehouse managers and operations heads: clean aisles, controlled docks, staffed shifts and working utilities, under one contract and one KARGAR site manager.',
+    heroImage: heroImages.technicians,
+    intro: [
+      'KARGAR provides warehouse facility management services in Pune for godowns, distribution centres, fulfilment sites and factory stores. One contract can cover housekeeping, security, floor staff and the upkeep of power, water and fire systems, so your warehouse manager deals with one team instead of four vendors.',
+      'We run the building and the support staff. We do not rent storage space, move freight or operate warehouse software. Stock, systems and transport stay with your team or your logistics partner.',
+    ],
+    sections: [
+      {
+        kind: 'table',
+        heading: 'What Warehouse Facility Management Covers',
+        intro: 'Take the full set or only the lines you need. The written scope follows a walk through your site.',
+        caption: 'Warehouse facility management services and what each one covers',
+        columns: ['Service', 'What it covers at a warehouse', 'More detail'],
+        rows: [
+          ['Housekeeping', 'Aisles, rack bases, docks, washrooms, office and yard', '[Warehouse housekeeping](/industrial-housekeeping-services-pune)'],
+          ['Security', 'Vehicle gate, dock doors, dispatch checks and night patrols', '[Warehouse security](/warehouse-security-services-in-pune)'],
+          ['Floor staff', 'Helpers, pickers, packers and shift supervisors', '[Warehouse manpower](/warehouse-manpower-services-in-pune)'],
+          ['Dock labour', 'Loading and unloading teams for trucks and containers', '[Loading and unloading labour](/loading-unloading-labour-contractor-in-pune)'],
+          ['Power and lighting', 'LT panels, distribution boards, cabling, DG sets and UPS', '[Electrical maintenance](/electrical-maintenance-services-pune)'],
+          ['Water and fire systems', 'Pumps, plumbing, fire alarm and fire-fighting systems', '[Facility maintenance](/facility-maintenance-services-pune)'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'How a Warehouse Differs From a Plant',
+        intro: 'Both are industrial sites, but they fail in different places. The plan for a warehouse starts at the dock.',
+        caption: 'Differences between a manufacturing plant and a warehouse that change the facility plan',
+        columns: ['What changes', 'Manufacturing plant', 'Warehouse'],
+        rows: [
+          ['The day follows', 'Production shifts', 'Inbound trucks and dispatch cut-offs'],
+          ['Main risk for security', 'Worker, material and contractor gates', 'Dock doors, seals and outgoing vehicles'],
+          ['Hardest area to keep clean', 'Shop floor and canteen', 'Aisles and docks, while goods are moving'],
+          ['Staff numbers', 'Mostly steady from shift to shift', 'Rise in sale periods and at month end'],
+          ['What a power cut stops', 'Production lines', 'Lighting, scanners, dock equipment and dispatch'],
+        ],
+        note: 'If you run production on the same site, see [industrial facility management in Pune](/industrial-facility-management-pune).',
+      },
+      {
+        kind: 'steps',
+        heading: 'One Dispatch Day, One Team',
+        intro: 'The value of a single contract shows when the services have to work around each other. A typical day can run like this.',
+        steps: [
+          { title: 'Before the first truck', description: 'Housekeeping clears the docks and main aisles, guards open the gate register, and the supervisor checks attendance against the plan.' },
+          { title: 'Inbound hours', description: 'Guards log vehicles and send them to the allotted dock. Shrink-wrap and broken pallet pieces are cleared between unloads.' },
+          { title: 'Picking and packing', description: 'Cleaning moves to the washrooms, pantry and quiet aisles, so floor staff keep the picking routes free.' },
+          { title: 'Dispatch cut-off', description: 'No cleaning or planned maintenance takes place at active docks. Guards check each vehicle against your dispatch document.' },
+          { title: 'After dispatch', description: 'Deep cleaning, lamp changes and planned maintenance use the quiet hours. Open points go into the handover note for the night team.' },
+        ],
+      },
+      {
+        kind: 'compare',
+        heading: 'Who Looks After What',
+        intro: 'Agreeing this split before work starts avoids gaps later.',
+        left: {
+          title: 'Usually stays with your team or its vendors',
+          items: [
+            'Stock counts, inventory accuracy and warehouse software',
+            'Racking inspection and load limits',
+            'Forklifts, dock levellers and conveyors',
+            'Transport, freight and customer returns decisions',
+          ],
+        },
+        right: {
+          title: 'Can be handed to KARGAR',
+          items: [
+            'Housekeeping of floors, docks, washrooms, office and yard',
+            'Guards for the gate, docks and night patrols',
+            'Helpers, pickers, packers, loaders and shift supervisors',
+            'Upkeep of electrical, DG, UPS, plumbing, water and fire systems',
+          ],
+        },
+      },
+      {
+        kind: 'cards',
+        heading: 'What Your Warehouse Manager Sees',
+        intro: 'Daily, weekly and monthly reports can be part of the contract. The format is agreed with you.',
+        columns: 2,
+        items: [
+          { title: 'Attendance by shift', description: 'Planned against present for every role, with the relief arranged for each gap.' },
+          { title: 'Gate and dock exceptions', description: 'Vehicles held, broken seals, missing papers and doors found open.' },
+          { title: 'Cleaning rounds', description: 'Areas completed, areas missed because of traffic, and when they are done instead.' },
+          { title: 'Maintenance due and done', description: 'Planned visits as per OEM schedules, breakdowns reported and what is still open.' },
+        ],
+      },
+      {
+        kind: 'steps',
+        heading: 'How to Start',
+        steps: [
+          { title: 'Site walk', description: 'We walk the gate, yard, docks, aisles and utility areas with your team and note who does each job today.' },
+          { title: 'Written scope', description: 'You receive the roles, shifts, cleaning plan, guard posts and maintenance list, with the split of duties.' },
+          { title: 'Phased changeover', description: 'Services move together or one at a time as current contracts end, so the gate and docks are never uncovered.' },
+          { title: 'Induction and review', description: 'Staff are police-verified before deployment and inducted on your safety rules. We review the plan with you after the first weeks.' },
+        ],
+      },
+      {
+        kind: 'prose',
+        heading: 'Warehouse Areas in Pune',
+        paragraphs: [
+          'We operate from Baner and plan warehouse services for sites across Pune and Pimpri-Chinchwad, including Chakan, Bhosari, Talegaon and Hadapsar. Coverage for each site is confirmed after the visit, based on its location, shifts and the roles you need.',
+          'Two free guides help you prepare: the [warehouse housekeeping checklist](/resources/warehouse-housekeeping-checklist) and the [warehouse manpower planning guide](/resources/warehouse-manpower-planning).',
+        ],
+      },
+    ],
+    faqs: [
+      { question: 'What is warehouse facility management?', answer: 'It is the running of everything around the stock: housekeeping, security, support staff and the upkeep of power, water and fire systems, planned as one service under one contract.' },
+      { question: 'Do you provide warehouse space, transport or 3PL services?', answer: 'No. We provide the people and the building upkeep for a warehouse you own or lease. Storage, freight and warehouse software stay with you or your logistics partner.' },
+      { question: 'Can we start with one service?', answer: 'Yes. Many sites start with security, housekeeping or manpower alone and add the rest when other contracts end.' },
+      { question: 'Do you maintain forklifts, racking or dock equipment?', answer: 'These usually stay with your team or the equipment vendor. If you want us to coordinate the vendor visits, tell us during the site walk so it can be written into the scope.' },
+      { question: 'What decides the cost of warehouse facility management?', answer: 'The floor area, number of gates and docks, shifts, roles needed, equipment to be maintained and who supplies materials. We quote after the site walk.' },
+      { question: 'Who employs the staff at our warehouse?', answer: 'KARGAR does. Staff are police-verified before deployment, and we handle wages, PF and ESIC. You can ask what the people at your site are paid.' },
+    ],
+    relatedLinks: [
+      { label: 'Warehouse Security Services', href: '/warehouse-security-services-in-pune' },
+      { label: 'Warehouse Manpower Services', href: '/warehouse-manpower-services-in-pune' },
+      { label: 'Loading Unloading Labour', href: '/loading-unloading-labour-contractor-in-pune' },
+      { label: 'Industrial Facility Management', href: '/industrial-facility-management-pune' },
+    ],
+    ctaHeading: 'Plan One Contract for Your Warehouse',
+    ctaText: 'Share your locality, floor area, number of docks, shifts and the services you have today. We will arrange a site walk and send a written scope.',
+    ctaLabel: 'Request a Warehouse Site Visit',
+    serviceType: 'Warehouse Facility Management',
+    enquiryService: 'facility-management',
+    review: {
+      ...reviewed([
+        'Forklifts, racking and dock equipment are outside the standard scope (page states this)',
+        'One warehouse contract that may be described, with permission, and site photographs',
+      ]),
+      lastReviewed: '2026-12-29',
+    },
+  },
+
   // ───────────────────────────── WAREHOUSE SECURITY ─────────────────────────────
   {
     path: '/warehouse-security-services-in-pune',
@@ -26,12 +171,10 @@ export const warehousePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Warehouse Security',
     summary: 'Gate, dock and night guards for warehouses, godowns and distribution centres in Pune.',
     seo: {
-      title: 'Warehouse Security in Pune',
       description:
         'Warehouse security services in Pune for godowns and distribution centres: gate and dock guards, vehicle checks, dispatch records and planned night patrols.',
       keywords: ['Warehouse Security Services in Pune', 'Warehouse Security Guard Services', 'Security Guard for Warehouse', 'Godown Security Services'],
     },
-    eyebrow: 'Warehouse Security',
     h1: 'Warehouse Security Services in Pune',
     heroSubtitle:
       'Police-verified guards for warehouses, godowns and distribution centres, posted where goods, vehicles and people change hands.',
@@ -64,7 +207,7 @@ export const warehousePages: PuneLandingPageContent[] = [
         steps: [
           { title: 'Arrival', description: 'The guard records the vehicle, driver and papers, and tells the dock team.' },
           { title: 'Dock allocation', description: 'The vehicle waits in the yard until your team allots a dock.' },
-          { title: 'Seal check', description: 'If your procedure uses seals, the seal number is compared with the paperwork before the doors open.' },
+          { title: 'Seal check', description: 'If your procedure uses seals, the seal number is compared with the paperwork before the doors open. A broken or mismatched seal is noted and reported, and the vehicle waits until your team decides what to do.' },
           { title: 'Loading or unloading', description: 'The dock stays limited to the people assigned to that vehicle.' },
           { title: 'Exit', description: 'The guard compares the vehicle with the dispatch document or gate pass, then records the exit.' },
         ],
@@ -103,7 +246,7 @@ export const warehousePages: PuneLandingPageContent[] = [
         heading: 'Warehouse Security Areas in Pune',
         paragraphs: [
           'We operate from Baner and plan guarding for sites across Pune and Pimpri-Chinchwad, including industrial areas such as Chakan, Bhosari and Talegaon. Coverage for a specific site is confirmed during the site visit.',
-          'For production plants with contractor gates and shift changeovers, see [industrial security services in Pune](/industrial-security-services-pune). The same site can also take [warehouse manpower](/warehouse-manpower-services-in-pune) and [warehouse housekeeping](/industrial-housekeeping-services-pune) from KARGAR.',
+          'For production plants with contractor gates and shift changeovers, see [industrial security services in Pune](/industrial-security-services-pune). The same site can also take [warehouse manpower](/warehouse-manpower-services-in-pune) and [warehouse housekeeping](/industrial-housekeeping-services-pune) from KARGAR. If you are setting shift numbers at the same time, our [warehouse manpower planning guide](/resources/warehouse-manpower-planning) shows the calculation.',
         ],
       },
     ],
@@ -117,7 +260,7 @@ export const warehousePages: PuneLandingPageContent[] = [
     relatedLinks: [
       { label: 'Industrial Security Services', href: '/industrial-security-services-pune' },
       { label: 'Warehouse Manpower Services', href: '/warehouse-manpower-services-in-pune' },
-      { label: 'Industrial Housekeeping Services', href: '/industrial-housekeeping-services-pune' },
+      { label: 'Warehouse Facility Management', href: '/warehouse-facility-management-services-in-pune' },
       { label: 'Guard Post Planning Sheet', href: '/resources/security-guard-post-planning-pune' },
     ],
     ctaHeading: 'Get a Warehouse Security Plan',
@@ -136,12 +279,10 @@ export const warehousePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Warehouse Manpower',
     summary: 'Warehouse helpers, pickers, packers and supervisors for sites in Pune, on KARGAR’s payroll.',
     seo: {
-      title: 'Warehouse Manpower in Pune',
       description:
         'Warehouse manpower services in Pune: helpers, pickers, packers and supervisors on KARGAR’s payroll, police-verified, with attendance, PF and ESIC handled.',
       keywords: ['Warehouse Manpower Services in Pune', 'Warehouse Staffing Services in Pune', 'Warehouse Labour Contractor in Pune', 'Picker Packer Manpower in Pune'],
     },
-    eyebrow: 'Warehouse Manpower',
     h1: 'Warehouse Manpower Services in Pune',
     heroSubtitle:
       'Helpers, pickers, packers and supervisors for warehouses and distribution centres, employed and verified by KARGAR.',
@@ -164,7 +305,7 @@ export const warehousePages: PuneLandingPageContent[] = [
           ['Sorter and dispatch helper', 'Sorting by route or courier and staging for loading', 'Dispatch area'],
           ['Shift supervisor', 'Attendance, work allocation and daily reporting', 'Whole shift'],
         ],
-        note: 'For truck and container work, see [loading and unloading labour in Pune](/loading-unloading-labour-contractor-in-pune).',
+        note: 'For truck and container work, see [loading and unloading labour in Pune](/loading-unloading-labour-contractor-in-pune). If helpers will also keep aisles and docks clear, agree the tasks from our [warehouse housekeeping checklist](/resources/warehouse-housekeeping-checklist).',
       },
       {
         kind: 'cards',
@@ -230,7 +371,7 @@ export const warehousePages: PuneLandingPageContent[] = [
     relatedLinks: [
       { label: 'Loading Unloading Labour', href: '/loading-unloading-labour-contractor-in-pune' },
       { label: 'Warehouse Security Services', href: '/warehouse-security-services-in-pune' },
-      { label: 'Industrial Facility Management', href: '/industrial-facility-management-pune' },
+      { label: 'Warehouse Facility Management', href: '/warehouse-facility-management-services-in-pune' },
       { label: 'Warehouse Manpower Planning Guide', href: '/resources/warehouse-manpower-planning' },
     ],
     ctaHeading: 'Request Warehouse Manpower',
@@ -250,19 +391,17 @@ export const warehousePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Loading Unloading Labour',
     summary: 'Loading and unloading labour for warehouses, factories and other business sites in Pune.',
     seo: {
-      title: 'Loading Unloading Labour Pune',
       description:
         'Loading unloading labour contractor in Pune for warehouses and factories: teams for trucks, containers and dock work on contract. Not for house shifting.',
       keywords: ['Loading Unloading Labour Contractor in Pune', 'Loader Unloader Manpower Supply in Pune', 'Truck Unloading Labour', 'Container Unloading Labour'],
     },
-    eyebrow: 'Loading and Unloading',
     h1: 'Loading Unloading Labour Contractor in Pune',
     heroSubtitle:
       'Loading and unloading teams for warehouses, factories and distribution centres. This is a contract service for businesses, not house shifting.',
     heroImage: heroImages.building,
     intro: [
       'KARGAR works as a loading unloading labour contractor in Pune for business sites that receive or dispatch goods. A late or short team at the dock holds up vehicles, blocks the yard and pushes dispatch past its cut-off. The work needs the right number of people, at the right hours, with one person responsible for them.',
-      'We do not provide packers and movers, transport or household shifting. Your business arranges the vehicles and goods, and we agree the labour, timings and supervision with you.',
+      'We do not provide packers and movers, transport, household shifting or construction labour. Your business arranges the vehicles and goods, and we agree the labour, timings and supervision with you.',
     ],
     sections: [
       {
@@ -286,7 +425,7 @@ export const warehousePages: PuneLandingPageContent[] = [
           ['Busy days or month-end', 'Extra people for agreed dates', 'Dates and expected volume, as early as possible'],
           ['Container arrivals', 'A team booked around the arrival time', 'Container size, packing type and unloading area'],
         ],
-        note: 'For pickers, packers and floor helpers, see [warehouse manpower services in Pune](/warehouse-manpower-services-in-pune).',
+        note: 'To turn vehicles and cartons per shift into a team size, use our [warehouse manpower planning guide](/resources/warehouse-manpower-planning). For pickers, packers and floor helpers, see [warehouse manpower services in Pune](/warehouse-manpower-services-in-pune).',
       },
       {
         kind: 'cards',

@@ -8,7 +8,7 @@ import { buildCanonicalUrl } from '@/lib/seo/canonical';
 import { buildServiceBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { buildCategoryServiceSchema } from '@/lib/seo/schema';
 import { serviceImages } from '../config/images';
-import { footerClusterPages } from '@/features/pune-landing/config/punePages';
+import { footerClusterPages } from '@/features/pune-landing/config/pageIndex';
 import type { ClusterId } from '@/features/pune-landing/domain/types';
 import { Container } from '@/components/ui/Container';
 

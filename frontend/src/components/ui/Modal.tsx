@@ -3,12 +3,15 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { clsx } from 'clsx';
 import { AnimatePresence, motion } from 'framer-motion';
+import { trapTab } from '@/shared/hooks/useDialogFocus';
 import { Button } from './Button';
 
 export interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
+  /** Accessible name for a dialog that shows no title. */
+  label?: string;
   description?: string;
   children: ReactNode;
   footer?: ReactNode;
@@ -27,6 +30,7 @@ export function Modal({
   isOpen,
   onClose,
   title,
+  label,
   description,
   children,
   footer,
@@ -36,7 +40,6 @@ export function Modal({
 }: ModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
-  const lastFocusedRef = useRef<HTMLElement | null>(null);
 
   // Handle escape key + Tab-cycle focus trap
   useEffect(() => {
@@ -49,20 +52,7 @@ export function Modal({
       }
 
       if (e.key === 'Tab' && contentRef.current) {
-        const focusable = contentRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])',
-        );
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (!first || !last) return;
-
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+        trapTab(e, contentRef.current);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -71,20 +61,16 @@ export function Modal({
 
   // Lock body scroll when open; move focus into the dialog on open and back to the
   // triggering element on close, so keyboard/screen-reader users never lose their place.
+  // In the cleanup, because some callers remove the whole dialog instead of setting isOpen to false.
   useEffect(() => {
-    if (isOpen) {
-      lastFocusedRef.current = document.activeElement as HTMLElement | null;
-      document.body.style.overflow = 'hidden';
-      setTimeout(() => {
-        contentRef.current?.focus();
-      }, 100);
-    } else {
-      document.body.style.overflow = '';
-      lastFocusedRef.current?.focus();
-      lastFocusedRef.current = null;
-    }
+    if (!isOpen) return;
+    const opener = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    const timer = setTimeout(() => { contentRef.current?.focus(); }, 100);
     return () => {
+      clearTimeout(timer);
       document.body.style.overflow = '';
+      opener?.focus();
     };
   }, [isOpen]);
 
@@ -126,6 +112,7 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             aria-labelledby={title ? 'modal-title' : undefined}
+            aria-label={title ? undefined : label}
             aria-describedby={description ? 'modal-description' : undefined}
             initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

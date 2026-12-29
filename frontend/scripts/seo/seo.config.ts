@@ -49,6 +49,28 @@ export const REDIRECTS: RedirectRule[] = [
   // GSC reported /home/ -> /home -> / (two hops). Explicit rule so it can be one hop where the
   // platform matches it before trailing-slash stripping.
   { from: '/home/', to: '/', permanent: true },
+  // 2026-12-26: the "in-pune"/"in-baner" spelling of each owner page, plus close synonyms. All were 404.
+  // Never link to these, and never list them in the sitemap (tests/seo-contract.test.ts).
+  ...[
+    'housekeeping-services-pune', 'housekeeping-services-baner', 'security-services-pune', 'security-services-baner',
+    'facility-management-company-pune', 'office-housekeeping-services-pune', 'facility-staffing-services-pune',
+    'commercial-housekeeping-services-pune', 'corporate-housekeeping-services-pune', 'society-housekeeping-services-pune',
+    'housekeeping-staff-pune', 'industrial-housekeeping-services-pune', 'facility-management-for-societies-pune',
+    'office-facility-management-pune', 'commercial-facility-management-pune', 'corporate-security-services-pune',
+    'industrial-security-services-pune', 'society-security-services-pune', 'industrial-facility-management-pune',
+    'facility-maintenance-services-pune', 'facility-maintenance-services-baner', 'electrical-maintenance-services-pune',
+    'hvac-maintenance-services-pune', 'plumbing-maintenance-services-pune', 'building-maintenance-services-pune',
+    'landscaping-services-pune', 'technical-manpower-services-pune', 'school-housekeeping-services-pune',
+    'healthcare-housekeeping-services-pune',
+  ].map((slug) => ({ from: `/${slug.replace(/-(pune|baner)$/, '-in-$1')}`, to: `/${slug}`, permanent: true })),
+  { from: '/stp-operation-and-maintenance-in-pune', to: '/stp-operation-maintenance-pune', permanent: true },
+  { from: '/security-agency-in-pune', to: '/security-services-pune', permanent: true },
+  { from: '/security-guard-services-in-pune', to: '/security-services-pune', permanent: true },
+  { from: '/facility-management-services-in-pune', to: '/facility-management-company-pune', permanent: true },
+  { from: '/housekeeping-agency-in-pune', to: '/housekeeping-services-pune', permanent: true },
+  { from: '/office-cleaning-services-in-pune', to: '/office-housekeeping-services-pune', permanent: true },
+  // Vercel matches sources case-sensitively, so this mixed-case address needs its own rule.
+  { from: '/housekeeping-services-in-Pune', to: '/housekeeping-services-pune', permanent: true },
   // 2026-11-24: generic service-detail pages consolidated into their Pune landing pages.
   ...Object.values(serviceCategories).flatMap((category) =>
     Object.values(allServices)

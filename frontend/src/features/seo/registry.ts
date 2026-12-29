@@ -45,7 +45,7 @@ export const seoRegistry: Record<string, RouteSEOEntry> = {
     path: '/sectors',
     title: 'Sectors We Serve in Pune',
     description:
-      'Facility management for Pune housing societies, offices, commercial complexes, institutes, clinics and plants: housekeeping, security and maintenance by sector.',
+      'Facility management for Pune societies, offices, commercial complexes, institutes, clinics, plants and warehouses, with services and priorities for each sector.',
     keywords: [
       'Facility Management Pune',
       'Facility Management for Housing Societies Pune',

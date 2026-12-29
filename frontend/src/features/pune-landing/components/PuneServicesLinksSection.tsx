@@ -1,15 +1,16 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { clusterPages, clusters } from '../config/punePages';
+import { clusterPages, clusters } from '../config/pageIndex';
 
 /**
  * Hub link block into the Pune topic clusters: one column per cluster, pillar page first with
- * its summary, then every supporting page. Generated from `config/punePages.ts`, so a new page
+ * its summary, then every supporting page. Generated from the page configs, so a new page
  * is linked from the homepage and /services automatically — no separate link list to maintain.
  */
-export function PuneServicesLinksSection({ heading = 'Facility Services Across Pune' }: { heading?: string }) {
+export function PuneServicesLinksSection({ heading = 'Facility Services Across Pune', note }: { heading?: string; note?: ReactNode }) {
   return (
     <section className="py-16 lg:py-20 bg-slate-50">
       <Container size="xl">
@@ -48,6 +49,7 @@ export function PuneServicesLinksSection({ heading = 'Facility Services Across P
             );
           })}
         </div>
+        {note && <p className="mx-auto mt-10 max-w-3xl text-center text-slate-600 leading-relaxed">{note}</p>}
         <p className="text-center mt-10">
           <Link to="/resources" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm">
             Read our facility management guides

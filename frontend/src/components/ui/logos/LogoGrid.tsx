@@ -22,9 +22,10 @@ export function LogoGrid({ logos }: LogoGridProps) {
   );
 }
 
+// Same height as the two moving logo rows and their pause button, so the sections below stay put when the logos arrive.
 export function LogoGridSkeleton({ count = 12 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-5 lg:gap-6 w-full min-w-0">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-5 lg:gap-6 w-full min-w-0 py-4 overflow-hidden h-[268px] md:h-[306px] lg:h-[344px]">
       {Array.from({ length: count }).map((_, i) => (
         <div 
           key={i} 

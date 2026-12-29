@@ -121,6 +121,14 @@ describe('POST /api/enquiry', () => {
     }
   });
 
+  it('rejects an oversized body before validating it', async () => {
+    const { calls, fetchImpl } = mockEmailJs(ok);
+    // Valid JSON apart from its size: only the size limit can reject it.
+    const res = await handleEnquiry(post(' '.repeat(50_000) + JSON.stringify(valid())), ENV, fetchImpl);
+    assert.equal(res.status, 400);
+    assert.equal(calls.length, 0);
+  });
+
   it('rejects non-POST methods', async () => {
     const res = await handleEnquiry(new Request('http://localhost/api/enquiry'), ENV, mockEmailJs(ok).fetchImpl);
     assert.equal(res.status, 405);

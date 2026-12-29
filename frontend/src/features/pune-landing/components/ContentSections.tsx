@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, Printer } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import type { ContentSection, InlineText, WorksheetTool } from '../domain/types';
@@ -8,14 +9,14 @@ import { parseInline } from '../utils/inlineText';
 
 const LINK_CLASS = 'text-orange-600 font-semibold underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm';
 
-/** Renders InlineText, turning `[anchor](/path)` into crawlable <Link> elements. */
+/** Renders InlineText, turning `[anchor](/path)` into crawlable <Link> elements and outside sources into plain links. */
 export function Inline({ text, linkClassName = LINK_CLASS }: { text: InlineText; linkClassName?: string }) {
   return (
     <>
       {parseInline(text).map((part, i) =>
         // Fragment links use a plain <a> so the browser scrolls to the target; client-side
-        // <Link> navigation does not scroll to hashes.
-        part.type === 'link' && part.href.includes('#') ? (
+        // <Link> navigation does not scroll to hashes. Outside sources open in the same tab.
+        part.type === 'link' && (part.href.includes('#') || part.href.startsWith('https://')) ? (
           <a key={i} href={part.href} className={linkClassName}>
             {part.label}
           </a>
@@ -48,6 +49,19 @@ function SectionIntro({ text }: { text?: InlineText }) {
       <Inline text={text} />
     </p>
   );
+}
+
+/** Prints only the section around the button. The class is what the print styles key on, so Ctrl+P still prints the full page. */
+function printSection(button: HTMLElement) {
+  const section = button.closest('section');
+  if (!section) return;
+  document.body.classList.add('kb-print-section');
+  section.classList.add('kb-print-target');
+  window.addEventListener('afterprint', () => {
+    document.body.classList.remove('kb-print-section');
+    section.classList.remove('kb-print-target');
+  }, { once: true });
+  window.print();
 }
 
 function SectionBody({ section, renderTool }: { section: ContentSection; renderTool?: (tool: WorksheetTool) => ReactNode }) {
@@ -182,6 +196,13 @@ function SectionBody({ section, renderTool }: { section: ContentSection; renderT
               </div>
             ))}
           </div>
+          {section.printLabel && (
+            <div className="mt-8 text-center print:hidden">
+              <Button variant="secondary" leftIcon={<Printer className="h-4 w-4" aria-hidden="true" />} onClick={(e) => { printSection(e.currentTarget); }}>
+                {section.printLabel}
+              </Button>
+            </div>
+          )}
         </Container>
       );
 
@@ -250,7 +271,7 @@ export function ContentSections({ sections, startAlt = false, renderTool }: { se
       {sections.map((section, i) => {
         const alt = (i % 2 === 0) === startAlt;
         return (
-          <section key={section.heading} className={`py-14 lg:py-20 ${alt ? 'bg-slate-50' : 'bg-white'}`}>
+          <section key={section.heading} id={'id' in section ? section.id : undefined} className={`scroll-mt-28 py-14 lg:py-20 ${alt ? 'bg-slate-50' : 'bg-white'}`}>
             <SectionBody section={section} renderTool={renderTool} />
           </section>
         );

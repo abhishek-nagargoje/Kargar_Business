@@ -250,7 +250,7 @@ export function VideoUploadCard({ label, error, value, onChange, maxSizeMB = 100
       {isRecorderOpen && (
         <Suspense
           fallback={
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
+            <div className="fixed inset-0 z-[210] flex items-center justify-center bg-black/60">
               <Loader2 className="w-8 h-8 text-orange-500 animate-spin" />
             </div>
           }

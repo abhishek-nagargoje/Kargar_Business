@@ -1,0 +1,33 @@
+source,destination,suggested_anchor,content_link_before,content_link_after,anchor_used
+/,/housekeeping-services-baner,Baner housekeeping,no,yes,Baner housekeeping
+/services,/housekeeping-services-baner,housekeeping in Baner,no,yes,housekeeping in Baner
+/services,/security-services-baner,guard services in Baner,no,yes,security guards in Baner
+/services,/facility-maintenance-services-baner,Baner building maintenance,no,yes,building maintenance in Baner
+/contact-us,/housekeeping-services-baner,request a Baner housekeeping survey,no,yes,Request a Baner housekeeping survey
+/commercial-housekeeping-services-pune,/housekeeping-services-baner,housekeeping for Baner complexes,no,yes,housekeeping in Baner
+/housekeeping-services-baner,/resources/housekeeping-quotation-comparison-pune,compare housekeeping quotations,no,yes,housekeeping quotation comparison
+/housekeeping-services-baner,/office-housekeeping-services-pune,office housekeeping scope,no,yes,office housekeeping scope
+/society-housekeeping-services-pune,/resources/housing-society-facility-management-checklist,society facility checklist,no,yes,society facility management checklist
+/society-housekeeping-services-pune,/resources/housekeeping-quotation-comparison-pune,compare housekeeping proposals,no,yes,housekeeping quotation comparison
+/corporate-housekeeping-services-pune,/resources/office-housekeeping-checklist,office cleaning checklist,no,yes,office housekeeping checklist
+/office-facility-management-pune,/facility-staffing-services-pune,facility manager and front-desk staffing,no,yes,facility staffing
+/facility-management-for-societies-pune,/facility-staffing-services-pune,on-site manager responsibilities,no,yes,facility staffing
+/facility-staffing-services-pune,/office-facility-management-pune,integrated office operations,no,yes,office facility management
+/sectors,/warehouse-manpower-services-in-pune,warehouse staffing and shift cover,no,yes,"pickers, packers, helpers and shift supervisors"
+/sectors,/warehouse-security-services-in-pune,warehouse gate security,no,yes,"guards for gates, docks and night patrols"
+/sectors,/industrial-facility-management-pune,industrial facility management,no,yes,industrial facility management
+/sectors,/corporate-housekeeping-services-pune,housekeeping for IT campuses,no,yes,corporate housekeeping
+/sectors,/corporate-security-services-pune,corporate visitor management,no,yes,corporate security services in Pune
+/warehouse-security-services-in-pune,/resources/warehouse-manpower-planning,warehouse staffing plan,no,yes,warehouse manpower planning guide
+/warehouse-manpower-services-in-pune,/resources/warehouse-housekeeping-checklist,warehouse cleaning checklist,no,yes,warehouse housekeeping checklist
+/resources/warehouse-housekeeping-checklist,/warehouse-security-services-in-pune,warehouse access and dock security,no,yes,warehouse security
+/resources/warehouse-housekeeping-checklist,/warehouse-manpower-services-in-pune,warehouse shift staffing,no,yes,warehouse manpower
+/resources/warehouse-manpower-planning,/warehouse-security-services-in-pune,warehouse guarding scope,no,yes,gate and dock security
+/loading-unloading-labour-contractor-in-pune,/resources/warehouse-manpower-planning,plan loading shifts,no,yes,warehouse manpower planning guide
+/security-services-baner,/resources/security-guard-post-planning-pune,plan gate coverage by shift,no,yes,security guard post planning sheet
+/facility-maintenance-services-baner,/resources/facility-management-cost-pune,facility management cost factors,no,yes,facility management cost guide
+/commercial-facility-management-pune,/corporate-security-services-pune,security for shared office entrances,no,yes,corporate security
+/industrial-facility-management-pune,/warehouse-manpower-services-in-pune,warehouse operations staff,no,yes,warehouse manpower services
+/facility-management-company-pune,/resources/housing-society-facility-management-checklist,committee handover checklist,no,yes,society facility management checklist
+/services/hard-services,/technical-manpower-services-pune,technical staffing options,no,yes,Technicians for Your Own Team
+/services/soft-services,/commercial-housekeeping-services-pune,commercial cleaning scope,no,yes,Commercial Common Areas

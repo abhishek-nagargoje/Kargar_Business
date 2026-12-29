@@ -11,7 +11,7 @@ import { buildFAQSchema } from '@/lib/seo/schema';
 import { FaqList } from '@/features/pune-landing/components/ContentSections';
 import { stripInline } from '@/features/pune-landing/utils/inlineText';
 import type { InlineText } from '@/features/pune-landing/domain/types';
-import { guidePageList } from '../config/guides';
+import { guidePageList } from '../config/guideIndex';
 
 const PATH = '/resources';
 

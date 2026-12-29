@@ -1,0 +1,335 @@
+[
+  {
+    "path": "/housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "isPillar": true,
+    "breadcrumbLabel": "Housekeeping Services Pune",
+    "summary": "Supervised housekeeping teams for offices, commercial buildings, housing societies, schools, clinics and plants across Pune and PCMC.",
+    "h1": "Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/commercial-housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "breadcrumbLabel": "Commercial Housekeeping",
+    "summary": "Common-area housekeeping for multi-tenant commercial buildings and complexes: lobbies, washroom blocks, corridors and parking.",
+    "h1": "Commercial Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/corporate-housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "breadcrumbLabel": "Corporate Housekeeping",
+    "summary": "Multi-floor, multi-shift housekeeping for corporate offices and campuses, with admin-led reporting and escalation.",
+    "h1": "Corporate Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/office-housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "showInFooter": true,
+    "breadcrumbLabel": "Office Housekeeping",
+    "summary": "Right-sized housekeeping, pantry and office-boy support for small and mid-size offices in Pune.",
+    "h1": "Office Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/society-housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "showInFooter": true,
+    "breadcrumbLabel": "Society Housekeeping",
+    "summary": "Housekeeping for Pune housing societies: common areas, lifts, clubhouses, gardens and wet/dry waste, run for the managing committee.",
+    "h1": "Society Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/housekeeping-staff-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "showInFooter": true,
+    "breadcrumbLabel": "Housekeeping Staff & Manpower",
+    "summary": "Verified housekeeping manpower on KARGAR’s payroll — housekeeping executives, janitors, office boys and supervisors.",
+    "h1": "Housekeeping Staff in Pune",
+    "enquiryService": "housekeeping-manpower"
+  },
+  {
+    "path": "/industrial-housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "breadcrumbLabel": "Industrial Housekeeping",
+    "summary": "Shift-aligned housekeeping for manufacturing plants and warehouses around Pune: shop floors, canteens, amenities and admin blocks.",
+    "h1": "Industrial Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/school-housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "breadcrumbLabel": "School Housekeeping",
+    "summary": "Housekeeping for schools, colleges and institutes, planned around the academic timetable and vacations.",
+    "h1": "School Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/healthcare-housekeeping-services-pune",
+    "file": "housekeeping",
+    "cluster": "housekeeping",
+    "breadcrumbLabel": "Healthcare Housekeeping",
+    "summary": "Housekeeping for clinics and healthcare facilities, working to the facility’s own infection-control protocols.",
+    "h1": "Healthcare Housekeeping Services in Pune",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/facility-management-company-pune",
+    "file": "facilityManagement",
+    "cluster": "facility-management",
+    "isPillar": true,
+    "breadcrumbLabel": "Facility Management Pune",
+    "summary": "Integrated soft, hard and support services for societies, offices, institutes and plants, run on KARGAR’s PURNA protocol.",
+    "h1": "Facility Management Company in Pune",
+    "enquiryService": "facility-management"
+  },
+  {
+    "path": "/facility-management-for-societies-pune",
+    "file": "facilityManagement",
+    "cluster": "facility-management",
+    "showInFooter": true,
+    "breadcrumbLabel": "Society Facility Management",
+    "summary": "Complete site organisation and co-operative society administration for Pune housing societies.",
+    "h1": "Facility Management for Societies in Pune",
+    "enquiryService": "society-management"
+  },
+  {
+    "path": "/office-facility-management-pune",
+    "file": "facilityManagement",
+    "cluster": "facility-management",
+    "breadcrumbLabel": "Office Facility Management",
+    "summary": "Housekeeping, front desk, mailroom, helpdesk and upkeep for single-occupier offices under one contract.",
+    "h1": "Office Facility Management in Pune",
+    "enquiryService": "facility-management"
+  },
+  {
+    "path": "/commercial-facility-management-pune",
+    "file": "facilityManagement",
+    "cluster": "facility-management",
+    "breadcrumbLabel": "Commercial Facility Management",
+    "summary": "Common-area services and building systems for owners and associations of multi-tenant commercial buildings.",
+    "h1": "Commercial Facility Management in Pune",
+    "enquiryService": "facility-management"
+  },
+  {
+    "path": "/facility-staffing-services-pune",
+    "file": "facilityManagement",
+    "cluster": "facility-management",
+    "showInFooter": true,
+    "breadcrumbLabel": "Facility Staffing & Manpower",
+    "summary": "Verified facility manpower across housekeeping, security, technical and front-office roles, on KARGAR’s payroll.",
+    "h1": "Facility Staffing Services in Pune",
+    "enquiryService": "staffing"
+  },
+  {
+    "path": "/facility-maintenance-services-pune",
+    "file": "maintenance",
+    "cluster": "maintenance",
+    "isPillar": true,
+    "breadcrumbLabel": "Facility Maintenance Pune",
+    "summary": "Planned preventive and breakdown maintenance of electrical, HVAC, DG, UPS, fire, plumbing and STP/WTP systems.",
+    "h1": "Facility Maintenance Services in Pune",
+    "enquiryService": "facility-maintenance"
+  },
+  {
+    "path": "/electrical-maintenance-services-pune",
+    "file": "maintenance",
+    "cluster": "maintenance",
+    "showInFooter": true,
+    "breadcrumbLabel": "Electrical Maintenance Pune",
+    "summary": "Preventive and breakdown maintenance of LT panels, DBs, cabling, UPS rooms, batteries and DG sets.",
+    "h1": "Electrical Maintenance Services in Pune",
+    "enquiryService": "electrical"
+  },
+  {
+    "path": "/hvac-maintenance-services-pune",
+    "file": "maintenance",
+    "cluster": "maintenance",
+    "showInFooter": true,
+    "breadcrumbLabel": "HVAC Maintenance Pune",
+    "summary": "Planned preventive servicing and breakdown coordination for AHUs, FCUs and VRV/VRF systems.",
+    "h1": "HVAC Maintenance Services in Pune",
+    "enquiryService": "hvac"
+  },
+  {
+    "path": "/plumbing-maintenance-services-pune",
+    "file": "maintenance",
+    "cluster": "maintenance",
+    "breadcrumbLabel": "Plumbing Maintenance",
+    "summary": "Maintenance of building plumbing and water systems — pumps, tanks, pipelines and washroom fixtures — for societies and businesses.",
+    "h1": "Plumbing Maintenance Services in Pune",
+    "enquiryService": "plumbing"
+  },
+  {
+    "path": "/building-maintenance-services-pune",
+    "file": "maintenance",
+    "cluster": "maintenance",
+    "breadcrumbLabel": "Building Maintenance",
+    "summary": "A resident technician team for societies and commercial buildings — electrical, plumbing, lifts, fire, solar, CCTV and parking systems.",
+    "h1": "Building Maintenance Services in Pune",
+    "enquiryService": "building-technicians"
+  },
+  {
+    "path": "/stp-operation-maintenance-pune",
+    "file": "maintenance",
+    "cluster": "maintenance",
+    "breadcrumbLabel": "STP Operation & Maintenance",
+    "summary": "Trained operators for the daily operation of sewage and water treatment plants in societies and campuses.",
+    "h1": "STP Operation and Maintenance in Pune",
+    "enquiryService": "stp-wtp"
+  },
+  {
+    "path": "/landscaping-services-pune",
+    "file": "maintenance",
+    "cluster": "facility-management",
+    "breadcrumbLabel": "Landscaping Maintenance",
+    "summary": "Ongoing garden and landscape upkeep for societies, campuses and commercial properties.",
+    "h1": "Landscaping Services in Pune",
+    "enquiryService": "landscaping"
+  },
+  {
+    "path": "/security-services-pune",
+    "file": "security",
+    "cluster": "security",
+    "isPillar": true,
+    "breadcrumbLabel": "Security Services Pune",
+    "summary": "Police-verified security guards, supervisors and CCTV operators for offices, plants, institutes and housing societies in Pune.",
+    "h1": "Security Services in Pune",
+    "enquiryService": "security"
+  },
+  {
+    "path": "/corporate-security-services-pune",
+    "file": "security",
+    "cluster": "security",
+    "showInFooter": true,
+    "breadcrumbLabel": "Corporate Security",
+    "summary": "Reception, visitor management, access control, after-hours patrols and asset movement for corporate offices and commercial buildings in Pune.",
+    "h1": "Corporate Security Services in Pune",
+    "enquiryService": "security"
+  },
+  {
+    "path": "/industrial-security-services-pune",
+    "file": "security",
+    "cluster": "security",
+    "showInFooter": true,
+    "breadcrumbLabel": "Industrial Security",
+    "summary": "Gate control, material gate passes, contractor labour entry, perimeter patrols and shift changeovers for factories and warehouses around Pune.",
+    "h1": "Industrial Security Services in Pune",
+    "enquiryService": "security"
+  },
+  {
+    "path": "/society-security-services-pune",
+    "file": "security",
+    "cluster": "security",
+    "showInFooter": true,
+    "breadcrumbLabel": "Society Security",
+    "summary": "Gatekeeping, visitor and delivery management, watchmen, valets and CCTV for Pune housing societies.",
+    "h1": "Society Security Services in Pune",
+    "enquiryService": "security"
+  },
+  {
+    "path": "/housekeeping-services-baner",
+    "file": "baner",
+    "cluster": "housekeeping",
+    "locality": {
+      "name": "Baner",
+      "postalCode": "411045"
+    },
+    "breadcrumbLabel": "Housekeeping in Baner",
+    "summary": "Supervised contract housekeeping for housing societies and offices in Baner, Pune, planned from a written scope after a site survey.",
+    "h1": "Housekeeping Services in Baner",
+    "enquiryService": "housekeeping"
+  },
+  {
+    "path": "/security-services-baner",
+    "file": "baner",
+    "cluster": "security",
+    "locality": {
+      "name": "Baner",
+      "postalCode": "411045"
+    },
+    "breadcrumbLabel": "Security Guards in Baner",
+    "summary": "Police-verified security guards for society gates, visitor desks and office entrances in Baner, deployed to a written post-and-shift plan.",
+    "h1": "Security Services in Baner",
+    "enquiryService": "security"
+  },
+  {
+    "path": "/facility-maintenance-services-baner",
+    "file": "baner",
+    "cluster": "maintenance",
+    "locality": {
+      "name": "Baner",
+      "postalCode": "411045"
+    },
+    "breadcrumbLabel": "Facility Maintenance in Baner",
+    "summary": "Technical maintenance of electrical, pump, plumbing and HVAC systems for societies and commercial buildings in Baner, with resident technicians and OEM coordination.",
+    "h1": "Facility Maintenance Services in Baner",
+    "enquiryService": "facility-maintenance"
+  },
+  {
+    "path": "/industrial-facility-management-pune",
+    "file": "specialist",
+    "cluster": "facility-management",
+    "breadcrumbLabel": "Industrial Facility Management",
+    "summary": "Housekeeping, gate security, utilities maintenance and support staff for plants and warehouses, under one site team.",
+    "h1": "Industrial Facility Management in Pune",
+    "enquiryService": "facility-management"
+  },
+  {
+    "path": "/technical-manpower-services-pune",
+    "file": "specialist",
+    "cluster": "maintenance",
+    "breadcrumbLabel": "Technical Manpower",
+    "summary": "Electricians, plumbers, STP and multi-skilled technicians, fire and lift operators supplied on KARGAR’s payroll.",
+    "h1": "Technical Manpower Services in Pune",
+    "enquiryService": "building-technicians"
+  },
+  {
+    "path": "/warehouse-facility-management-services-in-pune",
+    "file": "warehouse",
+    "cluster": "facility-management",
+    "breadcrumbLabel": "Warehouse Facility Management",
+    "summary": "Housekeeping, security, manpower and building upkeep for warehouses in Pune, under one contract.",
+    "h1": "Warehouse Facility Management Services in Pune",
+    "enquiryService": "facility-management"
+  },
+  {
+    "path": "/warehouse-security-services-in-pune",
+    "file": "warehouse",
+    "cluster": "security",
+    "breadcrumbLabel": "Warehouse Security",
+    "summary": "Gate, dock and night guards for warehouses, godowns and distribution centres in Pune.",
+    "h1": "Warehouse Security Services in Pune",
+    "enquiryService": "security"
+  },
+  {
+    "path": "/warehouse-manpower-services-in-pune",
+    "file": "warehouse",
+    "cluster": "facility-management",
+    "showInFooter": true,
+    "breadcrumbLabel": "Warehouse Manpower",
+    "summary": "Warehouse helpers, pickers, packers and supervisors for sites in Pune, on KARGAR’s payroll.",
+    "h1": "Warehouse Manpower Services in Pune",
+    "enquiryService": "staffing"
+  },
+  {
+    "path": "/loading-unloading-labour-contractor-in-pune",
+    "file": "warehouse",
+    "cluster": "facility-management",
+    "breadcrumbLabel": "Loading Unloading Labour",
+    "summary": "Loading and unloading labour for warehouses, factories and other business sites in Pune.",
+    "h1": "Loading Unloading Labour Contractor in Pune",
+    "enquiryService": "staffing"
+  }
+]

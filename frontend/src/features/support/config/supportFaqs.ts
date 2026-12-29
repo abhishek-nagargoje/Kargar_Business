@@ -13,7 +13,7 @@ export const supportFaqs: { question: string; answer: InlineText }[] = [
   },
   {
     question: 'Which areas do you serve?',
-    answer: 'We serve housing societies, offices, commercial complexes, institutes, healthcare facilities and plants across Pune and Pimpri-Chinchwad (PCMC). See the [sectors we serve](/sectors).',
+    answer: 'We serve housing societies, offices, commercial complexes, institutes, healthcare facilities, plants and warehouses across Pune and Pimpri-Chinchwad (PCMC). See the [sectors we serve](/sectors).',
   },
   {
     question: 'Can we ask what the staff at our site are paid?',

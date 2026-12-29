@@ -7,24 +7,16 @@ import {
   ArrowRight,
   BadgeCheck,
   Building2,
-  Clock,
   Cpu,
-  Globe,
   Scale,
-  Mail,
   MapPin,
-  Phone,
   ShieldCheck,
   Smile,
   Users,
   type LucideIcon,
 } from 'lucide-react';
-import { OptimizedImage } from '@/components/ui/OptimizedImage';
 import { Header, Footer } from '@/components/layout/SiteChrome';
-import { EnquiryForm } from '@/features/enquiry/components/EnquiryForm';
-import { useBusinessPhone } from '@/hooks/useBusinessPhone';
 import { isPrerendering } from '@/lib/prerender';
-import { contactDetails } from '@/config/contact';
 import { ReviewsSection } from '@/features/reviews/components/ReviewsSection';
 import { TrustedClientsSection } from '@/features/reviews/components/TrustedClientsSection';
 import { ServicesSection } from '@/features/home/components/ServicesSection';
@@ -73,14 +65,14 @@ const heroStats: StatItem[] = [
   { value: '98%', countTo: 98, suffix: '%', label: 'Client Retention', icon: Smile },
   { value: '95%', countTo: 95, suffix: '%', label: 'Employee Retention', icon: Users },
   { value: '100%', countTo: 100, suffix: '%', label: 'Financial Transparency', icon: ShieldCheck },
-  { value: '6', countTo: 6, label: 'Sectors Served', icon: Building2 },
+  { value: '7', countTo: 7, label: 'Sectors Served', icon: Building2 },
 ];
 
 const serviceStats: StatItem[] = [
   { value: '98%', label: 'Client Retention', note: 'Long-term relationships with the properties we serve.', icon: Smile },
   { value: '95%', label: 'Employee Retention', note: 'Stable site teams, trained round the year.', icon: Users },
   { value: '100%', label: 'Financial Transparency', note: 'Ask what the staff at your site are paid.', icon: ShieldCheck },
-  { value: '6', label: 'Sectors Served', note: 'Residential, corporate, commercial, education, healthcare, manufacturing.', icon: Building2 },
+  { value: '7', label: 'Sectors Served', note: 'Residential, corporate, commercial, education, healthcare, manufacturing, warehouses.', icon: Building2 },
   { value: 'Pune', label: 'Head Office in Baner', note: 'Serving societies and businesses across Pune.', icon: MapPin, accent: true },
 ];
 
@@ -91,16 +83,6 @@ const serviceHeroFeatures: FeatureItem[] = [
   // "Eco-friendly" removed: not supported by the Company Profile or Brochure (SEO_CONTENT_PLAN §0).
   { title: 'Payroll Transparency', text: 'Staff Pay You Can Verify', icon: Scale },
 ];
-
-// No response-time commitment: none is stated in KARGAR's Company Profile or Brochure.
-const contactHighlights: FeatureItem[] = [
-  { title: 'Office Hours', text: 'Mon - Sat: 09:00 AM - 06:00 PM', icon: Clock },
-  { title: 'Expert Support', text: 'Talk to our facility management experts', icon: Users },
-  { title: 'Trusted Partner', text: 'Reliable solutions for your business', icon: BadgeCheck },
-];
-
-// Property types from the Company Profile (p.3-4). KARGAR's documented footprint is Pune only.
-const servedPropertyTypes = ['Residential Societies', 'Corporate Offices', 'Commercial Complexes', 'Educational Institutes', 'Manufacturing Plants'];
 
 function KargarButton({
   children,
@@ -353,97 +335,6 @@ function SupportBand() {
   );
 }
 
-function ContactPage() {
-  const phone = useBusinessPhone();
-  return (
-    <section className="kb-contact-page" id="contact">
-      <div className="kb-container kb-contact-grid">
-        <div className="kb-contact-left">
-          <div className="kb-breadcrumb"><a href="/">Home</a><span>›</span><strong>Contact Us</strong></div>
-          <h1>Contact KARGAR <span>Facility Management in Pune</span></h1>
-          <p>Have a question, need a proposal, or want to learn more about our facility management services in Pune and PCMC? Call, email or visit our Baner office, or send us a message using the form.</p>
-          <div className="kb-contact-highlights">
-            {contactHighlights.map(({ title, text, icon: Icon }) => (
-              <article key={title}>
-                <span><Icon size={24} /></span>
-                <div><strong>{title}</strong><small>{text}</small></div>
-              </article>
-            ))}
-          </div>
-
-          <div className="kb-info-card">
-            <div className="kb-info-card__copy">
-              <h2>Get in Touch</h2>
-              <p>Reach out to us using any of the following channels. Already a KARGAR client? See <Link to="/support" className="font-semibold underline underline-offset-2 focus-ring rounded-sm">facility support</Link> for site requests and escalations.</p>
-              <OptimizedImage
-                src="/images/page/contact-building.webp"
-                srcSet={staticSrcSet('/images/page/contact-building.webp')}
-                sizes="(min-width: 1024px) 400px, 100vw"
-                alt="Modern commercial office building"
-                showBlur={false}
-              />
-            </div>
-            <div className="kb-info-list">
-              <ContactInfo icon={MapPin} title="Our Office" text={`${contactDetails.address.display}, India`} />
-              <ContactInfo icon={Phone} title="Call Us" text={`${phone.display}|Alternate: ${contactDetails.alternatePhone.display}|${contactDetails.hours}`} />
-              <ContactInfo icon={Mail} title="Email Us" text={`${contactDetails.email}|We'll reply as soon as possible`} />
-              <ContactInfo icon={Globe} title="Website" text="www.kargarbusinessservices.com|Visit our website for more information" />
-            </div>
-          </div>
-          <MapPreview />
-        </div>
-
-        <div className="kb-contact-right">
-          <EnquiryForm />
-          <OperationsCard />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ContactInfo({ icon: Icon, title, text }: { icon: LucideIcon; title: string; text: string }) {
-  const lines = text.split('|');
-  return (
-    <article>
-      <span><Icon size={24} /></span>
-      <div>
-        <strong>{title}</strong>
-        {lines.map((line) => <p key={line}>{line}</p>)}
-      </div>
-    </article>
-  );
-}
-
-function MapPreview() {
-  return (
-    <div className="kb-map-preview" aria-label="Office area map preview">
-      <span>Baner</span>
-      <span>Pashan Rd</span>
-      <span>Balewadi High Street</span>
-      <MapPin size={46} />
-    </div>
-  );
-}
-
-function OperationsCard() {
-  return (
-    <section className="kb-operations">
-      <h2>Serving Properties Across Pune</h2>
-      <p>From our office in Baner, KARGAR teams look after societies, offices, campuses and plants across Pune.</p>
-      <div>
-        {servedPropertyTypes.map((type) => (
-          <article key={type}>
-            <Building2 size={34} />
-            <strong>{type}</strong>
-          </article>
-        ))}
-      </div>
-      <KargarButton href="/sectors" variant="outline">View Sectors We Serve</KargarButton>
-    </section>
-  );
-}
-
 function HomePage() {
   return (
     <>
@@ -465,7 +356,16 @@ function ServicesPage() {
     <>
       <ServicesHero />
       <ServiceCatalogSection />
-      <PuneServicesLinksSection />
+      <PuneServicesLinksSection
+        note={
+          <>
+            Is your property near our office? See what to prepare for{' '}
+            <Link to="/housekeeping-services-baner" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm">housekeeping in Baner</Link>,{' '}
+            <Link to="/security-services-baner" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm">security guards in Baner</Link> and{' '}
+            <Link to="/facility-maintenance-services-baner" className="font-semibold text-orange-600 underline underline-offset-2 hover:text-orange-700 focus-ring rounded-sm">building maintenance in Baner</Link>.
+          </>
+        }
+      />
       <StatsBand />
     </>
   );
@@ -537,9 +437,9 @@ function SectorsPage() {
           <>
             KARGAR provides{' '}
             <Link to="/facility-management-company-pune" style={{ color: "#A74423", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "2px" }}>facility management services in Pune</Link>{' '}
-            for six sectors: housing societies, corporate offices, commercial complexes, educational institutes, healthcare
-            facilities and manufacturing plants. Each runs differently, so we plan housekeeping, security and technical
-            maintenance around the way your property is used.
+            for seven sectors: housing societies, corporate offices, commercial complexes, educational institutes,
+            healthcare facilities, manufacturing plants and warehouses. Each runs differently, so we plan the services
+            around the way your property is used.
           </>
         }
         image="/images/page/services-hero.webp"
@@ -577,16 +477,12 @@ export function KargarSinglePage() {
   const { pathname } = useLocation();
 
   const isServices = pathname === '/services';
-  const isContact = pathname === '/contact-us' || pathname === '/contact';
   const isCompanyProfile = pathname === '/company-profile';
   const isSectors = pathname === '/sectors';
   const isSupport = pathname === '/support';
 
-  // /contact is a legacy alias for /contact-us (redirected at the edge in production);
-  // canonicalize both to the same registry entry and URL so the SPA never emits duplicate metadata.
-  const canonicalPath = pathname === '/contact' ? '/contact-us' : pathname;
-  const seoEntry = getSeoEntry(canonicalPath);
-  const breadcrumbLabel = isContact ? 'Contact Us' : isServices ? 'Services' : seoRouteLabel(pathname);
+  const seoEntry = getSeoEntry(pathname);
+  const breadcrumbLabel = isServices ? 'Services' : seoRouteLabel(pathname);
   // FAQPage JSON-LD mirrors the FAQ answers rendered visibly on these pages.
   const pageFaqs = isSectors ? sectorFaqs : isSupport ? supportFaqs : null;
   const pageSchema = pageFaqs
@@ -598,15 +494,14 @@ export function KargarSinglePage() {
       <SEO
         title={seoEntry.title}
         description={seoEntry.description}
-        canonicalUrl={buildCanonicalUrl(canonicalPath)}
+        canonicalUrl={buildCanonicalUrl(pathname)}
         robots={seoEntry.robots}
         breadcrumbItems={breadcrumbLabel ? [{ label: breadcrumbLabel, href: '#' }] : []}
         schema={pageSchema}
       />
       <Header activePath={pathname} />
       <main id="main-content" tabIndex={-1}>
-        {isContact ? <ContactPage />
-          : isServices ? <ServicesPage />
+        {isServices ? <ServicesPage />
           : isCompanyProfile ? <CompanyProfilePage />
           : isSectors ? <SectorsPage />
           : isSupport ? <SupportPage />

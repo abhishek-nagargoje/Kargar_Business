@@ -34,9 +34,9 @@ const videoFileSchema = z.custom<File>((val) => val instanceof File, 'Please upl
   }, 'Video must be MP4, MOV, or WebM');
 
 const reviewFormSchema = z.object({
-  customerName: z.string().trim().min(2, 'Enter your full name').max(120),
-  companyName: z.string().trim().min(2, 'Enter your company name').max(160),
-  email: z.string().trim().max(160).email('Enter a valid email address'),
+  customerName: z.string().trim().min(2, 'Enter your full name').max(120, 'Use 120 characters or fewer'),
+  companyName: z.string().trim().min(2, 'Enter your company name').max(160, 'Use 160 characters or fewer'),
+  email: z.string().trim().max(160, 'Use 160 characters or fewer').email('Enter a valid email address'),
   phone: z
     .string()
     .trim()
@@ -44,10 +44,10 @@ const reviewFormSchema = z.object({
     .optional()
     .or(z.literal('')),
   serviceId: z.string().min(1, 'Select a service'),
-  location: z.string().trim().min(2, 'Enter your location').max(120),
+  location: z.string().trim().min(2, 'Enter your location').max(120, 'Use 120 characters or fewer'),
   rating: z.number().int().min(1, 'Select a rating').max(5),
-  reviewTitle: z.string().trim().min(4, 'Enter a review title').max(140),
-  reviewText: z.string().trim().min(40, 'Review must be at least 40 characters').max(500),
+  reviewTitle: z.string().trim().min(4, 'Enter a review title').max(140, 'Use 140 characters or fewer'),
+  reviewText: z.string().trim().min(40, 'Review must be at least 40 characters').max(500, 'Use 500 characters or fewer'),
   recommend: z.enum(['yes', 'no']),
   permissionToDisplay: z.boolean().refine(Boolean, 'Permission is required'),
   websiteTrap: z.string().max(0).optional(),
@@ -69,7 +69,7 @@ function currentTimestamp(): number {
 }
 
 export function ReviewSubmissionForm() {
-  const { data: services, isLoading: servicesLoading } = useServiceOptions();
+  const { data: services, isLoading: servicesLoading, isError: servicesFailed } = useServiceOptions();
   const submitReview = useSubmitReview();
   const { upload, cancelUpload, progress, isUploading, isRetrying, error: uploadError } = useUploadProgress();
   const [fileError, setFileError] = useState<string | null>(null);
@@ -294,7 +294,7 @@ export function ReviewSubmissionForm() {
         <Select 
           label="Service Used" 
           required 
-          error={errors.serviceId?.message} 
+          error={errors.serviceId?.message ?? (servicesFailed ? 'Services could not be loaded. Please reload the page.' : undefined)} 
           disabled={servicesLoading}
           options={serviceOptions.map(s => ({ label: s.name, value: s.id }))}
           placeholder="Select service"
@@ -340,7 +340,7 @@ export function ReviewSubmissionForm() {
       <div className="mb-8">
         <div className="flex w-full flex-col gap-1.5">
           <div className="flex justify-between items-baseline mb-1">
-            <label className="text-sm font-medium leading-none text-navy-900">
+            <label htmlFor="review-text" className="text-sm font-medium leading-none text-navy-900">
               Your Review <span className="text-red-500">*</span>
             </label>
             <span className={clsx("text-xs font-medium transition-colors", (reviewText || '').length > 480 ? "text-orange-500" : "text-gray-400")}>
@@ -348,6 +348,7 @@ export function ReviewSubmissionForm() {
             </span>
           </div>
           <textarea 
+            id="review-text"
             rows={4} 
             maxLength={500} 
             className={clsx(
@@ -357,8 +358,9 @@ export function ReviewSubmissionForm() {
             {...register('reviewText')} 
             placeholder="Tell us about your experience in detail..." 
             aria-invalid={!!errors.reviewText}
+            aria-describedby={errors.reviewText ? 'review-text-error' : undefined}
           />
-          {errors.reviewText && <p className="text-sm font-medium text-red-500">{errors.reviewText.message}</p>}
+          {errors.reviewText && <p id="review-text-error" className="text-sm font-medium text-red-500">{errors.reviewText.message}</p>}
         </div>
       </div>
 

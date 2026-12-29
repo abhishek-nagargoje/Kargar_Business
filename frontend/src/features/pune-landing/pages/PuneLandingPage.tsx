@@ -1,4 +1,4 @@
-import { Link, Navigate, useLocation } from 'react-router';
+import { Link } from 'react-router';
 import { CheckCircle, ArrowRight } from 'lucide-react';
 import { Header, Footer } from '@/components/layout/SiteChrome';
 import { SEO } from '@/components/seo/SEO';
@@ -6,29 +6,34 @@ import { Container } from '@/components/ui/Container';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ManagedImage } from '@/features/media/components/ManagedImage';
 import { buttonVariants } from '@/components/ui/Button';
-import { Breadcrumb } from '@/features/services/components/Breadcrumb';
+import { Breadcrumb, type BreadcrumbItem } from '@/features/services/components/Breadcrumb';
 import { useContactNavigation } from '@/features/services/hooks/useContactNavigation';
 import { useServices } from '@/features/services/hooks/useServices';
 import { serviceSlugForLandingPath } from '@/features/services/config/landingPaths';
 import { config } from '@/config';
 import { buildCanonicalUrl } from '@/lib/seo/canonical';
 import { buildFAQSchema } from '@/lib/seo/schema';
-import { buildPuneBreadcrumbs, clusterPages, punePagesByPath } from '../config/punePages';
+import { clusterPages } from '../config/pageIndex';
+import type { PuneLandingPageContent } from '../domain/types';
 import { ContentSections, FaqList, Inline } from '../components/ContentSections';
 import { stripInline } from '../utils/inlineText';
+
+/** Home › Services › [pillar] › page — the same trail feeds the visible breadcrumb and BreadcrumbList. */
+function buildPuneBreadcrumbs(content: PuneLandingPageContent): BreadcrumbItem[] {
+  const items: BreadcrumbItem[] = [{ label: 'Services', href: '/services' }];
+  if (content.parent) items.push({ label: content.parent.label, href: content.parent.href });
+  items.push({ label: content.breadcrumbLabel, href: '#' });
+  return items;
+}
 
 /**
  * Single reusable renderer for every Pune local-commercial landing page. The page body is
  * driven by each entry's own `sections` list in `config/pages/*`, so pages share chrome
  * (hero, breadcrumb, FAQ, CTA) but not structure.
  */
-export function PuneLandingPage() {
-  const location = useLocation();
-  const content = punePagesByPath[location.pathname];
+export function PuneLandingPage({ content }: { content: PuneLandingPageContent }) {
   const { navigateToContact, contactHref } = useContactNavigation();
   const { getService } = useServices();
-
-  if (!content) return <Navigate to="/404" replace />;
 
   // Media is tagged with the Supabase catalog slug of the service this page replaced
   // (e.g. "/housekeeping-services-pune" -> "housekeeping"), which can differ from the URL slug.
@@ -69,7 +74,8 @@ export function PuneLandingPage() {
   return (
     <div className="kargar-site kb-site">
       <SEO
-        title={content.seo.title}
+        title={content.h1}
+        exactTitle
         description={content.seo.description}
         canonicalUrl={canonicalUrl}
         ogImage={`${config.siteUrl}${content.heroImage.src}`}
@@ -97,17 +103,23 @@ export function PuneLandingPage() {
           </div>
           <Container size="lg" className="relative z-10 pt-8 pb-16 lg:pb-24">
             <Breadcrumb items={breadcrumbItems} tone="dark" />
-            <p className="text-orange-400 font-semibold tracking-wide uppercase text-sm mb-4">{content.eyebrow}</p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight max-w-[860px]">{content.h1}</h1>
             <p className="text-lg text-gray-300 max-w-2xl mb-8">{content.heroSubtitle}</p>
-            <Link
-              className={buttonVariants({ variant: 'primary', size: 'lg' })}
-              to={contactHref}
-              onClick={(e) => { navigateToContact(heroCtaOptions, e); }}
-            >
-              {content.ctaLabel ?? 'Request a Quote'}
-              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-            </Link>
+            <div className="flex flex-wrap gap-4">
+              <Link
+                className={buttonVariants({ variant: 'primary', size: 'lg' })}
+                to={contactHref}
+                onClick={(e) => { navigateToContact(heroCtaOptions, e); }}
+              >
+                {content.ctaLabel ?? 'Request a Quote'}
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+              {content.heroSecondaryCta && (
+                <a className={buttonVariants({ variant: 'outline-inverse', size: 'lg' })} href={content.heroSecondaryCta.href}>
+                  {content.heroSecondaryCta.label}
+                </a>
+              )}
+            </div>
           </Container>
         </section>
 

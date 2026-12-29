@@ -12,14 +12,15 @@ const VERIFIED_COMPANY_STATISTICS = [
   { value: '100%', label: 'Financial Transparency' },
 ];
 
-/** Sectors listed in the Company Brochure ("Sectors We Work In"). */
-const BROCHURE_SECTORS = [
+/** Same sectors as features/sectors/config/sectors.ts. */
+const SECTORS = [
   { title: 'Housing Societies', iconKey: 'home' },
   { title: 'Corporate Offices', iconKey: 'building' },
   { title: 'Commercial Complexes', iconKey: 'store' },
   { title: 'Educational Institutes', iconKey: 'graduation-cap' },
   { title: 'Healthcare', iconKey: 'plus-square' },
   { title: 'Manufacturing', iconKey: 'factory' },
+  { title: 'Warehouses', iconKey: 'package' },
 ];
 
 export const serviceCategories: Record<string, Category> = {
@@ -50,6 +51,7 @@ export const serviceCategories: Record<string, Category> = {
         { title: 'Plumbing & Water Systems', description: 'Pumps, tanks, pipelines and water systems maintained by trained plumbers.', href: '/plumbing-maintenance-services-pune' },
         { title: 'STP / WTP Operation', description: 'Daily operation of sewage and water treatment plants by STP operators.', href: '/stp-operation-maintenance-pune' },
         { title: 'Fire Systems & BMS', description: 'Fire alarm and fire-fighting systems, and building management system monitoring.', href: '/building-maintenance-services-pune' },
+        { title: 'Technicians for Your Own Team', description: 'Electricians, plumbers, STP operators and multi-skilled technicians on KARGAR’s payroll, working to your maintenance plan.', href: '/technical-manpower-services-pune' },
       ],
     },
     challenges: [
@@ -62,7 +64,7 @@ export const serviceCategories: Record<string, Category> = {
       { title: 'Breakdown Coordination', description: 'Faults outside the PPM schedule escalated and coordinated, with OEMs or specialist vendors brought in where needed.', iconKey: 'phone-call' },
       { title: 'Resident Technicians', description: 'Electricians, plumbers, STP operators or fire technicians deployed on site.', iconKey: 'hard-hat' },
     ],
-    industries: BROCHURE_SECTORS,
+    industries: SECTORS,
     process: [
       { title: 'Asset Survey', description: 'We list your systems and equipment, their condition, and any existing AMCs or OEM warranties.' },
       { title: 'PPM Calendar', description: 'A preventive maintenance schedule is drawn up from OEM recommendations and how the site is used.' },
@@ -100,6 +102,7 @@ export const serviceCategories: Record<string, Category> = {
     operations: {
       scopeOfWork: [
         { title: 'Housekeeping & Deep Cleaning', description: 'Daily, weekly and monthly cleaning schedules, with periodic deep cleaning, supervised against checklists.', href: '/housekeeping-services-pune' },
+        { title: 'Commercial Common Areas', description: 'Shared lobbies, corridors, washroom blocks and parking in multi-tenant buildings.', href: '/commercial-housekeeping-services-pune' },
         { title: 'Façade Cleaning', description: 'Cleaning of the building’s external façade, as part of the soft-services scope.' },
         { title: 'Washroom Hygiene & Pantry', description: 'Washroom cleaning and restocking, plus pantry services and office-boy support for workplaces.', href: '/office-housekeeping-services-pune' },
         { title: 'Waste Management', description: 'Wet and dry waste segregation, and OWC operators for societies that process organic waste on site.', href: '/society-housekeeping-services-pune' },
@@ -119,7 +122,7 @@ export const serviceCategories: Record<string, Category> = {
       { title: 'Trained, Stable Staff', description: 'Skill, safety and behavioural training round the year by Field Trainers and Quality Managers, so staff stay longer and know the site.', iconKey: 'graduation-cap' },
       { title: '100% Financial Transparency', description: 'You have the right to ask what compensation is paid to the staff deployed at your site.', iconKey: 'badge-check' },
     ],
-    industries: BROCHURE_SECTORS,
+    industries: SECTORS,
     process: [
       { title: 'Site Walk-Through', description: 'We visit the property with the committee or admin team to see the areas, footfall, timings and how services are run today.' },
       { title: 'Roles, Shifts & Checklists', description: 'We propose the team for each service, their shifts, and the checklists and SOPs they will work to.' },

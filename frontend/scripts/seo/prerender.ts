@@ -215,11 +215,11 @@ async function prerenderRoute(
   // vite preview falls back to dist/index.html, which this script overwrites with the first prerendered
   // route. Always answer the document request with the original shell so no route starts from another
   // route's HTML (its markup and preload hints).
+  // Never page.unroute() here: it can drop a code chunk that is still downloading, and the page stays blank.
   await page.route(url, (route) => route.request().resourceType() === 'document'
     ? route.fulfill({ status: 200, contentType: 'text/html; charset=utf-8', body: shellHtml })
     : route.continue());
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
-  await page.unroute(url);
   const reachedIdle = await page
     .waitForLoadState('networkidle', { timeout: 30000 })
     .then(() => true)
@@ -238,20 +238,11 @@ async function prerenderRoute(
   }
   await waitForHydration(page);
   await waitForData(page, routePath, lastAttempt);
-  // The font stylesheet swaps itself from rel=preload to rel=stylesheet on load (index.html).
+  // The font stylesheet switches itself from media=print to media=all on load (index.html).
   // Undo that in the saved HTML so visitors get the non-blocking form, not a baked blocking one.
   await page.evaluate((scripts) => {
-    document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('rel', 'preload'));
-    // GSAP scroll reveals set their hidden start state inline (opacity: 0) before the snapshot.
-    // Saved as-is, that content stays invisible until JS runs; the app re-applies it when it renders.
-    document.querySelectorAll<HTMLElement>('[data-gsap-reveal], [data-gsap-stagger-item]').forEach((el) => {
-      el.style.removeProperty('opacity');
-      el.style.removeProperty('transform');
-      el.style.removeProperty('translate');
-      el.style.removeProperty('rotate');
-      el.style.removeProperty('scale');
-      if (!el.getAttribute('style')?.trim()) el.removeAttribute('style');
-    });
+    document.querySelectorAll('link[data-async-style]').forEach((link) => link.setAttribute('media', 'print'));
+    document.querySelector('main')?.setAttribute('data-prerendered', ''); // see index.css
     // Admin and recorder chunks are never needed to show a public page; Supabase loads after first paint.
     // Vite also adds preload links to the live page when it lazy-loads a chunk (e.g. the managed-image lookup
     // pulling in Supabase). Saved, they would make every visitor download those chunks up front.
@@ -267,6 +258,22 @@ async function prerenderRoute(
       link.href = src;
       document.head.appendChild(link);
     }
+    // Load order for slow phones: page styles and the main image download ahead of the scripts, because
+    // the saved page is readable without them. Before this, about 20 script preloads shared the connection.
+    document.querySelectorAll('script[type="module"], link[rel="modulepreload"]').forEach((el) => el.setAttribute('fetchpriority', 'low'));
+    const first: Element[] = Array.from(document.querySelectorAll('link[rel="stylesheet"][href^="/assets/"]'));
+    const hero = document.querySelector<HTMLImageElement>('img[fetchpriority="high"][srcset]');
+    if (hero) {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.setAttribute('fetchpriority', 'high');
+      link.setAttribute('imagesrcset', hero.srcset);
+      link.setAttribute('imagesizes', hero.sizes);
+      first.push(link);
+    }
+    // After the viewport tag: before it, a phone sizes the image for a 980 px page and downloads the large file as well.
+    document.querySelector('meta[name="viewport"]')?.after(...first);
   }, Array.from(loadedScripts));
   const html = await page.content();
   mkdirSync(dirname(outFile), { recursive: true });

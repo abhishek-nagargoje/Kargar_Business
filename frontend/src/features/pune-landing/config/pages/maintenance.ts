@@ -14,12 +14,10 @@ export const maintenancePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Facility Maintenance Pune',
     summary: 'Planned preventive and breakdown maintenance of electrical, HVAC, DG, UPS, fire, plumbing and STP/WTP systems.',
     seo: {
-      title: 'Facility Maintenance in Pune',
       description:
         'Facility maintenance services in Pune — planned preventive and breakdown maintenance of electrical, HVAC, DG, plumbing, fire and STP systems by KARGAR.',
       keywords: ['Facility Maintenance Services Pune', 'Commercial Maintenance Services Pune', 'Building Systems Maintenance Pune'],
     },
-    eyebrow: 'Facility Maintenance',
     h1: 'Facility Maintenance Services in Pune',
     heroSubtitle:
       'The technical side of running a property — power, cooling, backup, water and fire safety — maintained on a plan, with breakdowns coordinated through one team.',
@@ -57,6 +55,19 @@ export const maintenancePages: PuneLandingPageContent[] = [
           title: 'Planned preventive maintenance (PPM)',
           items: ['Scheduled per OEM recommendations', 'Faults caught during inspections', 'Maintenance history for every asset', 'Breakdowns coordinated when they still occur'],
         },
+      },
+      {
+        kind: 'table',
+        heading: 'Example Asset Register',
+        intro: 'A maintenance contract is only as clear as its asset list. These illustrative entries show the detail we record during the survey, and where the OEM stays responsible.',
+        caption: 'Illustrative asset register entries with planned work and OEM responsibility',
+        columns: ['Asset', 'Details recorded', 'Planned work', 'Stays with the OEM or specialist'],
+        rows: [
+          ['DG set', 'Make, kVA, running hours, last service date', 'Test runs, fluid and battery checks, running log', 'Engine overhaul and warranty repairs'],
+          ['Main LT panel', 'Location, rating, feeders, last inspection', 'Visual checks, tightening, cleaning, load readings', 'Work on the utility’s HT supply'],
+          ['Water pumps', 'Number, duty or standby, motor rating', 'Rotation, leak and noise checks, starter checks', 'Rewinding and major pump repair'],
+          ['Fire alarm panel', 'Make, zones, existing AMC and expiry', 'Panel status checks and fault log', 'Programming and certified testing'],
+        ],
       },
       {
         kind: 'cards',
@@ -117,12 +128,10 @@ export const maintenancePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Electrical Maintenance Pune',
     summary: 'Preventive and breakdown maintenance of LT panels, DBs, cabling, UPS rooms, batteries and DG sets.',
     seo: {
-      title: 'Electrical Maintenance Pune',
       description:
         'Electrical maintenance services in Pune for societies, offices and plants — LT panels, DBs, cabling, UPS, batteries and DG sets on a preventive schedule.',
       keywords: ['Electrical Maintenance Services Pune', 'Electrical AMC Pune', 'DG Set Maintenance Pune'],
     },
-    eyebrow: 'Electrical Maintenance in Pune',
     h1: 'Electrical Maintenance Services in Pune',
     heroSubtitle:
       'Keeping power distribution and backup reliable for Pune properties — panels, DBs, cabling, UPS rooms and DG sets maintained before they fail, with breakdowns coordinated when they do.',
@@ -236,12 +245,10 @@ export const maintenancePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'HVAC Maintenance Pune',
     summary: 'Planned preventive servicing and breakdown coordination for AHUs, FCUs and VRV/VRF systems.',
     seo: {
-      title: 'HVAC Maintenance Pune',
       description:
         'HVAC maintenance services in Pune for AHUs, FCUs and VRV/VRF systems: planned preventive servicing, service records and breakdown coordination. Get a quote.',
-      keywords: ['HVAC Maintenance Pune', 'Commercial HVAC Maintenance Pune', 'HVAC AMC Pune', 'VRV VRF Maintenance Pune'],
+      keywords: ['HVAC Maintenance Services Pune', 'Commercial HVAC Maintenance Pune', 'HVAC AMC Pune', 'VRV VRF Maintenance Pune'],
     },
-    eyebrow: 'HVAC Maintenance in Pune',
     h1: 'HVAC Maintenance Services in Pune',
     heroSubtitle:
       'Planned preventive maintenance of AHUs, FCUs and VRV/VRF systems for offices, commercial buildings, institutes, healthcare facilities and plants, with breakdowns coordinated through one team.',
@@ -310,6 +317,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do you offer an HVAC annual maintenance contract (AMC)?', answer: 'Yes. HVAC can be covered by an annual maintenance contract with a planned visit calendar, or supported on an on-call basis.' },
       { question: 'What happens when an HVAC unit breaks down?', answer: 'The fault is raised through the agreed escalation path. Our technicians attend, and where the repair needs the OEM or a specialist, we coordinate it and record the outcome against the asset.' },
       { question: 'Can HVAC maintenance be combined with other building maintenance?', answer: 'Yes. HVAC can sit in one contract with electrical, DG, UPS, plumbing and STP maintenance. See [facility maintenance services in Pune](/facility-maintenance-services-pune).' },
+      { question: 'Do you sell or install air-conditioning systems?', answer: 'This service maintains systems that are already installed in a building. New installation, equipment sales and home AC repair are outside it.' },
     ],
     relatedLinks: [
       { label: 'Electrical Maintenance in Pune', href: '/electrical-maintenance-services-pune' },
@@ -341,12 +349,10 @@ export const maintenancePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Plumbing Maintenance',
     summary: 'Maintenance of building plumbing and water systems — pumps, tanks, pipelines and washroom fixtures — for societies and businesses.',
     seo: {
-      title: 'Plumbing Maintenance in Pune',
       description:
         'Plumbing maintenance services in Pune for societies, offices and campuses — pumps, tanks, pipelines and washroom fixtures kept working by KARGAR plumbers.',
       keywords: ['Plumbing Maintenance Services Pune', 'Building Plumbing Maintenance Pune', 'Society Plumber Services Pune'],
     },
-    eyebrow: 'Plumbing & Water Systems',
     h1: 'Plumbing Maintenance Services in Pune',
     heroSubtitle:
       'Water reaches every flat, washroom and pantry through pumps, tanks and pipelines that someone has to look after. We maintain them for societies, offices and campuses.',
@@ -388,6 +394,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do you do plumbing work inside individual flats?', answer: 'Our service is focused on building and common-area plumbing for societies and businesses. Work inside individual flats is agreed separately with the society.' },
       { question: 'Can a plumber be deployed at our society full time?', answer: 'Yes. Plumbers can be deployed on site as part of a technician team.' },
       { question: 'Do you look after STPs too?', answer: 'Yes — see [STP and WTP operation and maintenance](/stp-operation-maintenance-pune).' },
+      { question: 'What happens when a pump or a main line fails?', answer: 'The fault goes to the site supervisor and is logged. Where there is a standby pump, it is put into use while the repair is arranged. Work that needs the pump maker or a specialist is coordinated with them, in the order agreed in your contract.' },
     ],
     relatedLinks: [
       { label: 'Building Maintenance Services', href: '/building-maintenance-services-pune' },
@@ -409,12 +416,10 @@ export const maintenancePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Building Maintenance',
     summary: 'A resident technician team for societies and commercial buildings — electrical, plumbing, lifts, fire, solar, CCTV and parking systems.',
     seo: {
-      title: 'Building Maintenance in Pune',
       description:
         'Building maintenance services in Pune for societies and commercial buildings — electricians, plumbers, lift, fire, solar and CCTV technicians from KARGAR.',
       keywords: ['Building Maintenance Services Pune', 'Society Maintenance Services Pune', 'Apartment Maintenance Company Pune'],
     },
-    eyebrow: 'Building Maintenance',
     h1: 'Building Maintenance Services in Pune',
     heroSubtitle:
       'Modern Pune buildings come with lifts, solar panels, fire systems, CCTV, mechanised parking and treatment plants. We provide the technician team that keeps all of it running.',
@@ -452,6 +457,19 @@ export const maintenancePages: PuneLandingPageContent[] = [
         ],
       },
       {
+        kind: 'table',
+        heading: 'Example Building Maintenance Checklist',
+        intro: 'Use this to see what a building-wide round covers. It is illustrative. The checklist for your building follows its equipment, the OEM schedules and your AMC terms.',
+        caption: 'Illustrative building maintenance checks by day, week, month and season',
+        columns: ['When', 'Example checks', 'What is recorded'],
+        rows: [
+          ['Every day', 'Water pumps and tank levels, DG and panel indications, lifts in service, common lighting, fire panel status', 'Readings and any fault, with the time'],
+          ['Every week', 'DG test run, change to the standby pump, walk through shafts and basements for leaks', 'Run time, standby pump result and leaks found'],
+          ['Every month', 'DB and panel inspection, plumbing valves, open complaints, AMC visits due', 'Work done, parts needed and overdue AMC visits'],
+          ['Before the monsoon', 'Terrace outlets, rainwater lines, basement drainage pumps, outdoor lights and panels', 'Points cleared and points needing repair'],
+        ],
+      },
+      {
         kind: 'prose',
         heading: 'Building Maintenance as Part of Society or Commercial FM',
         paragraphs: [
@@ -463,6 +481,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do we still need AMCs for lifts and other equipment?', answer: 'Usually yes — OEM or specialist AMCs remain for work only they can do. Our team operates the equipment day to day and coordinates those vendors.' },
       { question: 'Can you maintain rooftop solar systems?', answer: 'Yes. Solar system maintenance is one of the technician roles in our building teams.' },
       { question: 'Do you operate mechanised car parking?', answer: 'Yes. MLCP operators can be part of the building team where the building has a multi-level car parking system.' },
+      { question: 'Do you take up civil repairs or construction?', answer: 'This service is for running and maintaining building systems. Construction, structural repair and waterproofing are outside it. If our team sees seepage or damage on a round, it is recorded and reported so that you can bring in a civil contractor.' },
     ],
     relatedLinks: [
       { label: 'Facility Management for Societies', href: '/facility-management-for-societies-pune' },
@@ -484,12 +503,10 @@ export const maintenancePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'STP Operation & Maintenance',
     summary: 'Trained operators for the daily operation of sewage and water treatment plants in societies and campuses.',
     seo: {
-      title: 'STP Operation & Maintenance',
       description:
         'STP operation and maintenance in Pune for housing societies and campuses — trained STP and WTP operators running daily operations with logged records.',
       keywords: ['STP Operation and Maintenance Pune', 'STP Operator Services Pune', 'WTP Maintenance Pune'],
     },
-    eyebrow: 'STP & WTP Operations',
     h1: 'STP Operation and Maintenance in Pune',
     heroSubtitle:
       'Many Pune housing societies and campuses have their own sewage treatment plant. It only works if someone trained runs it every day. We provide those operators.',
@@ -506,6 +523,20 @@ export const maintenancePages: PuneLandingPageContent[] = [
           { title: 'Every day', items: ['Run and monitor pumps, blowers and dosing', 'Visual checks of each treatment stage', 'Record readings in the plant log'] },
           { title: 'Periodically', items: ['Sludge handling as per the plant’s design', 'Cleaning of screens and chambers', 'Coordinate testing as required by the society or campus'] },
           { title: 'When something goes wrong', items: ['Report faults immediately', 'Coordinate repairs with the plant’s AMC vendor or OEM', 'Keep the plant running safely in the meantime'] },
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Who Handles What at Your Plant',
+        intro: 'Agree this split before an operator starts. Your contract states the final version.',
+        caption: 'Usual split of STP responsibilities between the property and KARGAR',
+        columns: ['Topic', 'Society or campus', 'KARGAR'],
+        rows: [
+          ['Daily running', 'Reviews the plant log', 'Runs the plant and records readings every day'],
+          ['Operator handover', 'Approves who may enter the plant room', 'Passes readings, plant condition and open faults to the next operator'],
+          ['Water quality testing', 'Chooses the laboratory and keeps the reports', 'Coordinates the test as agreed and notes it in the plant log'],
+          ['Pollution-control consent', 'Holds the consent as owner of the plant', 'Shares plant records when you ask for them'],
+          ['Major repairs', 'Approves the work and its cost', 'Reports the fault and coordinates with the AMC vendor or OEM'],
         ],
       },
       {
@@ -530,6 +561,7 @@ export const maintenancePages: PuneLandingPageContent[] = [
       { question: 'Do you design or build STPs?', answer: 'No. We provide operation and maintenance of existing STP and WTP plants. Design, upgrades and major repairs are coordinated with the plant’s OEM or AMC vendor.' },
       { question: 'Can you provide an STP operator for our society?', answer: 'Yes. Trained STP operators are part of our society org structure and can be deployed on their own or with a wider technician team.' },
       { question: 'Will the operator keep records?', answer: 'Yes. Daily readings and activities are recorded in the plant log for the committee or management.' },
+      { question: 'Is WTP operation included with the STP?', answer: 'Only if your scope names it. If the property also has a water treatment plant, tell us in the enquiry. It needs its own checks and its own log.' },
     ],
     relatedLinks: [
       { label: 'Building Maintenance Services', href: '/building-maintenance-services-pune' },
@@ -552,12 +584,10 @@ export const maintenancePages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Landscaping Maintenance',
     summary: 'Ongoing garden and landscape upkeep for societies, campuses and commercial properties.',
     seo: {
-      title: 'Landscaping Maintenance Pune',
       description:
         'Landscaping maintenance services in Pune for housing societies, campuses and commercial properties — trained gardeners and garden supervisors from KARGAR.',
       keywords: ['Landscaping Maintenance Services Pune', 'Garden Maintenance Pune', 'Society Gardener Services Pune'],
     },
-    eyebrow: 'Landscaping & Horticulture',
     h1: 'Landscaping Services in Pune',
     heroSubtitle:
       'Gardens, lawns and podium landscapes are among the first things residents and visitors see. We keep them maintained through every season.',
@@ -577,6 +607,19 @@ export const maintenancePages: PuneLandingPageContent[] = [
           ['Monsoon (June–September)', 'Drainage of beds and lawns, weed control, pruning of fast growth, checking for waterlogging'],
           ['Post-monsoon and winter', 'Lawn renovation, replanting, manuring, seasonal flowering beds'],
           ['Year-round', 'Mowing, hedge trimming, sweeping of garden paths, green-waste removal'],
+        ],
+      },
+      {
+        kind: 'table',
+        heading: 'Upkeep by Type of Green Area',
+        intro: 'Tell us which of these you have. The mix decides how many gardeners you need and on which days.',
+        caption: 'Garden maintenance tasks by type of green area',
+        columns: ['Green area', 'Regular work', 'What to watch'],
+        rows: [
+          ['Lawns', 'Mowing, watering, weeding and manuring', 'Heat stress in summer, waterlogging in the monsoon'],
+          ['Podium and terrace gardens', 'Watering, pruning and clearing of drain outlets', 'Blocked outlets that send water into the floor below'],
+          ['Hedges and shrubs', 'Trimming, weeding and replacing gaps', 'Fast growth in the monsoon that blocks paths and lights'],
+          ['Flower beds', 'Seasonal planting, manuring and watering', 'Beds left empty between seasons'],
         ],
       },
       {

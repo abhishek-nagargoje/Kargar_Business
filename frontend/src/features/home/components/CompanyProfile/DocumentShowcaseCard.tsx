@@ -146,7 +146,6 @@ export function DocumentShowcaseCard({
             <button 
               onClick={onShare}
               className="h-[48px] px-[24px] rounded-[12px] border border-[#E5E7EB] flex items-center justify-center text-[#111827] bg-[#FFFFFF] font-[600] text-[15px] shadow-sm hover:bg-[#F9FAFB] transition-all"
-              aria-label="Share document link"
             >
               {isCopied ? <CheckCircle2 size={18} className="text-[#10B981] mr-[8px]" /> : <Share2 size={18} className="mr-[8px]" />}
               Share Link

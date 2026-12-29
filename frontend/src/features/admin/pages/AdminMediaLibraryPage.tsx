@@ -20,7 +20,7 @@ import {
 } from '@/services/media.service';
 import { BATCH_ACCEPT, batchValidationError, detectMediaType } from '@/repositories/media.repository';
 import { serviceCategories, allServices, SERVICES_PAGE_PATH } from '@/features/services/config';
-import { punePageList } from '@/features/pune-landing/config/punePages';
+import { punePageList } from '@/features/pune-landing/config/pageIndex';
 import type { Service } from '@/features/services/domain/service.types';
 import type { MediaImage, MediaPlacement, MediaStatus, MediaType } from '@/types';
 

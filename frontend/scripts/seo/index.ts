@@ -8,6 +8,7 @@
 import { generateRobots } from './generate-robots';
 import { generateSitemap } from './generate-sitemap';
 import { mergeRedirects } from './generate-redirects';
+import { generateGuideIndex, generatePageIndex } from './generate-page-index';
 import { validateCanonicals } from './validate-canonicals';
 import { validateMetadata } from './validate-metadata';
 import { validateHeadings } from './validate-headings';
@@ -39,6 +40,10 @@ async function main() {
   console.log('[seo] Running SEO build pipeline...\n');
 
   // 1. Generate
+  writeFileSync(resolve('../../src/features/pune-landing/config/pageIndex.json'), generatePageIndex(), 'utf8');
+  writeFileSync(resolve('../../src/features/resources/config/guideIndex.json'), generateGuideIndex(), 'utf8');
+  console.log('[seo] Generated page and guide indexes');
+
   writeFileSync(resolve('../../public/robots.txt'), generateRobots(), 'utf8');
   console.log('[seo] Generated public/robots.txt');
 

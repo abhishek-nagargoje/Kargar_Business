@@ -1,12 +1,11 @@
 import pg from 'pg';
 const { Client } = pg;
 
+// Never put the connection string in this file: set DATABASE_URL in your shell or local .env.
+if (!process.env.DATABASE_URL) throw new Error('Set DATABASE_URL first.');
+
 const client = new Client({
-  user: 'postgres',
-  password: 'kargarweb%402005',
-  host: 'db.gufwdccyiqryisyzravk.supabase.co',
-  port: 5432,
-  database: 'postgres',
+  connectionString: process.env.DATABASE_URL,
   ssl: { rejectUnauthorized: false }
 });
 

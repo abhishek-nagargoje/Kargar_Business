@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { buildRouteInventory, type RoutePage } from './route-inventory';
 import { SITE_URL } from './seo.config';
 import { readLastmodManifest, type LastmodManifest } from './content-lastmod';
-import { clusters } from '../../src/features/pune-landing/config/punePages';
+import { clusters } from '../../src/features/pune-landing/config/pageIndex';
 import { housekeepingPages } from '../../src/features/pune-landing/config/pages/housekeeping';
 import { facilityManagementPages } from '../../src/features/pune-landing/config/pages/facilityManagement';
 import { maintenancePages } from '../../src/features/pune-landing/config/pages/maintenance';
@@ -78,6 +78,7 @@ function lastModified(page: RoutePage): string | undefined {
   }
   if (page.type === 'category' || page.type === 'service') return lastCommitDate('src/features/services/config');
   if (page.path === '/privacy-policy') return lastCommitDate('src/pages/PrivacyPolicyPage.tsx');
+  if (page.path === '/contact-us') return lastCommitDate('src/pages/ContactPage.tsx');
   if (page.path === '/resources') return lastCommitDate('src/features/resources');
   return lastCommitDate('src/pages/KargarSinglePage.tsx');
 }

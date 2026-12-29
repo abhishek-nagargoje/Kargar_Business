@@ -34,6 +34,8 @@ function buildRobotsContent({
 
 interface SEOProps {
   title?: string;
+  /** Use `title` as the whole <title>, without the brand suffix (service and location pages). */
+  exactTitle?: boolean;
   description?: string;
   /** Absolute canonical URL — use buildCanonicalUrl() to derive this. Required on every page except the homepage default. */
   canonicalUrl?: string;
@@ -50,6 +52,7 @@ const DEFAULT_OG_IMAGE = `${config.siteUrl}/images/brand/kargar-logo.png`;
 
 export function SEO({
   title,
+  exactTitle = false,
   description,
   canonicalUrl = config.siteUrl,
   ogImage = DEFAULT_OG_IMAGE,
@@ -58,7 +61,7 @@ export function SEO({
   schema = [],
   ogType = 'website',
 }: SEOProps) {
-  const siteTitle = title ? `${title} | ${config.siteName}` : config.siteName;
+  const siteTitle = title ? (exactTitle ? title : `${title} | ${config.siteName}`) : config.siteName;
   const metaDescription =
     description ??
     'Pune facility management partner for housekeeping, security, commercial cleaning, office support, and corporate facility services.';

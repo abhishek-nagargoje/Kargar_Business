@@ -33,6 +33,7 @@ import { useVideoRecorder } from '../../hooks/useVideoRecorder';
 import { useBrowserCapabilities } from '../../hooks/useBrowserCapabilities';
 import { useMediaDevices } from '../../hooks/useMediaDevices';
 import { useNetworkStatus } from '../../hooks/useNetworkStatus';
+import { useDialogFocus } from '@/shared/hooks/useDialogFocus';
 import { useNavigationGuard } from '../../hooks/useNavigationGuard';
 import { useThumbnail } from '../../hooks/useThumbnail';
 import { useVideoMetadata } from '../../hooks/useVideoMetadata';
@@ -174,11 +175,11 @@ export function VideoRecorderModal({ isOpen, onClose, onUseVideo }: VideoRecorde
 
   /* ---- Lock body scroll ---- */
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    }
+    if (!isOpen) return;
+    const previous = document.body.style.overflow; // the review form underneath locks it too
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previous;
     };
   }, [isOpen]);
 
@@ -326,18 +327,15 @@ export function VideoRecorderModal({ isOpen, onClose, onUseVideo }: VideoRecorde
     void requestPermission();
   }, [draftRecovery, requestPermission]);
 
-  /* ---- ESC key ---- */
+  /* ---- Focus and ESC key ---- */
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialogRef, isOpen, handleClose);
+
+  // Record, Pause and Stop replace each other. When the pressed one disappears, keep focus here.
   useEffect(() => {
-    if (!isOpen) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        handleClose();
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => { window.removeEventListener('keydown', handleKey); };
-  }, [isOpen, handleClose]);
+    const dialog = dialogRef.current;
+    if (isOpen && dialog && !dialog.contains(document.activeElement)) dialog.focus();
+  }, [isOpen, state]);
 
   /* ---- Build metadata for preview ---- */
   const metadata: VideoMetadata | null = extractedMeta ?? (recordedBlob
@@ -366,7 +364,7 @@ export function VideoRecorderModal({ isOpen, onClose, onUseVideo }: VideoRecorde
   const content = (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-[210] flex items-center justify-center p-4 sm:p-6">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -380,6 +378,7 @@ export function VideoRecorderModal({ isOpen, onClose, onUseVideo }: VideoRecorde
 
           {/* Modal */}
           <motion.div
+            ref={dialogRef}
             tabIndex={-1}
             role="dialog"
             aria-modal="true"

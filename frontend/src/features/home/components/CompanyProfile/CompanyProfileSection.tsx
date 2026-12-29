@@ -28,14 +28,18 @@ export function CompanyProfileSection() {
           <p className="text-[18px] md:text-[18px] font-[400] text-[#4B5563] leading-relaxed">
             KARGAR Facility Management delivers integrated facility management across
             soft services,{' '}
-            <Link to="/services/hard-services" className="text-[#A74423] font-[600] underline underline-offset-2 hover:text-[#8a3319] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[#A74423]">
+            <Link to="/services/hard-services" className="text-[#A74423] font-[600] underline underline-offset-2 hover:text-[#8a3319] rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[#A74423]">
               hard services
             </Link>
             , security, and support operations, including{' '}
-            <Link to="/housekeeping-services-pune" className="text-[#A74423] font-[600] underline underline-offset-2 hover:text-[#8a3319] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[#A74423]">
+            <Link to="/housekeeping-services-pune" className="text-[#A74423] font-[600] underline underline-offset-2 hover:text-[#8a3319] rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[#A74423]">
               professional housekeeping services in Pune
             </Link>
-            , with trained teams and dependable processes.
+            , with trained teams and dependable processes. Our head office is in Baner, and we also provide{' '}
+            <Link to="/housekeeping-services-baner" className="text-[#A74423] font-[600] underline underline-offset-2 hover:text-[#8a3319] rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-[#A74423]">
+              Baner housekeeping
+            </Link>{' '}
+            for societies and offices.
           </p>
         </div>
 

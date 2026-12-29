@@ -65,7 +65,7 @@ const BANER_PARENTS: Record<string, string> = {
   '/facility-maintenance-services-baner': '/facility-maintenance-services-pune',
 };
 
-const ROUTING: { page: string; service: string; team: string; detail: [string, string]; locality?: string }[] = [
+const ROUTING: { page: string; service: string; team: string; detail: [string, string]; locality?: string; typed?: string }[] = [
   { page: '/security-services-pune', service: 'security', team: 'Security', detail: ['coverage_hours', 'Round the clock (24 hours)'] },
   { page: '/housekeeping-services-pune', service: 'housekeeping', team: 'Housekeeping', detail: ['area_sqft', '12000'] },
   { page: '/housekeeping-staff-pune', service: 'housekeeping-manpower', team: 'Housekeeping', detail: ['roles_needed', '3 housekeeping staff'] },
@@ -76,6 +76,13 @@ const ROUTING: { page: string; service: string; team: string; detail: [string, s
   { page: '/housekeeping-services-baner', service: 'housekeeping', team: 'Housekeeping', detail: ['area_sqft', '8000'], locality: 'Baner' },
   { page: '/security-services-baner', service: 'security', team: 'Security', detail: ['coverage_hours', 'Round the clock (24 hours)'], locality: 'Baner' },
   { page: '/facility-maintenance-services-baner', service: 'facility-maintenance', team: 'Technical maintenance', detail: ['contract_model', 'Resident technician on site'], locality: 'Baner' },
+  // Fictional small and mixed requirements, typed the way such a buyer would.
+  { page: '/housekeeping-staff-pune', service: 'housekeeping-manpower', team: 'Housekeeping', detail: ['roles_needed', '1 housekeeping staff'], typed: 'Aundh' },
+  { page: '/facility-staffing-services-pune', service: 'staffing', team: 'Facility management', detail: ['roles_needed', '1 office assistant'], typed: 'Hinjewadi Phase 2' },
+  { page: '/housekeeping-services-baner', service: 'housekeeping', team: 'Housekeeping', detail: ['property_type', 'Housing society'], locality: 'Baner' },
+  { page: '/warehouse-manpower-services-in-pune', service: 'staffing', team: 'Facility management', detail: ['shifts', 'Two shifts'], typed: 'Chakan' },
+  { page: '/loading-unloading-labour-contractor-in-pune', service: 'staffing', team: 'Facility management', detail: ['roles_needed', '6 loaders'], typed: 'Chakan' },
+  { page: '/facility-management-company-pune', service: 'facility-management', team: 'Facility management', detail: ['services_to_combine', 'Technical maintenance'], typed: 'Kharadi' },
 ];
 
 interface Captured { leads: Record<string, unknown>[]; emails: Record<string, unknown>[]; gaEvents: unknown[][] }
@@ -143,6 +150,10 @@ async function rawHtmlCheck(base: string, path: string) {
   const words = main.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
   const links = (main.match(/<a\b[^>]*href="\/[^"]*"/g) ?? []).length;
+  if (path === '/contact-us') {
+    const inert = /<form\b[^>]*id="contact-form"[^>]*\sinert/.test(html);
+    record('form is inert until the app starts', path, 'inert in raw HTML', inert ? 'inert' : 'active', inert);
+  }
   record('raw HTML (no JS)', path, 'title, main copy and internal links in initial HTML', `title "${title}", ${words} words in <main>, ${links} internal links`, Boolean(title) && words > 150 && (path === '/contact-us' || links > 3));
 }
 
@@ -166,12 +177,14 @@ async function journey(page: Page, base: string, r: (typeof ROUTING)[number], wi
     const prefilled = await page.inputValue('#contact-form input[name="locality"]');
     record(`${label}: locality pre-filled`, r.page, r.locality, prefilled || '(empty)', prefilled === r.locality);
   } else {
-    await page.fill('#contact-form input[name="locality"]', 'Baner');
+    await page.fill('#contact-form input[name="locality"]', r.typed ?? 'Baner');
   }
+  const locality = r.locality ?? r.typed ?? 'Baner';
   const [field, value] = r.detail;
   const el = page.locator(`#contact-form [name="${field}"]`).first();
-  const tag = await el.evaluate((n) => n.tagName);
-  if (tag === 'SELECT') await el.selectOption(value); else await el.fill(value);
+  if (await el.evaluate((n) => (n as HTMLInputElement).type === 'checkbox')) await page.locator('#contact-form').getByLabel(value).check();
+  else if (await el.evaluate((n) => n.tagName === 'SELECT')) await el.selectOption(value);
+  else await el.fill(value);
   await page.locator('#contact-form button[type="submit"]').click();
   await page.waitForSelector('#contact-form .kb-enquiry-status--success', { timeout: 8000 }).catch(() => undefined);
   const statusText = (await page.locator('#contact-form [role="status"]').textContent()) ?? '';
@@ -180,14 +193,14 @@ async function journey(page: Page, base: string, r: (typeof ROUTING)[number], wi
   const lead = captured.leads[0] ?? {};
   const meta = (lead.metadata ?? {}) as Record<string, unknown>;
   const details = (meta.details ?? {}) as Record<string, string>;
-  const leadOk = meta.enquiry_service === r.service && meta.team === r.team && meta.service === r.page && meta.landing_page === r.page && Object.values(details).includes(value) && details['Locality or area'] === 'Baner';
+  const leadOk = meta.enquiry_service === r.service && meta.team === r.team && meta.service === r.page && meta.landing_page === r.page && Object.values(details).includes(value) && details['Locality or area'] === locality;
   record(`${label}: lead record`, r.page, `enquiry_service=${r.service}, team=${r.team}, CTA page + landing page=${r.page}, details saved`,
     `enquiry_service=${String(meta.enquiry_service)}, team=${String(meta.team)}, service=${String(meta.service)}, landing=${String(meta.landing_page)}, details=${JSON.stringify(details)}, subject="${String(lead.subject)}"`, leadOk);
 
   const email = captured.emails[0] ?? {};
   const emailText = JSON.stringify(email);
   const emailOk = captured.emails.length === 1 && email.team === r.team && email.email === 'qa-test@example.com' && email.phone === '+91 90000 00000'
-    && email.location === 'Baner' && emailText.includes(value) && email.ctaPage === r.page && String(email.pageUrl ?? '').includes('/contact-us')
+    && email.location === locality && emailText.includes(value) && email.ctaPage === r.page && String(email.pageUrl ?? '').includes('/contact-us')
     && email.formName === 'contact-us-enquiry' && typeof email.submissionId === 'string' && !('to_email' in email);
   record(`${label}: notification request`, r.page, 'one POST /api/enquiry with team, email, phone, location, details, page URL; no recipient',
     `${captured.emails.length} request(s); service "${String(email.service)}", team ${String(email.team)}, location ${String(email.location)}, detail ${emailText.includes(value)}`, emailOk);
@@ -263,6 +276,7 @@ async function main() {
       const cap: Captured = { leads: [], emails: [], gaEvents: [] };
       await instrument(page, cap);
       await page.goto(`${baseUrl}/contact-us`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#contact-form:not([inert])');
       await page.locator('#contact-form button[type="submit"]').click();
       await page.waitForTimeout(500);
       record('validation: empty submit', '/contact-us', 'blocked, no request', `${cap.leads.length} requests`, cap.leads.length === 0);
@@ -270,6 +284,7 @@ async function main() {
     }
     const fill = async (page: Page, phone = '+91 90000 00000') => {
       await page.goto(`${baseUrl}/contact-us`, { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#contact-form:not([inert])');
       await page.fill('#contact-form input[name="name"]', 'QA Test');
       await page.fill('#contact-form input[name="phone"]', phone);
       await page.fill('#contact-form input[name="email"]', 'qa-test@example.com');

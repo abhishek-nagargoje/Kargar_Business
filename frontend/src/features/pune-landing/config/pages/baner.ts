@@ -37,7 +37,6 @@ export const banerPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Housekeeping in Baner',
     summary: 'Supervised contract housekeeping for housing societies and offices in Baner, Pune, planned from a written scope after a site survey.',
     seo: {
-      title: 'Housekeeping Services in Baner',
       description:
         'Housekeeping services in Baner for societies and offices: a written cleaning scope, supervised police-verified staff and absence cover. Request a site survey.',
       keywords: [
@@ -48,10 +47,9 @@ export const banerPages: PuneLandingPageContent[] = [
         'Office Housekeeping Services in Baner',
       ],
     },
-    eyebrow: 'Housekeeping in Baner, Pune',
     h1: 'Housekeeping Services in Baner',
     heroSubtitle:
-      'Contract housekeeping for housing societies, offices and commercial buildings in Baner, carried out by supervised, police-verified staff against a written scope. Request a site survey and we will walk the property with you before we quote.',
+      'Planning housekeeping for a Baner society or office? Share the number of towers or floors, common areas and hours that need cover. Our Baner team can walk the property with you and set out the tasks, staffing and supervision in a written proposal.',
     heroImage: heroImages.brightLobby,
     intro: [
       'KARGAR Facility Management (Kargar Business Services Pvt. Ltd.) provides contract housekeeping in Baner for housing society common areas, offices and commercial buildings. We do not quote from a rate card. We survey the property and write down what is cleaned, how often and how the work is checked. Then we propose the team, supervision and materials needed to deliver that scope.',
@@ -80,8 +78,24 @@ export const banerPages: PuneLandingPageContent[] = [
         heading: 'Offices in Baner: Cleaning Around Occupancy and Business Hours',
         paragraphs: [
           'In an office, how often each area is cleaned depends on how many people use it and when. Washrooms and pantries used by a full floor need attention several times a day, not once in the morning. Work that disturbs people, such as machine scrubbing or deep cleaning of meeting rooms, is usually done before opening, after closing or on weekly offs. If your office runs two shifts or works on Saturdays, each extra shift adds people to the team, not just hours.',
-          'Tell us your office hours, typical headcount and the number of washrooms and pantries, and we will build the daily routine around them. Pantry support can be part of the same arrangement.',
+          'Tell us your office hours, typical headcount and the number of washrooms and pantries, and we will build the daily routine around them. Pantry support can be part of the same arrangement. For routine, pantry and periodic tasks in more detail, see our [office housekeeping scope](/office-housekeeping-services-pune).',
         ],
+      },
+      {
+        kind: 'table',
+        heading: 'Office or Housing Society in Baner: What Changes in the Plan',
+        intro: 'An office is planned around opening and closing. A society is planned around towers, shared areas and collection times. Use this to decide what to raise during the survey.',
+        caption: 'How a housekeeping plan differs between an office and a housing society',
+        columns: ['What to plan', 'Office', 'Housing society'],
+        rows: [
+          ['Start of the day', 'Desks, meeting rooms and washrooms ready before staff arrive', 'Entrance, lobbies and lifts cleaned before the morning rush'],
+          ['During the day', 'Washroom and pantry rounds set by headcount', 'Tower-by-tower staircase and corridor rounds'],
+          ['Parking', 'Visitor and staff bays, often shared with the building', 'Basement, podium and stilt parking, swept on agreed days'],
+          ['Waste', 'Pantry and desk bins emptied before closing', 'Wet and dry waste rounds matched to the municipal collection time'],
+          ['End of the day', 'Lights, taps and doors checked against your closing list', 'Lobby and garbage-room check before the evening shift ends'],
+          ['Who approves the work', 'Admin or facilities manager', 'Managing committee or society manager'],
+        ],
+        note: 'Tower, parking and waste duties are covered in full on our [society housekeeping](/society-housekeeping-services-pune) page.',
       },
       {
         kind: 'cards',
@@ -95,9 +109,10 @@ export const banerPages: PuneLandingPageContent[] = [
       },
       {
         kind: 'checklist',
-        heading: 'What Do You Need From Us to Estimate Housekeeping Staff?',
+        heading: 'Baner Site Survey Checklist',
+        printLabel: 'Print survey checklist',
         intro:
-          'Committees ask this more than anything else. You can enquire with only the first group; the survey fills in the rest. Our guide on [how many housekeeping staff a property needs](/resources/how-many-housekeeping-staff) shows the method we use.',
+          'What we need from you to estimate housekeeping staff. You can enquire with only the first group; the survey fills in the rest. Our guide on [how many housekeeping staff a property needs](/resources/how-many-housekeeping-staff) shows the method we use.',
         groups: [
           {
             title: 'Enough to start',
@@ -111,6 +126,7 @@ export const banerPages: PuneLandingPageContent[] = [
               'Amenities such as a clubhouse, gym or podium',
               'Periodic tasks you expect, such as monthly machine scrubbing',
               'Whether you will supply materials or want them included',
+              'Who will walk the site with us, and any gate or visitor-pass steps',
             ],
           },
           { title: 'Not needed to enquire', items: ['The exact number of staff. We work it out from the scope and shifts', 'Drawings. We walk the site with you instead'] },
@@ -120,7 +136,7 @@ export const banerPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'Comparing Housekeeping Agencies in Baner',
         paragraphs: [
-          'When you compare housekeeping agencies in Baner, ask each one for the same three things: a written scope by area and frequency, the role that checks the work, and what happens on a day when a staff member does not turn up. If an agency cannot answer these before you sign, it is unlikely to answer them afterwards. Our [housekeeping cost guide](/resources/housekeeping-cost-pune) explains why two quotes for the same building can differ so much.',
+          'When you compare housekeeping agencies in Baner, ask each one for the same three things: a written scope by area and frequency, the role that checks the work, and what happens on a day when a staff member does not turn up. If an agency cannot answer these before you sign, it is unlikely to answer them afterwards. Our [housekeeping cost guide](/resources/housekeeping-cost-pune) explains why two quotes for the same building can differ so much, and our [housekeeping quotation comparison](/resources/housekeeping-quotation-comparison-pune) gives you a sheet to line them up.',
           `Our office is in Baner, so you can meet us there during office hours (${contactDetails.hours.replace('Mon - Sat:', 'Monday to Saturday,')}) before or after the survey. If your society or office also needs guards or technicians, the same survey can cover [security guard services in Baner](/security-services-baner) or [facility maintenance in Baner](/facility-maintenance-services-baner). These services can then sit under one [integrated facility management contract](/facility-management-company-pune).`,
         ],
       },
@@ -150,7 +166,7 @@ export const banerPages: PuneLandingPageContent[] = [
     ],
     ctaHeading: 'Request a Housekeeping Site Survey in Baner',
     ctaText: 'Share the property type, the number of towers or floors and the hours you need covered. We will call to arrange a survey, then send a written scope, staffing plan and proposal.',
-    ctaLabel: 'Request a Housekeeping Site Survey',
+    ctaLabel: 'Request a Baner Site Survey',
     serviceType: 'Housekeeping Services',
     enquiryService: 'housekeeping',
     review: {
@@ -168,7 +184,6 @@ export const banerPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Security Guards in Baner',
     summary: 'Police-verified security guards for society gates, visitor desks and office entrances in Baner, deployed to a written post-and-shift plan.',
     seo: {
-      title: 'Security Guards in Baner, Pune',
       description:
         'Security guard services in Baner for societies and offices: police-verified guards, a written post-and-shift plan and supervised posts. Request a proposal.',
       keywords: [
@@ -179,7 +194,6 @@ export const banerPages: PuneLandingPageContent[] = [
         'Society Security Guards in Baner',
       ],
     },
-    eyebrow: 'Security Guards in Baner, Pune',
     h1: 'Security Services in Baner',
     heroSubtitle:
       'Trained, police-verified security guards posted at housing society gates, visitor desks and office entrances in Baner. They work to a written post-and-shift plan under a security supervisor. Request a staffing proposal and we will assess your entry points first.',
@@ -213,7 +227,7 @@ export const banerPages: PuneLandingPageContent[] = [
           ['Visitor desk', 'Verifies visitors with the resident or host, records entries in the register or app, and handles deliveries', 'How visitors are verified, where deliveries are left, and rules for late-night entry'],
           ['Patrolling', 'Walks a set route through towers, podium, parking and perimeter at set intervals', 'The route, how often it is walked, what is checked, and how each round is recorded'],
         ],
-        note: 'The written gate procedures we use for societies are on our [society security services](/society-security-services-pune) page.',
+        note: 'The written gate procedures we use for societies are on our [society security services](/society-security-services-pune) page. To list your own posts and hours before the assessment, use the [security guard post planning sheet](/resources/security-guard-post-planning-pune).',
       },
       {
         kind: 'cards',
@@ -222,7 +236,7 @@ export const banerPages: PuneLandingPageContent[] = [
         items: [
           { title: 'Supervision', description: 'A security supervisor plans the shifts, briefs guards on the post instructions and checks that each post follows them. The supervisor is the first escalation point for your committee or admin team.' },
           { title: 'Visitor and incident records', description: 'Visitor and vehicle logs, attendance and incident reports give you a record you can audit. The proposal says how and how often they are shared with you.' },
-          { title: 'Shift handover', description: 'Handover between shifts is part of the written post instructions, so the incoming guard knows what is pending.' },
+          { title: 'Shift handover', description: 'Handover between shifts is part of the written post instructions, so the incoming guard knows what is pending. At a society that usually means visitors still inside, parcels held at the gate and vehicles in visitor parking. At an office it also means keys, after-hours passes and contractors still on site.' },
           { title: 'Absence cover and escalation', description: 'Relief for weekly offs is built into the post plan, and KARGAR replaces a guard who is absent. Issues escalate from the guard to the supervisor and then to KARGAR management.' },
         ],
       },
@@ -292,7 +306,6 @@ export const banerPages: PuneLandingPageContent[] = [
     breadcrumbLabel: 'Facility Maintenance in Baner',
     summary: 'Technical maintenance of electrical, pump, plumbing and HVAC systems for societies and commercial buildings in Baner, with resident technicians and OEM coordination.',
     seo: {
-      title: 'Facility Maintenance in Baner',
       description:
         'Facility maintenance services in Baner for societies and offices: electrical, pumps, plumbing, HVAC, on-site technicians and OEM coordination. Get a quote.',
       keywords: [
@@ -302,7 +315,6 @@ export const banerPages: PuneLandingPageContent[] = [
         'Facility Maintenance Agency in Baner',
       ],
     },
-    eyebrow: 'Facility Maintenance in Baner, Pune',
     h1: 'Facility Maintenance Services in Baner',
     heroSubtitle:
       'Technical maintenance for housing societies, offices and commercial buildings in Baner. We keep electrical systems, pumps, plumbing and HVAC on a preventive schedule, provide resident technicians where you need them, and coordinate breakdowns with OEMs. Tell us what your building has and we will discuss the right scope.',
@@ -343,7 +355,7 @@ export const banerPages: PuneLandingPageContent[] = [
         kind: 'prose',
         heading: 'What Shapes the Proposal',
         paragraphs: [
-          'Five things decide the size and cost of a maintenance contract. The asset list sets what is maintained. Operating hours decide whether a technician is needed on site all day, across shifts or only on call. Existing annual maintenance contracts (AMCs) with OEMs stay in place for work only they can do, so our scope starts where theirs ends. Technician coverage, meaning which trades are resident and which are on call, sets the headcount. Escalation responsibilities decide who calls the OEM, who approves a repair and who informs the committee or owner.',
+          'Five things decide the size and cost of a maintenance contract. The asset list sets what is maintained. Operating hours decide whether a technician is needed on site all day, across shifts or only on call. Existing annual maintenance contracts (AMCs) with OEMs stay in place for work only they can do, so our scope starts where theirs ends. Technician coverage, meaning which trades are resident and which are on call, sets the headcount. Escalation responsibilities decide who calls the OEM, who approves a repair and who informs the committee or owner. If maintenance is one part of a wider contract, our [facility management cost guide](/resources/facility-management-cost-pune) shows how the rest is priced.',
           'Societies with lifts, a DG, an STP and solar panels often need a resident technician team; see [building maintenance services](/building-maintenance-services-pune). A smaller office building may need only a preventive contract with on-call support.',
         ],
       },

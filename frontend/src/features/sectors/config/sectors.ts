@@ -1,13 +1,14 @@
-import { Building2, Factory, GraduationCap, Home, PlusSquare, Store, type LucideIcon } from 'lucide-react';
+import { Building2, Factory, GraduationCap, Home, PlusSquare, Store, Warehouse, type LucideIcon } from 'lucide-react';
 import type { InlineText } from '@/features/pune-landing/domain/types';
 
 /**
  * The sectors KARGAR serves — single source of truth for the /sectors page and the homepage
  * sector grid.
  *
- * Scope is strictly the six sectors in the Company Brochure p.2 ("Sectors We Work In":
- * Commercial, Corporate, Educational, Healthcare, Manufacturing, Residential) and Company
- * Profile p.3-4. Every service named below is from Brochure p.2 (soft / hard / support services)
+ * Scope is the six sectors in the Company Brochure p.2 ("Sectors We Work In": Commercial,
+ * Corporate, Educational, Healthcare, Manufacturing, Residential) and Company Profile p.3-4, plus
+ * Warehouses, added at the owner's request on 29 December 2026. On the same day the owner asked
+ * to take housekeeping out of the Healthcare sector: do not put it back. Every service named below is from Brochure p.2 (soft / hard / support services)
  * or Profile p.6-11 (org structures, co-op society services, PURNA, training, transparency).
  * Do not add sectors, clients, figures or capabilities without a documented source.
  */
@@ -27,7 +28,8 @@ export interface SectorProfile {
   href: string;
   overview: string;
   challenges: string[];
-  housekeeping: InlineText;
+  /** Left out where KARGAR does not offer it to the sector. */
+  housekeeping?: InlineText;
   security: InlineText;
   technical: InlineText;
   approach: InlineText;
@@ -62,7 +64,7 @@ export const sectorProfiles: SectorProfile[] = [
     name: 'Corporate Offices',
     icon: Building2,
     cardSummary: 'Workplace housekeeping, pantry and front-desk support, security and HVAC upkeep, planned around office hours.',
-    image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&q=80&w=800',
     href: '/office-facility-management-pune',
     overview:
       'In an office, facility services are judged by employees, who notice a missed washroom round, a warm meeting room or an unattended reception within minutes. The admin or facilities team answers to management for cost and to employees for the experience, so it needs services that run around working hours without constant follow-up.',
@@ -72,9 +74,9 @@ export const sectorProfiles: SectorProfile[] = [
       'No single report showing what was done, what was missed and what was escalated',
     ],
     housekeeping:
-      'Work-floor cleaning before and during office hours, washroom hygiene rounds, pantry services and office-boy support, with periodic deep cleaning. See [office housekeeping services in Pune](/office-housekeeping-services-pune).',
+      'Work-floor cleaning before and during office hours, washroom hygiene rounds, pantry services and office-boy support, with periodic deep cleaning. See [office housekeeping services in Pune](/office-housekeeping-services-pune), or [corporate housekeeping](/corporate-housekeeping-services-pune) for multi-floor campuses and IT offices.',
     security:
-      'Trained security guards for reception, access points and after-hours cover, with front desk staff where the office needs them. See [security services in Pune](/security-services-pune).',
+      'Trained security guards for reception, access points and after-hours cover, with front desk staff where the office needs them. See [corporate security services in Pune](/corporate-security-services-pune).',
     technical:
       'Scheduled maintenance of [HVAC systems](/hvac-maintenance-services-pune) such as AHUs, FCUs and VRV/VRF units, UPS rooms and [electrical distribution](/electrical-maintenance-services-pune), plus BMS monitoring where a system is installed.',
     approach:
@@ -130,31 +132,29 @@ export const sectorProfiles: SectorProfile[] = [
     id: 'healthcare',
     name: 'Healthcare',
     icon: PlusSquare,
-    cardSummary: 'Supervised housekeeping that follows your infection-control protocols, with records your facility can audit.',
-    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80',
-    href: '/healthcare-housekeeping-services-pune',
+    cardSummary: 'Guards for entrances and visitor areas, and planned upkeep of HVAC, backup power and water systems.',
+    image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800',
+    href: '/sectors#healthcare',
     overview:
-      'In a clinic or hospital, housekeeping is part of patient safety, and the rules around it belong to the facility: which procedure applies in which area, which chemicals are approved and how waste is segregated. What the facility needs from a partner is consistent execution of those protocols on every shift, and records it can audit.',
+      'A clinic or hospital stays open to patients while everything around them is being maintained. Visitors, attendants and vendors arrive through the day, some areas are closed to outsiders, and cooling, power and water cannot simply be switched off for a repair. The facility needs a partner who plans around patients and keeps to its access rules.',
     challenges: [
-      'Protocols that must be followed the same way on every shift',
-      'Waste segregation that has to match the facility’s authorised disposal arrangement',
-      'Continuous public footfall in waiting areas, corridors and washrooms',
+      'Continuous public footfall at entrances, corridors and waiting areas',
+      'Cooling, backup power and water that patients and staff depend on',
+      'Maintenance work that has to be planned around patient areas',
     ],
-    housekeeping:
-      'Trained staff working to your infection-control protocols, with supervised rounds and checklist records. Biomedical waste disposal stays with the facility’s authorised arrangement; our staff follow your segregation rules. See [healthcare housekeeping in Pune](/healthcare-housekeeping-services-pune).',
     security:
-      'Security guards for entrances, visitor movement and public waiting areas.',
+      'Security guards for entrances, visitor movement and public waiting areas. See [security services in Pune](/security-services-pune).',
     technical:
-      'HVAC systems, backup power through DG sets, UPS and batteries, and plumbing and water systems maintained on planned schedules. Medical equipment is not part of our hard-services scope.',
+      '[HVAC systems](/hvac-maintenance-services-pune), backup power through DG sets, UPS and batteries, and plumbing and water systems maintained on planned schedules. Medical equipment is not part of our hard-services scope.',
     approach:
-      'Clinical decisions stay with your facility. We review your protocols, brief and train staff on them before deployment, and supervise rounds so execution and documentation stay consistent.',
+      'Clinical decisions and access rules stay with your facility. Before the team starts, we agree the guard posts, the maintenance schedule and the areas our staff may enter, and brief them on your site rules. See [facility maintenance services in Pune](/facility-maintenance-services-pune).',
   },
   {
     id: 'manufacturing',
     name: 'Manufacturing',
     icon: Factory,
     cardSummary: 'Shift-aligned plant housekeeping, gate and perimeter security, and electrical, DG and STP maintenance.',
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80',
+    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800',
     href: '/industrial-housekeeping-services-pune',
     overview:
       'A manufacturing plant runs on production shifts, and facility services have to work around them. Shop floors, canteens, amenities and admin blocks each need a different standard, contractor staff must follow the plant’s safety rules, and a power or cooling failure costs output, not just comfort.',
@@ -170,7 +170,30 @@ export const sectorProfiles: SectorProfile[] = [
     technical:
       '[Electrical maintenance](/electrical-maintenance-services-pune) of LT panels, distribution boards and cabling, DG and UPS maintenance, and STP/WTP operation, with breakdowns coordinated with OEMs or specialist vendors where needed.',
     approach:
-      'Staff receive skill, safety and behavioural training round the year from KARGAR Field Trainers and Quality Managers, and tools, tackles and consumables can be managed as a support service. See [hard services](/services/hard-services).',
+      'Staff receive skill, safety and behavioural training round the year from KARGAR Field Trainers and Quality Managers, and tools, tackles and consumables can be managed as a support service. For one contract across these services, see [industrial facility management](/industrial-facility-management-pune).',
+  },
+  {
+    id: 'warehouses',
+    name: 'Warehouses',
+    icon: Warehouse,
+    cardSummary: 'Clean aisles and docks, gate and dock guards, floor staff and building upkeep, planned around dispatch.',
+    image: 'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&q=80&w=800',
+    href: '/warehouse-facility-management-services-in-pune',
+    overview:
+      'A warehouse, godown or distribution centre is judged on whether goods leave complete and on time. Vehicles queue at the gate, docks fill up before the dispatch cut-off, and floors have to stay clear while people and pallets keep moving. Facility services have to fit into that rhythm instead of interrupting it.',
+    challenges: [
+      'Cleaning aisles and docks without stopping the movement of goods',
+      'Vehicles, seals and gate passes to check at busy docks',
+      'Staff numbers that rise with sale periods and month-end dispatch',
+    ],
+    housekeeping:
+      'Cleaning of aisles, rack bases, loading bays, washrooms, office and yard, with packaging waste cleared between vehicles. See [warehouse housekeeping](/industrial-housekeeping-services-pune).',
+    security:
+      'Police-verified [guards for gates, docks and night patrols](/warehouse-security-services-in-pune), who check vehicles and papers against your dispatch procedure.',
+    technical:
+      'Upkeep of [electrical systems](/electrical-maintenance-services-pune), lighting, DG sets, plumbing, water and fire systems, planned for quiet hours outside dispatch.',
+    approach:
+      'We can also supply [pickers, packers, helpers and shift supervisors](/warehouse-manpower-services-in-pune) and [loading and unloading teams](/loading-unloading-labour-contractor-in-pune). Stock counts, warehouse software and transport stay with your team. For one contract across these services, see [warehouse facility management services in Pune](/warehouse-facility-management-services-in-pune).',
   },
 ];
 
@@ -180,15 +203,16 @@ export const sectorComparison: { sector: string; reportsTo: string; scheduling: 
   { sector: 'Corporate Offices', reportsTo: 'Admin or facilities team', scheduling: 'Around office hours', priority: 'Washrooms, pantry, HVAC, UPS' },
   { sector: 'Commercial Complexes', reportsTo: 'Owner, association or maintenance company', scheduling: 'To footfall peaks', priority: 'Common areas, façade, DG, fire systems' },
   { sector: 'Educational Institutes', reportsTo: 'Institute administration', scheduling: 'Around the timetable and vacations', priority: 'Classrooms, gates, grounds' },
-  { sector: 'Healthcare', reportsTo: 'Facility and infection-control team', scheduling: 'To the facility’s protocols', priority: 'Patient-area hygiene, waste segregation' },
+  { sector: 'Healthcare', reportsTo: 'Facility or administration team', scheduling: 'Around patient hours and restricted areas', priority: 'Entrances, HVAC, backup power, water' },
   { sector: 'Manufacturing', reportsTo: 'Plant admin and EHS team', scheduling: 'Around production shifts', priority: 'Shop floor, power, perimeter' },
+  { sector: 'Warehouses', reportsTo: 'Warehouse manager or operations head', scheduling: 'Around inbound trucks and dispatch cut-offs', priority: 'Docks, gates, aisles, lighting' },
 ];
 
 export const sectorFaqs: { question: string; answer: InlineText }[] = [
   {
     question: 'Which sectors does KARGAR serve?',
     answer:
-      'We serve six sectors in Pune and PCMC: housing societies, corporate offices, commercial complexes, educational institutes, healthcare facilities and manufacturing plants.',
+      'We serve seven sectors in Pune and PCMC: housing societies, corporate offices, commercial complexes, educational institutes, healthcare facilities, manufacturing plants and warehouses.',
   },
   {
     question: 'Can one contract cover housekeeping, security and maintenance?',
@@ -208,7 +232,7 @@ export const sectorFaqs: { question: string; answer: InlineText }[] = [
   {
     question: 'Our property type is not listed. Can you still help?',
     answer:
-      'The six sectors above are the ones we work in. If your property is similar in how it is used, such as a mixed-use building, [contact us](/contact-us) with the details and we will tell you honestly whether it is a fit.',
+      'The seven sectors above are the ones we work in. If your property is similar in how it is used, such as a mixed-use building, [contact us](/contact-us) with the details and we will tell you honestly whether it is a fit.',
   },
   {
     question: 'Do you serve properties outside Pune?',

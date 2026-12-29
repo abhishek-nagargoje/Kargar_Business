@@ -70,10 +70,10 @@ export function TrustedClientsSection() {
               <span className="text-slate-600 font-medium mb-3">Client logos could not be loaded.</span>
               <button 
                 type="button" 
-                onClick={() => { void logosQuery.refetch(); }}
+                onClick={() => { window.location.reload(); }} // refetch cannot recover a file that failed to load
                 className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 shadow-sm rounded-lg hover:bg-slate-50 text-sm font-semibold transition-colors"
               >
-                <RefreshCw size={16} /> Retry
+                <RefreshCw size={16} aria-hidden="true" /> Reload page
               </button>
             </div>
           ) : validLogos.length === 0 ? (

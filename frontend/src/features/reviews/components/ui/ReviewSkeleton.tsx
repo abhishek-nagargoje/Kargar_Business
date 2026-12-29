@@ -1,4 +1,17 @@
-export function ReviewSkeleton() {
+/** Placeholder with the carousel's height, shown until the reviews and the carousel code are there. */
+export function ReviewsLoading() {
+  return (
+    <div className="w-full max-w-[1440px] mx-auto px-[clamp(24px,4vw,80px)] py-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[520px]">
+        <ReviewSkeleton />
+        <ReviewSkeleton />
+        <ReviewSkeleton />
+      </div>
+    </div>
+  );
+}
+
+function ReviewSkeleton() {
   return (
     <div className="kb-enterprise-card relative flex h-full min-h-96 flex-col overflow-hidden rounded-[var(--radius-2xl)] bg-[var(--surface-primary)] p-10 border border-gray-100 shadow-sm animate-pulse">
       {/* Header Skeleton */}
